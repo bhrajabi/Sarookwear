@@ -1,0 +1,35 @@
+﻿@using P.Models
+@using Plugins.P.Utility
+@model ExplorerModel
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+
+<div class="wrapper">
+    <div class="before_loading" style="display:none;">
+        <div class="d-flex flex-column p-3 bg-light rounded align-items-center justify-content-center">
+            <div class="progress bg-dark w-100">
+                <div class="progress-bar"></div>
+            </div>
+            <div id="uploadStatus"></div>
+            <img src="~/Areas/cpanel/Content/Images/public/loading.gif"  class="mt-2" />
+        </div>
+
+    </div>
+    <section class="root">
+        <ul class="toolbar d-flex">
+            <li>
+                <a href="javascript:;" title="Upload" class="btn btn-success" onclick="getFile();"> آپلود فایل <i class="fa fa-upload"></i> </a>
+
+            </li>
+            <li><a href="#" data-toggle="modal" data-target="#File" title="New File" class="btn btn-info"> ایجاد فایل <i class="fa fa-plus"></i> </a></li>
+            <li><a href="#" data-toggle="modal" data-target="#Directory" title="New Directory" class="btn btn-primary"> پوشه جدید <i class="fa fa-sitemap"></i> </a></li>
+        </ul>
+        <div class="form-holder">
+            @Html.Partial("_FormHolder", Model, new ViewDataDictionary { { "path", "/Media" } })
+        </div>
+    </section>
+</div>

@@ -1,0 +1,34 @@
+﻿@model IEnumerable<ColorSizeStock>
+
+@foreach (var item in Model.OrderBy(c => c.ColorId))
+{
+
+    var color = Attrib(item.ColorId);
+    var size = Attrib(item.SizeId);
+
+    if (color != null && size != null)
+    {
+        <tr>
+            <td>@item.Id</td>
+            <td><img src="@item.Image" width="50" class="rounded" /></td>
+            <td style="position: relative; overflow: hidden;">
+                <span style="background-color: @color.Color;
+                height: 100%;
+                position: absolute;
+                width: 50px;
+                left: 0;
+                top: 0;
+                left: -27px;
+                top: -34px;
+                transform: rotate( 45deg);"></span>
+                @color.Name
+            </td>
+            <td>@size.Name</td>
+            <td class="bg-dark" @if (item.Stock <= 0) { <text> style="background-color:orangered" </text> }>
+                <input value="@item.Stock" style="color:#000 !important" class="h-100" oninput="saveStock(this,@item.Id)" />
+            </td>
+            <td><input value="@item.Price.ToPrice()" onkeyup="saveEffectivePrice(this,@item.Id)" oninput="" /> تومان</td>
+            <td><a href="javascript:;" class="btn btn-danger btn-sm " onclick="deleteColorStock(@item.Id) "><i class="fa fa-minus"></i></a></td>
+        </tr>
+    }
+}

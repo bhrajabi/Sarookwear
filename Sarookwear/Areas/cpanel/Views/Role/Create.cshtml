@@ -1,0 +1,55 @@
+﻿@model IdentityRole
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3>
+            نقش کاربران
+            <a href="/cpanel/Role"><small>برگشت به لیست</small></a>
+        </h3>
+
+    </div>
+    <div class="col-md-4">
+        <a href="javascript:;" class="btn btn-primary btn-save" id="btnSave"><i class="fa fa-save"></i> ذخیره</a>
+
+    </div>
+</div>
+<section class="page-box" id="page-container">
+
+    @using (Html.BeginForm("Create", "Role", FormMethod.Post, new { enctype = "multipart/form-data", id = "frm_data" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            <h4>جدید</h4>
+            <hr />
+            @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+            <div class="form-group">
+                @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-3">
+                    @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control required" } })
+                </div>
+            </div>
+
+        </div>
+    }
+</section>
+@section scripts{
+
+    <script>
+
+        $('#btnSave').click(function (e) {
+            if ($('#Name').val() == '') {
+                $('#Name').focus();
+                return false;
+            }
+            $('#frm_data').submit();
+        })
+    </script>
+
+}
+

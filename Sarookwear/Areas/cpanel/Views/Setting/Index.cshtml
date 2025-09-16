@@ -1,0 +1,26 @@
+﻿@model PagingList
+
+@{
+    ViewBag.Title = "Roles";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+<div class="row">
+    <div class="col-md-6">
+        <h3><i class="fa fa-book"></i>تنظیمات</h3>
+    </div>
+   
+</div>
+<section class="page-box" id="page-container">
+    @Html.Partial("_GridList", Model, new ViewDataDictionary {
+                { "Partial", "_List" },
+                { "Model", Model.Entity as IEnumerable<tblSetting> }})
+    })
+</section>
+
+@section scripts{
+    <script>
+        $(function () {
+            _gridListUrl = "Setting";
+        })
+    </script>
+}

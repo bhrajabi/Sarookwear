@@ -1,0 +1,17 @@
+﻿@model tblProduct
+
+<div class="row">
+    <div class="col-10 d-flex align-items-center justify-content-center pb-4 product-master-image">
+        <img src="@Model.masterImage" class="d-flex" style="max-width:calc(100vh - 100px)" />
+    </div>
+    <div class="col-2" style="max-height:calc(100vh - 100px);overflow-y:scroll">
+        <ul class="d-flex product-more-image flex-column">
+            <li class="img-thumbnail mr-1 active text-center mb-1" data-image="https://www.sarookwear.com/@Model.masterImage"><img data-image="https://www.sarookwear.com/@Model.mediumImage" src="https://www.sarookwear.com/@Model.thumbnileImage" width="100"></li>
+
+            @foreach (var item in Model.tblProductMoreImages)
+            {
+                <li class="img-thumbnail mr-1 text-center  mb-1" data-image="https://www.sarookwear.com/@item.image"><img data-image="https://www.sarookwear.com/@item.mediumImage" src="https://www.sarookwear.com/@item.thumbnil" width="100"></li>
+            }
+        </ul>
+    </div>
+</div>

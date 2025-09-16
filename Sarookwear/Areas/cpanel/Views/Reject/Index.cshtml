@@ -1,0 +1,27 @@
+﻿@model PagingList
+
+    @{
+        ViewBag.Title = "Index";
+        Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+    }
+
+    <div class="row">
+        <div class="col-md-8">
+            <h3><i class="fal fa-book"></i> کالاهای مرجوعی </h3>
+        </div>
+        
+    </div>
+    <section class="page-box" id="page-container">
+        @Html.Partial("_GridList", Model, new ViewDataDictionary {
+                { "Partial", "_List" },
+                { "Model", Model.Entity as IEnumerable<Reject> }})
+    </section>
+
+    @section scripts{
+        <script>
+        $(function () {
+            _gridListUrl = "Reject";
+        })
+       
+        </script>
+    }

@@ -1,0 +1,143 @@
+﻿@model Sarookwear.Areas.cpanel.Models.ViewModel.CategorySpec
+@{
+    int index = 0;
+}
+<style>
+    .spec-items {
+        display: block !important;
+    }
+
+    div#category-spec ul {
+        align-items: flex-start;
+    }
+
+    .spi > li {
+        /*max-height: 400px;*/
+        overflow-y: scroll;
+        padding-left: 15px;
+    }
+</style>
+
+<section>
+
+
+    <ul class="no-padding spi">
+
+        @foreach (var specs in Model.Category.CategorySpecs.OrderBy(c => c.DisplayOrder))
+        {
+            <li>
+
+                <span class="fa-2x">@specs.Id,@specs.Name</span>
+
+                @if (specs.CategorySpecificationItems.Any())
+                {
+                    specs.Childrens.Add(specs);
+                }
+
+                @foreach (var spec in specs.Childrens.Where(c => !c.Childrens.Any()))
+                {
+
+                    <ul class="spec-items">
+                        <li class="attr-parent">
+                            <div>
+                                <a href="javascript:;" class="add-attr" data-id="@spec.Id" @if (specs.Type == 3) { <text> data-color="1" </text> }><i class="btn btn-primary fa fa-plus"></i></a>
+                                <span class="fa-2x text-info">@spec.Name</span>
+                            </div>
+                            <div>
+                                <input type="checkbox" name="name" @if (spec.inProduct) { <text> checked</text> } onchange="saveInProduct(@spec.Id,this)" /> <span  class="text-secondary">نمایش در صفحه محصول</span>
+                            </div>
+                        </li>
+
+                        <li class="spec-item active">
+                            <ul id="spec-@spec.Id" class="attr-item-container">
+                                @foreach (var attr in spec.CategorySpecificationItems)
+                                {
+                                    var option = Model.Options != null ? Model.Options.FirstOrDefault(c => c.CategorySpecificationItemsId == attr.Id) : null;
+                                    var type = "text";
+                                    var _class = "form-control";
+                                    var sp_class = "";
+                                    if (!spec.PriceCheck)
+                                    {
+                                        type = "hidden";
+                                        _class = "";
+                                        sp_class = "d-none";
+                                    }
+
+                                <li class="att-item @if (option != null) { <text> selected-att </text>     } flex-column">
+                                    <div style="flex:0 1 60%" class="d-flex align-items-center justify-content-between">
+                                        <input type="checkbox" name="OptionSpec[@index].Id" value="@attr.Id" @if (option != null) { <text> checked </text> } data-productId="@Model.ProductId" onchange="saveAttribute(this)" style="top:0"/>
+                                        <div class="mr-2">
+                                            <a href="javascript:;" data-id="@attr.Id" onclick="editAttr(this)"><span class="ml-5">@attr.Name</span></a>
+                                            @if (attr.CategorySpecification.Type == 3)
+                                            {
+                                                <span style="background-color:@attr.Color;padding:10px;float:left;border-radius:5px" title="@attr.Name"></span>
+                                            }
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <span class="@sp_class text-secondary">موجودی</span>
+                                        <input style="flex:0 1 20%" type="@type" name="OptionSpec[@index].Stock" value="@if (option != null) { <text> @option.Stock </text>} else { <text>0</text> } " class="@_class" placeholder="موجودی" />
+                                        <span class="@sp_class text-secondary"> قیمت</span>
+                                        <input style="flex:0 1 20%" type="@type" name="OptionSpec[@index].Price" value="@if (option!=null){ <text> @option.Price </text>}else { <text>0</text> } " class="@_class" placeholder="تاثیر قیمت" />
+                                    </div>
+                                </li>
+
+                                    index++;
+                                }
+                            </ul>
+                        </li>
+
+                    </ul>
+
+                }
+
+            </li>
+        }
+
+    </ul>
+
+</section>
+<hr />
+
+@if (Model.Spec != null && Model.Category.spec != null)
+{
+
+    <table class="table table-bordered" id="specInfo">
+        <thead>
+            <tr>
+                <td>عنوان</td>
+                <td>مقدار</td>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+
+                int i = 0;
+                string[] spec = Model.Spec.Split(',');
+
+                foreach (var item in Model.Category.spec.Split(','))
+                {
+                    <tr>
+                        <td> @Html.Raw(item) </td>
+                        <td>
+                            @if (spec.Length > i)
+                            {
+                                <input type="text" name="name" value="@spec[i]" class="form-control specItems" />
+                            }
+                            else
+                            {
+                                <input type="text" name="name" value="" class="form-control specItems" />
+                            }
+
+                        </td>
+                    </tr>
+                    if (!string.IsNullOrEmpty(Model.Spec))
+                    {
+                        i++;
+                    }
+                }
+
+            }
+        </tbody>
+    </table>
+}

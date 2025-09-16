@@ -1,0 +1,111 @@
+﻿@model Sarookwear.Models.DBModels.tblSetting
+
+@{
+    ViewBag.Title = "Update";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3>
+            <a href="/cpanel/setting"><small>برگشت به لیست</small></a>
+        </h3>
+
+    </div>
+    <div class="col-md-4">
+        <a href="javascript:;" class="btn btn-primary btn-save" id="btnSave"><i class="fal fa-save"></i> ذخیره</a>
+    </div>
+</div>
+<section class="page-box">
+
+    @using (Html.BeginForm("Update", "Setting", FormMethod.Post, new { @id = "frmSetting" }))
+    {
+        @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.Id)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Keywords, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.EditorFor(model => model.Keywords, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Keywords, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MinimumOrderTotal, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.EditorFor(model => model.MinimumOrderTotal, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.MinimumOrderTotal, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.FreeShippingValue, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.EditorFor(model => model.FreeShippingValue, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.FreeShippingValue, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.IsShopping, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                <div class="checkbox">
+                    @Html.EditorFor(model => model.IsShopping)
+                    @Html.ValidationMessageFor(model => model.IsShopping, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.OnlyShopingUser, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                <div class="checkbox">
+                    @Html.EditorFor(model => model.OnlyShopingUser)
+                    @Html.ValidationMessageFor(model => model.OnlyShopingUser, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.AddToCart, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                <div class="checkbox">
+                    @Html.EditorFor(model => model.AddToCart)
+                    @Html.ValidationMessageFor(model => model.AddToCart, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IsRial, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                <div class="checkbox">
+                    @Html.EditorFor(model => model.IsRial)
+                    @Html.ValidationMessageFor(model => model.IsRial, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+    </div>
+    }
+
+</section>
+
+@section scripts{
+    <script>
+
+        $('#btnSave').click(function () {
+            $('#frmSetting').submit();
+        })
+    </script>
+}

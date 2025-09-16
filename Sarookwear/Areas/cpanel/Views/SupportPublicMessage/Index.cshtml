@@ -1,0 +1,34 @@
+﻿@model PagingList
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3><i class="fal fa-book"></i> پاسخ های آماده </h3>
+    </div>
+    <div class="col-md-4">
+        <a href="/cpanel/SupportPublicMessage/create" class="btn btn-primary btn-add"><i class="fal fa-plus-square"></i> جدید</a>
+    </div>
+</div>
+<section class="page-box" id="page-container">
+    @Html.Partial("_GridList", Model, new ViewDataDictionary {
+                { "Partial", "_List" },
+                //{ "FilterPartial", "_ListFilter" },
+                { "Model", Model.Entity as IEnumerable<suPublicResponse> }})
+</section>
+
+@section scripts{
+    <script>
+        $(function () {
+            _gridListUrl = "SupportPublicMessage";
+        })
+        $(document).on('click', '#btnView', function () {
+            _gridListUrl = "SupportPublicMessage";
+            LoadList();
+
+        })
+    </script>
+}

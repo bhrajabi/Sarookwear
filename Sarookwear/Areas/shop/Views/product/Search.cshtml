@@ -1,0 +1,30 @@
+﻿@model IEnumerable<Sarookwear.Models.DBModels.tblProduct>
+@{
+    ViewBag.Title = "جستجو" + " | ";
+    Layout = "~/Areas/shop/Views/Shared/_sarookwear_Layout.cshtml";
+}
+<style>
+    .product-list li{
+        margin-bottom:10px;
+    }
+</style>
+<div class="w-container">
+    <h4 style="padding: 30px;">جستجو:"@ViewBag.Text" | تعداد یافته شده:@Model.Count()</h4>
+    <div class="">
+        <div class="row no-gutters w-100 product-list">
+            @Html.Partial("_SlidesProducts", Model,new ViewDataDictionary { {"Class", "col-sm-6 col-md-4 col-lg-3 product-page" } })
+        </div>
+       
+    </div>
+</div>
+
+@section scripts{
+
+    <script>
+        $('#ItemInPage').change(function () {
+            $('#PageItemCount').val($(this).val());
+            $('#ProductIndex').submit();
+        })
+
+    </script>
+}

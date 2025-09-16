@@ -1,0 +1,94 @@
+﻿@using Microsoft.AspNet.Identity
+
+<style>
+    .nav-item li{
+        padding-left:15px;
+    }
+    .nav-item li a{
+        font-size:1em;
+    }
+</style>
+<nav class="navbar " role="navigation" style="margin-bottom: 0">
+    <div class="d-flex  align-items-center">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="javascript:;" id="show-side" data-check="1"><i class="icofont-navigation-menu"></i></a>
+        </div>
+        <ul class="d-flex nav-item">
+            <li>
+                <a href="/cpanel/admin/dashboard" class="tab-tag" id="show-dashboard"> <i class="fa fa-dashboard"></i> داشبورد</a>
+            </li>
+            <li>
+                <a href="/cpanel/groups" class="tab-tag"> <i class="fa fa-sitemap"></i> دسته بندی ها</a>
+            </li>
+            <li>
+                <a href="/cpanel/products" class="tab-tag"> <i class="fa fa-tags"></i> محصولات</a>
+            </li>
+            <li>
+                <a href="/Cpanel/CategorySpecification" class="tab-tag"> <i class="fa fa-bars"></i> مشخصه ها</a>
+            </li>
+            <li>
+                <a href="/Cpanel/CategorySpecification/GroupSpecification" class="tab-tag"> <i class="fa fa-th"></i> مشخصه های گروه ها</a>
+            </li>
+            <li>
+                <a href="/Cpanel/CategorySpecificationItems" class="tab-tag"> <i class="fa fa-sliders"></i> خصوصیات</a>
+            </li>
+            <li>
+                <a href="/cpanel/order" class="tab-tag"> <i class="fa fa-dollar"></i> فروش</a>
+            </li>
+            <li>
+                <a href="/cpanel/Accounts" class="tab-tag"> <i class="fa fa-users"></i> کاربران</a>
+            </li>
+         
+        </ul>
+    </div>
+    @using (Html.BeginForm("LogOff", "Accounts", FormMethod.Post, new { id = "logoutForm", @class = "navbar-left" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <ul class="d-flex align-items-center nav-item">
+
+            <li>
+                <select class="form-control" onchange="userAray(this)">
+                    <option value="-1">
+                        @UserInfo()
+                    </option>
+                    <option value="1">
+                        تغییر کلمه عبور
+                    </option>
+                    <option value="0">
+                        خروج
+                    </option>
+                </select>
+            </li>
+           
+            <li><a> | </a></li>
+            <li>
+                <a href="/" target="_blank" class="fa-3x"><i class="fal fa-globe"></i> مشاهده سایت</a>
+            </li>
+        </ul>
+
+    }
+
+</nav>
+
+<nav>
+    <div class="navbar-default sidebar" role="navigation">
+        <div class="sidebar-nav navbar-collapse">
+            <ul class="nav" id="side-menu">
+                @*@{Html.RenderAction("GetSidebar", "PanelSidebars");}*@
+                @Html.Partial("_Sidebar")
+            </ul>
+
+            <ul class="version-container bg-navy">
+                <li class="text-info">
+                    <i class="fal fa-calendar"></i> امروز:  @DateTime.Now.ToStringShamsiDate()
+                    <hr />
+                </li>
+                <li><h5> <b>ساروک | sarookwear</b></h5></li>
+                @*<li><a href="https://sarookwear.com" target="_blank" style="color:#a5a5a5;"><small>sarookwear.com</small></a></li>*@
+            </ul>
+        </div>
+        <!-- /.sidebar-collapse -->
+    </div>
+    <!-- /.navbar-static-side -->
+</nav>

@@ -1,0 +1,36 @@
+﻿@model Sarookwear.Areas.Mobile.Services.SubmitPaymentResult
+
+@{ ViewBag.Title = "اعتبار سنجی پرداخت";
+    Layout = "~/Areas/shop/Views/Shared/_sarookwear_Layout.cshtml";
+    string className = Model.IsSuccess ? "text-success" : "text-danger"; }
+
+<div class="w-container">
+    <table class="table table-bordered mt-4">
+        <thead>
+            <tr>
+                <td>
+                    نتیجه پرداخت
+                </td>
+                @if (Model.IsSuccess)
+                {
+    <td>مبلغ</td>
+                    <td>شماره پیگیری</td>}
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td class="@className">@Model.Message</td>
+                @if (Model.IsSuccess)
+                {
+    <td>@Model.Amount.ToPrice() تومان</td>
+                    <td>@Model.RefId</td>
+}
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="mt-3">
+        <a href="/" class="blue-button">بازگشت به فروشگاه</a>
+    </div>
+</div>

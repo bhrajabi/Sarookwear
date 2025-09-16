@@ -1,0 +1,59 @@
+﻿@model IEnumerable<tblProductCategory>
+
+@helper getMenu(tblProductCategory category)
+{
+    if (category.Childrens.Any())
+    {
+        foreach (var cat in category.Childrens.Where(c => c.published).OrderBy(c => c.sortedId))
+        {
+            <li class="sub-menu-title">
+                <a href="/shop/products/@cat.aliasname"> @cat.fname </a>
+            </li>
+            foreach (var item in cat.Childrens.Where(c => c.published).OrderBy(c => c.sortedId))
+            {
+
+                <li @if (item.Childrens.Any()) { <text> class="sub-menu-title" </text> }>
+                    <a href="/shop/products/@item.aliasname"> @item.fname </a>
+                </li>
+
+                foreach (var last in item.Childrens.Where(c => c.published).OrderBy(c => c.sortedId))
+                {
+                    <li>
+                        <a href="/shop/products/@last.aliasname"> @last.fname </a>
+                    </li>
+
+                }
+            }
+
+            getMenu(cat);
+
+        }
+
+    }
+
+}
+
+
+
+<div class="nav" id="t-menu">
+    <ul class="root no-padding">
+        @foreach (var item in Model.OrderBy(c => c.sortedId).ToList())
+        {
+            <li class="root-level">
+                <a class="root-level-link" href="/shop/products/@item.aliasname"><b> @item.fname</b> <i class="fa fa-chevron-down"></i></a>
+                <div class="sub-list">
+                    <div class="sub-list-container">
+                        <ul class="sub-menu no-padding">
+                            @getMenu(item)
+                        </ul>
+                    </div>
+
+                </div>
+            </li>
+        }
+    </ul>
+
+    
+</div>
+
+

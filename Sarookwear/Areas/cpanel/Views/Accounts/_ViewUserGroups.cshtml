@@ -1,0 +1,31 @@
+﻿@model ApplicationUser
+
+<fieldset>
+    <legend>
+        لیست گروههای مجاز @Model.FirstName @Model.LastName
+    </legend>
+</fieldset>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>شناسه</th>
+            <th>نام</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.Categories)
+        {
+            <tr>
+                <td>
+                    @item.fid
+                    <input type="hidden" name="groups" value="@item.fid" />
+                </td>
+                <td>@item.fname </td>
+                <td><a href="javascript:;" data-id="@item.fid" data-userId="@Model.Id" class="remove-user"><i class="fa fa-remove"></i></a></td>
+            </tr>
+        }
+    </tbody>
+
+</table>

@@ -1,0 +1,55 @@
+﻿@model  IEnumerable<tblProduct>
+
+
+@if (Model != null && Model.Count() > 0)
+{
+    foreach (var item in Model)
+    {
+        //var check = item.ProductOptions.Where(c => c.CategorySpecificationItem.CategorySpecification.Type < 3).Any();
+        var controller = this.ViewContext.RouteData.Values["action"].ToString().Equals("GetCategoryProducts");
+
+        <li class="@ViewData["Class"] product-item-container w3-animate-zoom mb-3" title="@item.name">
+            @if (User.IsInRole("SupperAdmin"))
+            {
+                <a href="https://www.sarookwear.com/cpanel/Products/Edit?Id=@item.id" target="_blank" style="position: absolute;bottom:10px;right: 25px;width: 100%;z-index:1"><i class="fa fa-edit"></i></a>
+            }
+            <div class="product-item in-spec" id="item-id-@item.id">
+
+                <a href="/shop/product/@item.aliasName" class="w-100" target="_self">
+                    <figure id="p-@item.id" class="p-@item.id">
+
+
+                        <div class="product-image-wrapper p">
+                            <img src="@item.thumbnileImage" alt="@item.aliasName" />
+                            <div class="d-none">
+                                <div class="d-flex flex-row">
+                                    @foreach (var image in item.tblProductMoreImages)
+                                    {
+                                        <img src="@image.thumbnil" alt="@item.aliasName" />
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <figcaption>
+
+                            @if (R.IsShopping)
+                            {
+                                @Components.ProductPrice(item, R)
+
+                                @Html.Partial("_DiscountP", item)
+                            }
+
+                            <p class="m-0 p-0 mt-3">@item.name</p>
+                        </figcaption>
+                    </figure>
+                </a>
+
+            </div>
+        </li>
+    }
+}
+else
+{
+    <h3 class="notfound">موردی یافت نشد</h3>
+}

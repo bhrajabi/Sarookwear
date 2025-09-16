@@ -1,0 +1,237 @@
+﻿@font-face {
+    font-family: 'Vazirmatn-Thin';
+    src: url('../fonts/Vazirmatn-Thin.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Vazirmatn-Medium';
+    src: url('../fonts/Vazirmatn-Medium.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Vazirmatn-Regular';
+    src: url('../fonts/Vazirmatn-Regular.woff2') format('woff2');
+}
+
+
+@font-face {
+    font-family: 'AllisonScript-Regular';
+    src: url('../fonts/AllisonScript-Regular.woff2');
+}
+
+
+body {
+    font-family: 'Vazirmatn-Regular'
+}
+
+ul li {
+    list-style: none
+}
+
+a, a:active, a:visited, a:hover {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+nav#main-menu {
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    right: 0;
+    width: 100%;
+    z-index: 9999;
+    padding: 15px 30px;
+}
+
+    nav#main-menu ul {
+        padding: 0 0 20px 0;
+    }
+
+    nav#main-menu > ul > li {
+        align-items: center;
+        padding: 5px 15px 5px 25px;
+    }
+
+        nav#main-menu > ul > li > span {
+            color: #bab9b9;
+            margin-left: 20px;
+        }
+
+    nav#main-menu > ul li a {
+        color: #5b5858;
+    }
+
+    nav#main-menu > ul li .children {
+        margin-top: 15px;
+    }
+
+
+#loading {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    background: #00000040;
+}
+
+input::placeholder {
+    font-size: 13px;
+}
+
+
+.font-alison {
+    font-family: AllisonScript-Regular
+}
+
+::-webkit-scrollbar {
+    width: 0;
+    height: 2em
+}
+
+::-webkit-scrollbar-button {
+    background: #ccc
+}
+
+::-webkit-scrollbar-track-piece {
+    background: #888
+}
+
+::-webkit-scrollbar-thumb {
+    background: #eee
+}
+
+.font-v-thin {
+    font-family: Vazirmatn-Thin
+}
+
+.font-v-regular {
+    font-family: Vazirmatn-Regular
+}
+
+.blue-button {
+    background-image: linear-gradient(45deg,#1f5090,#1a365e);
+    color: #fff !important;
+    padding: 7px 15px;
+    border-radius: 15px;
+    font-size: .875rem;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+    border: 0;
+}
+
+.green-button {
+    background-image: linear-gradient(45deg,#09be9d,#07e0b8);
+    color: #fff !important;
+    padding: 7px 15px;
+    border-radius: 15px;
+    font-size: .875rem;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+    border: 0;
+}
+
+.red-button {
+    background-image: linear-gradient(45deg,#ea1c30,#b30a1b);
+    color: #fff !important;
+    padding: 7px 15px;
+    border-radius: 15px;
+    font-size: .875rem;
+    display: inline-block;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+    border: 0;
+    /* margin: 15px 0; */
+}
+
+footer {
+    position: sticky;
+    background-color: #fff;
+    bottom: 0;
+}
+
+input, button {
+    box-shadow: none !important;
+}
+
+.cartUp, .cartDown {
+    opacity: .5;
+}
+
+.cartUp, .cartDown, .cartValue {
+    height: 22px;
+    display: flex;
+    align-items: center;
+}
+
+.cartValue {
+    font-size: .65rem;
+}
+
+.otp-input {
+    display: flex;
+    justify-content: center;
+}
+
+    .otp-input input {
+        width: 50px;
+        height: 40px;
+        text-align: center;
+        margin: 0 5px;
+        font-size: 16px;
+    }
+
+.modal-footer {
+    border-top: 0;
+}
+
+.shadow-m {
+    box-shadow: 0 .5rem 1rem !important;
+}
+
+.text-muted {
+    color: #aca7a7 !important;
+}
+
+.form-group {
+    margin-bottom: 10px;
+}
+
+
+#loadingSpinner {
+    position: absolute;
+    z-index: 99999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d3d3d35c;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    right: 0;
+    left: 0;
+}
+
+
+    #loadingSpinner span {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 4px solid rgba(0, 0, 0, 0.1);
+        border-top-color: #ff0000;
+        animation: spin 1s infinite linear;
+    }
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}

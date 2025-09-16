@@ -1,0 +1,422 @@
+﻿@model ApplicationUser
+
+@{
+    ViewBag.Title = "پروفایل | ";
+    Layout = "~/Areas/shop/Views/Shared/_sarookwear_Layout.cshtml";
+}
+<style>
+    .required {
+        border-right: 5px #d21c1c solid;
+    }
+</style>
+<div class="w-container">
+
+    <ul class="tabs no-padding mt-3">
+        <li class="info-wrapper active"><a href="#" data-id="info"><i class="fal fa-folder"></i> اطلاعات کاربری </a></li>
+        <li class="orders-wrapper"><a href="#" data-id="orders"><i class="fal fa-shopping-basket"></i> سفارشهای من </a></li>
+        <li class="favorite-wrapper"><a href="#" data-id="favorite"><i class="fal fa-heart"></i> لیست علاقه مندی ها </a></li>
+        <li class="track-wrapper"><a href="#" data-id="track"><i class="fal fa-search"></i> پیگیری سفارش </a></li>
+        <li class="message-wrapper"><a href="#" data-id="message"><i class="fal fa-envelope"></i> پیامهای دریافتی </a></li>
+        
+    </ul>
+
+    <div id="info" class="tab-item active">
+
+        @using (Html.BeginForm("EditProfile", "Account", FormMethod.Post, new { enctype = "multipart/form-data", id = "idForm" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+
+                @Html.ValidationSummary(true)
+                @Html.HiddenFor(model => model.Id)
+                @Html.HiddenFor(model => model.Mobile)
+                <h5 class="p-3">اطلاعات شخصی</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FirstName, new { @class = "control-label col-md-2" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control required" })
+                                @Html.ValidationMessageFor(model => model.FirstName)
+                            </div>
+                        </div>
+                        <div class="form-group">
+                             @Html.LabelFor(model => model.LastName, new { @class = "control-label col-md-2" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.LastName, new { @class = "form-control required" })
+                                @Html.ValidationMessageFor(model => model.LastName)
+                            </div>
+                        </div>
+                        <div class="form-group">
+                              @Html.LabelFor(model => model.Mobile, new { @class = "control-label col-md-2" })
+                            <div class="col-md-6">
+                                <label class = "form-control">@Model.Mobile</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="form-group">
+                                  @Html.LabelFor(model => model.BirthDate, new { @class = "control-label col-md-2" })
+                                <div class="col-md-3">
+                                    @if (Model.BirthDate == null)
+                                    {
+                                        @Html.Partial("_DatePicker", new DatePicker { Miladi = "BirthDate", Date = DateTime.Now, Shamsi = DateTime.Now.ToShamsi() })
+                                    }
+                                    else
+                                    {
+                                        @Html.Partial("_DatePicker", new DatePicker { Miladi = "BirthDate", Date = Model.BirthDate.Value, Shamsi = Model.BirthDate.Value.ToShamsi() })
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                             @Html.LabelFor(model => model.IdNumber, new { @class = "control-label col-md-6" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.IdNumber, new { @class = "form-control " })
+                                @Html.ValidationMessageFor(model => model.IdNumber)
+                            </div>
+                        </div>
+                        <div class="form-group">
+                             @Html.LabelFor(model => model.CardNumber, new { @class = "control-label col-md-6" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.CardNumber, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.CardNumber)
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-6">
+
+
+                        <div class="form-group">
+                             @Html.LabelFor(model => model.Proviance, new { @class = "control-label col-md-6" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.Proviance, new { @class = "form-control required" })
+                                @Html.ValidationMessageFor(model => model.Proviance)
+                            </div>
+                        </div>
+                        <div class="form-group">
+                              @Html.LabelFor(model => model.City, new { @class = "control-label col-md-6" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.City, new { @class = "form-control required" })
+                                @Html.ValidationMessageFor(model => model.City)
+                            </div>
+                        </div>
+                        <div class="form-group">
+                             @Html.LabelFor(model => model.PostalCode, new { @class = "control-label col-md-6" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.PostalCode, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.PostalCode)
+                            </div>
+                        </div>
+                        <div class="form-group">
+                             @Html.LabelFor(model => model.Address, new { @class = "control-label col-md-6" })
+                            <div class="col-md-6">
+                                @Html.TextAreaFor(model => model.Address, new { @class = "form-control required" })
+                                @Html.ValidationMessageFor(model => model.Address)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 mt-3">
+                        <div class="form-group mt-lg-5">
+                            <div class="col-md-10">
+                                <a href="javascript:;" id="btnSave" class="green-button">ذخیره اطلاعات</a>
+                                <a href="/shop/account/changepass" class="red-button">تغییر کلمه عبور</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        }
+
+    </div>
+    <div class="tab-item" id="orders">
+        <h5 class="p-3">سفارش های من</h5>
+        <div class="table-responsive">
+            @Html.Partial("_UserOrders", Model.Orders)
+        </div>
+
+    </div>
+    <div class="tab-item" id="track">
+        <h5 class="p-3">پیگیری سفارش</h5>
+        <div class="col-md-3"><input type="text" name="order-id" value="" class="form-control" placeholder="شماره پیگیری را وارد نمایید" /></div>
+        <div class="col-md-12">
+            <a href="javascript:;" class="red-button mt-3 mb-3 track-order">نمایش</a>
+        </div>
+        <div class="track-order-container"></div>
+    </div>
+    <div class="tab-item" id="favorite">
+        <h5 class="p-3">لیست علاقه مندی ها</h5>
+        <div class="table-responsive">
+            @Html.Partial("_UserFavorite", Model.ProductFavorite)
+        </div>
+    </div>
+    <div class="tab-item" id="message">
+        <h5 class="p-3">پیامهای دریافتی</h5>
+
+    </div>
+    
+</div>
+
+<div class="modal fade" id="DateModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header ">
+                <div>
+                    <h5 class="modal-title" id="exampleModalLabel">تقویم شمسی</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="date-header"></div>
+            </div>
+            <div class="modal-body date-body table-responsive">
+
+            </div>
+            @*<div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>*@
+        </div>
+    </div>
+</div>
+
+<div id="ThumbModal" class="modal" data-easein="bounce" role="dialog">
+    <div class="modal-dialog" id="ThumbModal-Dialog">
+        <div class="modal-content" id="ThumbModal-Content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">
+                </h4>
+            </div>
+            <div class="modal-body">
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+
+@section scripts{
+
+    <script>
+
+        $(function () {
+
+            let param = getUrlVars()["t"];
+
+            switch (param) {
+                case 'orders': scrollToAnchor('orders');
+                    break;
+                case 'track': scrollToAnchor('track');
+                    break;
+                case 'messages': scrollToAnchor('message');
+                    break;
+                case 'favorite': scrollToAnchor('favorite');
+                    break;
+            }
+        })
+        function getUrlVars() {
+            var vars = [], hash;
+            var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+            for (var i = 0; i < hashes.length; i++) {
+                hash = hashes[i].split('=');
+                vars.push(hash[0]);
+                vars[hash[0]] = hash[1];
+            }
+            return vars;
+        }
+        $(document).find('#btnSave').click(function () {
+            var id = parseInt($(this).attr('data-id'));
+            $.ajax({
+                url: '/shop/account/editprofile',
+                type: 'post',
+                data: $('#idForm').serialize(),
+                beforeSend: function () {
+                    toastr.info('لطفاً چند لحظه منتظر بمانید', 'در حال درخواست');
+                },
+                success: function (r) {
+                    toastr.remove();
+                    eval(r.Script);
+                    setTimeout(function () {
+                        toastr.remove();
+                    }, 2000)
+                    var t = getUrlVars()["url"];
+                    if (t.startsWith('cart')) {
+                        document.location.href = '/shop/cart/review';
+                    }
+                }
+            });
+        })
+
+       
+
+        $(document).on('click', '.view-order', function () {
+
+            var id = $(this).attr('data-id');
+            $.ajax({
+                url: '/shop/account/viewOrder',
+                type: 'post',
+                data: { id: id },
+                beforeSend: function () {
+                    toastr.info('لطفاً چند لحظه منتظر بمانید', 'در حال درخواست');
+                },
+                success: function (r) {
+                    toastr.remove();
+                    eval(r.Script);
+                    setTimeout(function () {
+                        toastr.remove();
+                    }, 2000)
+
+                    //$('#ThumbModal .modal-body').html(r.Html);
+                    //$('#ThumbModal').modal();
+                    var w = $(window).width() - 200;
+                    var h = $(window).height() - 100;
+
+                    let data = [{
+                        title: 'جزئیات سفارش',
+                        html: r.Html,
+                        width: w,
+                        height: h
+                    }];
+                    PopupChat(data)
+                }
+            });
+        })
+        $(document).find('.track-order').click(function () {
+
+            if ($('input[name="order-id"]').val() === '') {
+                toastr.warning('شماره پیگیری را وارد نمایید', 'توجه');
+                return;
+            }
+
+            $.ajax({
+                url: '/shop/account/trackOrder',
+                type: 'post',
+                data: { id: $('input[name="order-id"]').val() },
+                beforeSend: function () {
+                    toastr.info('لطفاً چند لحظه منتظر بمانید', 'در حال درخواست');
+                },
+                success: function (r) {
+                    toastr.remove();
+                    eval(r.Script);
+                    setTimeout(function () {
+                        toastr.remove();
+                    }, 2000)
+
+                    $('.track-order-container').html(r.Html);
+                }
+            });
+        })
+
+        function scrollToAnchor(aid) {
+
+            var aTag = $("#" + aid);
+
+            $('html,body').animate({ scrollTop: aTag.offset().top }, 'slow');
+
+            $('.tabs li.active').removeClass('active');
+
+            $('.tabs li.' + aid + '-wrapper').addClass('active');
+
+            $('.tab-item.active').removeClass('active');
+
+            $(aTag).addClass('active');
+        }
+
+        function ShowServiceInfo(a) {
+            var id = $(a).attr('data-id');
+            var itemId = $(a).attr('data-ItemId');
+
+            var text = '<div>' +
+                '<p><b> ساروکی عزیز</b></p>' +
+                '<p>با تشکر از حسن انتخاب شما این دستگاه در صورت نصب توسط نمایندگان غیر مجاز در صورت رعایت موارد ذیل شامل گارانتی میباشد:</p>' +
+                '<ul>' +
+                ' <li>1-	نصب با توجه به مشخصات محصولات، کارشناسی صحیح محل نصب و انتخاب وزن متناسب</li>' +
+                '<li>2-	کلیه تجهیزات و لوازم جانبی از قبیل ریموت و مرکز..... می بایست محصولات شرکت ساروک باشد (عیوب حاصل از بکارگیری قطعات متفرقه شامل گارانتی نمی باشد )</li>' +
+                '<li>3-	هرگونه دستکاری توسط افراد غیر مجاز، خدشه و یا کندن برچسب ستومان دستگاه و شماره ستومان برگه ضمانتنامه، موجب ابطال گارانتی می شود</li>' +
+                '<li>4-  کلیه شرایط مندرج در کارت ضمانت محصول </li>' +
+                '</ul>' +
+                '<br />' +
+                '<a href="javascript:;" class="green-button" data-id="' + id + '" data-ItemId="' + itemId+'" onclick="OkService(this)">موارد فوق مطالعه و مورد قبول میباشد</a> ' +
+
+                '</div>';
+
+            let data = [{
+                title: 'نصب و راه اندازی',
+                html: text,
+                width: 600,
+                height: 500
+            }];
+
+            PopupChat(data)
+        }
+
+        function ShowRejectInfo(a) {
+            var id = $(a).attr('data-id');
+
+            var text = '<div>' +
+                '<p><b> ساروکی عزیز</b></p>' +
+                '<p>با تشکر از حسن انتخاب شما توجه نمایید،تنها در موارد زیر شما قادر هستید تا کالای خریداری شده را مرجوع نمایید:</p>' +
+                '<ul>' +
+                '<li>1- کالای دریافت شده دچار مشکل فنی باشد.</li>' +
+                '<li>2-	کالای دریافت شده دچار مشکل ظاهری باشد.</li>' +
+                '<li>3-	کالای دریافت شده غیر اصل و با برند نامعتبر ارسال شده باشد.</li>' +
+                '<li>4- مدل کالای دریافت شده با مدل کالای خریداری شده یکسان نباشد. </li>' +
+                '<li>5- از مدت زمان اعلام شده جهت مرجوع کالا نگذشته باشد.</li>' +
+                '</ul>' +
+                '<br />' +
+                '<a href="javascript:;" class="green-button" data-id="' + id + '"  onclick="RejectProduct(this)">موارد فوق مطالعه و مورد قبول میباشد</a> ' +
+
+                '</div>';
+
+            let data = [{
+                title: 'مرجوع کالا',
+                html: text,
+                width: 600,
+                height: 500
+            }];
+            PopupChat(data)
+        }
+
+        function RejectProduct(a) {
+            var Id = $(a).attr('data-id');
+
+            $.ajax({
+                url: '/shop/cart/Reject',
+                type: 'post',
+                data: { id: Id },
+                beforeSend: function () {
+                    toastr.info('لطفاً چند لحظه منتظر بمانید', 'در حال درخواست');
+                },
+                success: function (r) {
+                    eval(r.Script);
+                    setTimeout(function () {
+                        document.location.reload();
+                    },300)
+                }
+            })
+        }
+
+        function OkService(a) {
+            var id = $(a).attr('data-id');
+            var itemId = $(a).attr('data-ItemId');
+
+            $.ajax({
+                url: '/shop/cart/OkService',
+                type: 'post',
+                data: { id: id, itemId: itemId },
+                beforeSend: function () {
+                    toastr.info('لطفاً چند لحظه منتظر بمانید', 'در حال درخواست');
+                },
+                success: function (r) {
+                    eval(r.Script);
+                }
+            })
+        }
+    </script>
+}

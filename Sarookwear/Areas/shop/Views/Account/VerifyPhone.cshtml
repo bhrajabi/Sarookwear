@@ -1,0 +1,64 @@
+﻿
+@{ ViewBag.Title = "اعتبار سنجی ";
+                Layout = "~/Areas/shop/Views/Shared/_sarookwear_Layout.cshtml"; }
+
+<div class="w-container">
+    <div class="box mt-3 p-3">
+        <h4 class="mt-3 text-center">
+            <i class="fal fa-check-circle"></i>   فعال سازی حساب کاربری
+        </h4>
+        <div class="col-md-5">
+            <p>کد فعال سازی به شماره @ViewBag.Phone ارسال شده است. <small><a href="javascript:;" class="text-danger btn-resend">ارسال مجدد کد</a></small></p>
+            <p><small><a href="/shop/account/register" class="text-info">تغییر شماره</a></small></p>
+            <form action="/shop/account/activeAccount" method="post">
+                <input type="text" name="code" value="" maxlength="6" class="txt-mobile mt-1 mb-4" placeholder="کد دریافت شده را وارد نمایید" style="font-size:16px" />
+                <a href="javascript:;" onclick="verify();" class="red-button">فعال سازی حساب</a>
+
+                <input type="hidden" name="phone" value="@Request.QueryString["phoneNumber"].ToString()" />
+                <input type="hidden" name="key" value="@Request.QueryString["key"].ToString()" />
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+    <script>
+
+        function verify() {
+            $.ajax({
+                url: '/shop/account/activeAccount',
+                type:'post',
+                data: {
+                    code: $('input[name="code"]').val(),
+                    key:$('input[name="key"]').val(),
+                    phoneNumber:$('input[name="phone"]').val() },
+                beforeSend:function () {
+                    toastr.info('لطفاً چند لحظه منتظر بمانید', 'در حال درخواست');
+                },
+                success: function (r) {
+                    eval(r.Script);
+                    if (r.Success) {
+                        document.location.href = "/";
+                    }
+                }
+            })
+        }
+
+        $('.btn-resend').click(function () {
+            $.ajax({
+                url: '/shop/account/register',
+                type: 'post',
+                data: {
+                    Phone: $('input[name="phone"]').val(),
+
+                    },
+                success: function (r) {
+                    if (r.Success) {
+                        eval(r.Script)
+                    }
+                }
+            })
+        })
+    </script>
+}

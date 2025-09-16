@@ -1,0 +1,115 @@
+﻿/* Mobile S - 320px*/
+@media (min-width: 320px) and (max-width:375px) {
+    .product-images li {
+        height: auto;
+    }
+
+    .w-75 {
+        width: 100% !important;
+    }
+
+    .popup-view {
+        padding: 15px;
+    }
+
+        .popup-view .popup {
+            width: 100% !important;
+            height: auto !important;
+        }
+
+    section#product-info .left-side {
+        max-width: 100%;
+    }
+
+    .box .box-title {
+        font-size: 1rem;
+    }
+
+    .product-info-description {
+        padding: 10px;
+    }
+
+    .product-info .product-info-sec {
+        margin-top: 10px !important;
+    }
+
+        .product-info .product-info-sec h4 {
+            font-size: 1rem;
+            line-height: 34px;
+            font-weight: bold;
+            padding: 0 !important;
+        }
+
+    .product-info .product-info-btns {
+        position: unset;
+    }
+
+    ul.breadcrumb.no-padding {
+        list-style: none;
+        margin: 0 0 -10px;
+        padding: 0;
+        color: #929292;
+        max-width: 100%;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        overflow-x: auto;
+        -webkit-flex-wrap: nowrap;
+        -ms-flex-wrap: nowrap;
+        flex-wrap: nowrap;
+        font-size: 11px;
+        font-size: .786rem;
+        line-height: 2;
+    }
+
+    ul.breadcrumb li {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -webkit-align-items: center;
+        -ms-flex-align: center;
+        align-items: center;
+        white-space: nowrap;
+        vertical-align: middle;
+        flex-wrap: nowrap;
+    }
+
+    .product-images {
+        display: none !important;
+    }
+
+    .product-info .product-info-sec {
+        border-right: 0;
+    }
+
+    .w-container, .row > [class^="col-"] {
+        padding-right: 4px;
+        padding-left: 4px;
+    }
+
+    .row {
+        margin-left: -4px;
+        margin-right: -4px;
+    }
+
+    header {
+        padding-right: 4px;
+        padding-left: 4px;
+        padding-bottom: 15px;
+    }
+}
+/* Mobile M - 375px*/
+@media (max-width: 375px) {
+}
+/* Mobile L - 425px*/
+@media (max-width: 425px) {
+}
+/* Tablet - 768px*/
+@media (max-width: 768px) {
+}
+/* Laptop - 1024px*/
+@media (max-width: 1024px) {
+}

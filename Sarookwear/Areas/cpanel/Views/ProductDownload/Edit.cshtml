@@ -1,0 +1,76 @@
+﻿@model Sarookwear.Models.DBModels.tblProductDownload
+
+@{
+    ViewBag.Title = "ویرایش فایل قابل دانلود | ";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+<div class="row">
+    <div class="col-md-8">
+        <h3>
+            ویرایش فایل قابل دانلود
+            <a href="/cpanel/ProductDownload"><small>برگشت به لیست</small></a>
+        </h3>
+
+    </div>
+    <div class="col-md-4">
+        <a href="javascript:;" class="btn btn-primary btn-save" id="btnSave"><i class="fal fa-save"></i> ذخیره</a>
+    </div>
+</div>
+<div class="page-box">
+
+
+    @using (Html.BeginForm("Edit", "ProductDownload", FormMethod.Post, new { enctype = "multipart/form-data", id = "Form" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+
+            <hr />
+            @Html.ValidationSummary(true)
+            @Html.HiddenFor(model => model.Id)
+            <div class="form-group">
+                @Html.LabelFor(model => model.Title, new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Title)
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.ProductId, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-3">
+                    <div class="input-container">
+                        <a href="javascript:;" onclick="Popup('محصولات', 'Products', '_ProductId', 'ProductId');" class="btn btn-default">...</a>
+                        <input type="text" id="_ProductId" name="_ProductId" class="form-control" readonly value="@Model.Product.name" />
+                        <input type="hidden" name="ProductId" id="ProductId" value="@Model.ProductId" />
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Link, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-3">
+                    <div class="input-container">
+                        <a href="javascript:;" onclick="OPM('pic', 'FileManager', 'مدیریت فایل');" class="btn btn-default">...</a>
+                        <input type="text" id="pic" name="Link" class="form-control" readonly value="@Model.Link" />
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Published, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.Published, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Published)
+                </div>
+            </div>
+        </div>
+    }
+</div>
+@section scripts{
+
+    <script>
+
+        $('#btnSave').click(function () {
+            $('#Form').submit();
+        })
+    </script>
+}
+

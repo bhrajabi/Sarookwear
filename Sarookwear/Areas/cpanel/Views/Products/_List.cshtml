@@ -1,0 +1,118 @@
+﻿@model IEnumerable<tblProduct>
+@{ int rowNo = ViewData["Start"].ToInt32(); }
+<style>
+    .buttons-wrapper {
+        padding: 0;
+        justify-content: space-around;
+        margin: 0;
+        display: flex;
+    }
+
+    .identityName span:after {
+        content: '/';
+        margin: 0 5px;
+    }
+
+    .identityName span:last-child:after {
+        display: none;
+    }
+
+    .identityName span > a {
+        font-size: 1rem;
+        color: #ffffff;
+    }
+
+    .identityName span:last-child > a {
+        font-size: 1rem;
+        color: #f44336 !important;
+    }
+</style>
+<div class="table-responsive">
+    <table class="table table-bordered table-hover table-striped">
+        <thead>
+            <tr>
+                <th>#</th>
+
+                <th class="sortable d-none">
+                    @Html.DisplayNameFor(model => model.id)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.mediumImage)
+                </th>
+                <th class="sortable">
+                    @Html.DisplayNameFor(model => model.name)
+                </th>
+
+                <th width="15%">
+                    قیمت
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.published)
+                </th>
+
+                <th width="15%"></th>
+            </tr>
+        </thead>
+        <tbody class="table-body">
+            @foreach (var item in Model)
+            {
+                <tr class="center-items">
+
+                    <td class="per identity" data-id="@item.id">@(rowNo += 1)</td>
+
+                    <td class="per d-none">@Html.DisplayFor(modelItem => item.id)</td>
+
+                    <td><img src="@item.thumbnileImage" width="48" class="rounded" /></td>
+
+                    <td class="identityName text-right" data-value="@item.name">
+                        @Html.DisplayFor(modelItem => item.name)
+                        <div>
+                            @if (item.tblProductCategory != null)
+                            {
+                                path.Clear();
+                                var List = GetParent(item.tblProductCategory);
+                                List.Reverse();
+                                foreach (var items in List)
+                                {
+                                    <span>
+                                        <a href="javascript:;" onclick="showGroup('fpid', '@items.fid', '@items.fname')">@items.fname</a>
+                                    </span>
+                                }
+                            }
+                        </div>
+                        <div class="d-flex align-items-center h-100 gap-2">
+                            @if (@item.DiscountId > 0)
+                            {
+                                <span class="bg-danger text-white p-1 ms-auto"> @item.Discount.Percent%</span>
+                            }
+                        </div>
+                    </td>
+
+                    <td class="d-flex">
+                        <small>تومان</small> <input value="@item.newPrice.ToPrice()" class="form-control fa-1x" id="product-@item.id" />
+                        <a class="btn btn-primary btn-sm" onclick="savePrice(@item.id)"><i class="fal fa-save"></i></a>
+                    </td>
+
+                    <td>
+                        <input type="checkbox" name="name" @if (item.published) { <text> checked</text> } onchange="savePaublish(@item.id,this)" />
+                    </td>
+
+                    <td style="padding:0 !important ;">
+
+                        <ul class="buttons-wrapper">
+                            <li><a href="javascript:;" class="text-success" data-id="@item.id" onclick="Modal('/cpanel/ProductDownload/Create?Id=@item.id','آپلود فایل برای @item.name',false)"><i class="fal fa-upload"></i></a></li>
+                            <li><a href="/cpanel/Products/Copy/@item.id" class="text-light"><i class="fal fa-copy"></i></a></li>
+                            <li><a href="/shop/product/@item.aliasName" class="text-success" target="_blank"><i class="fal fa-eye"></i></a></li>
+                            <li><a href="/cpanel/Products/Edit?Id=@item.id" class="text-info"><i class="fal fa-edit"></i></a></li>
+                            <li><a href="javascript:;" class="text-warning" onclick="Modal('/cpanel/Products/Edit?Id=@item.id','ویرایش @item.name',false)"><i class="fal fa-window-restore"></i></a></li>
+                            <li><a href="/cpanel/Products/Delete?Id=@item.id" class="text-danger" onclick="return confirm('آیا برای حذف این مورد اطمینان دارید؟')"><i class="fal fa-remove"></i></a></li>
+                        </ul>
+
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,93 @@
+﻿@model DateViewModel
+@using System.Globalization;
+
+@{
+
+    string className = "";
+    string activeDay = "";
+
+    PersianCalendar pc = new PersianCalendar();
+    int DaysInMonth = pc.GetDaysInMonth(Model.Year, Model.Month);
+    DateTime dt = pc.ToDateTime(Model.Year, Model.Month, 1, 1, 1, 1, 1, 1);
+    int StartWeekNumber = pc.GetDayOfWeek(dt).GetWeekPosition();
+    int start = 1;
+    List<int> days = new List<int>();
+
+    for (int i = 1, d = 1; i <= 5; i++)
+    {
+        for (int x = 1; x <= 7; x++, d++)
+        {
+            if (d > StartWeekNumber)
+            {
+                days.Add(start);
+
+                if (i == 5 && x == 7)
+                {
+                    int temp = start;
+                    for (int m = 0; m < DaysInMonth - start; m++)
+                    {
+                        days[m] = ++temp;
+                    }
+                }
+
+                start++;
+            }
+            else
+            {
+                days.Add(-1);
+            }
+
+            if (start > DaysInMonth)
+            {
+                break;
+            }
+        }
+    }
+
+}
+
+<table class="B_days">
+    <thead>
+        <tr>
+            <th>شنبه</th>
+            <th><span class="per">1</span>شنبه</th>
+            <th><span class="per">2</span>شنبه</th>
+            <th><span class="per">3</span>شنبه</th>
+            <th><span class="per">4</span>شنبه</th>
+            <th><span class="per">5</span>شنبه</th>
+            <th>جمعه</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (int i = 0; i < days.Count;)
+        {
+            if (i % 7 == 0)
+            {
+                <tr>
+                    @for (int u = 1; u <= 7; u++, i++)
+                    {
+                        if (i >= days.Count)
+                        {
+                            break;
+                        }
+
+                        if (days[i] != -1)
+                        {
+                            DateTime checkHoliday = pc.ToDateTime(Model.Year, Model.Month, days[i], 1, 1, 1, 1, 1);
+
+                            if (checkHoliday.Date == Model.CurrentDate.Date) { activeDay = "active"; } else { activeDay = ""; }
+
+                            if (checkHoliday.DayOfWeek.GetWeekPosition() == 6) { className += "holiday"; } else { className = ""; }
+
+                            <td><a href="javascript:;" class="@className @activeDay " title="@checkHoliday.ToStringShamsiDate()" data-miladi="@checkHoliday.Date.ToString("yyyy/MM/dd")" data-shamsi="@checkHoliday.Date.ToShamsi()"><span class="per">@days[i]</span> </a> </td>
+                        }
+                        else
+                        {
+                            <td></td>
+                        }
+                    }
+                </tr>
+            }
+        }
+    </tbody>
+</table>

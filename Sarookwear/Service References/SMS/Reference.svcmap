@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="f8314f12-a9ea-4db6-9755-a6f41e4ac693" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://payamak-service.ir/SendService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="SendService.xsd" MetadataType="Schema" ID="9776953a-ff50-4ba3-9dff-72961f3f869a" SourceId="1" SourceUrl="http://payamak-service.ir/SendService.svc?xsd=xsd2" />
+    <MetadataFile FileName="SendService1.xsd" MetadataType="Schema" ID="c78e625c-c93c-41bc-87bd-b6af43beb95a" SourceId="1" SourceUrl="http://payamak-service.ir/SendService.svc?xsd=xsd1" />
+    <MetadataFile FileName="SendService2.xsd" MetadataType="Schema" ID="b5aef102-5ea8-4fbd-8002-f8a9ed435885" SourceId="1" SourceUrl="http://payamak-service.ir/SendService.svc?xsd=xsd0" />
+    <MetadataFile FileName="SendService.disco" MetadataType="Disco" ID="e1b26f58-6c87-45db-b29b-c6cf29f0753b" SourceId="1" SourceUrl="http://payamak-service.ir/SendService.svc?disco" />
+    <MetadataFile FileName="SendService.wsdl" MetadataType="Wsdl" ID="1f3651c1-26de-4ebb-9eb7-47ccf2a4eb44" SourceId="1" SourceUrl="http://payamak-service.ir/SendService.svc?wsdl" />
+    <MetadataFile FileName="SendService3.xsd" MetadataType="Schema" ID="e9846fdc-ab70-4cc6-be59-de675da38379" SourceId="1" SourceUrl="http://payamak-service.ir/SendService.svc?xsd=xsd5" />
+    <MetadataFile FileName="SendService4.xsd" MetadataType="Schema" ID="5d855980-405d-4af8-be25-230882c91949" SourceId="1" SourceUrl="http://payamak-service.ir/SendService.svc?xsd=xsd4" />
+    <MetadataFile FileName="SendService5.xsd" MetadataType="Schema" ID="c117cca4-6b97-4691-b48e-1780917c3a80" SourceId="1" SourceUrl="http://payamak-service.ir/SendService.svc?xsd=xsd3" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

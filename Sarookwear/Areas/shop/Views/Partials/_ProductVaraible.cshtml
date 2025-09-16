@@ -1,0 +1,54 @@
+﻿@model tblProduct
+@{
+    var xcolor = Model.ColorSizeStocks.GroupBy(c => c.Color);
+    var xsize = Model.ColorSizeStocks;
+}
+<style>
+    ul.d-flex.filter-size li {
+        margin-left: 10px;
+        padding: 3px;
+        background: #ededed;
+        width: 50px;
+        justify-content: center;
+        transition: all .5s ease;
+    }
+
+        ul.d-flex.filter-size li.active {
+            background: #ffa900;
+        }
+
+        ul.d-flex.filter-size li:hover {
+            background: #ffa900;
+        }
+
+        ul.d-flex.filter-size li > a {
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+</style>
+
+<div class="mt-3">
+    <form action="/" method="post">
+        <select class="form-control w-50 mb-2 color-option" onchange="handleOnchange(this)" id="product-color">
+            @foreach (var color in xcolor)
+            {
+                var x = Model.ColorSizeStocks.FirstOrDefault(c => c.Color!=null && c.Color.Name == color.Key.Name);
+                if (x != null)
+                {
+                    <option value="@color.Key.Id" data-image="@x.Image" data-id="@color.Key.Id">
+                        @color.Key.Name
+                    </option>
+                }
+            }
+
+        </select>
+        @if (xcolor != null)
+        {
+            <ul class="d-flex filter-size">
+                @Html.Partial("_ProductSizes", new ViewDataDictionary { { "Key", xcolor.FirstOrDefault().Key }, { "Rows", xsize } })
+            </ul>
+        }
+        <input type="hidden" id="selected-varaible" name="name" value="" />
+    </form>
+</div>

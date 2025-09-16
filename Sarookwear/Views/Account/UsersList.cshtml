@@ -1,0 +1,119 @@
+﻿@model IEnumerable<Sarookwear.Models.DBModels.tblUser>
+
+@{
+    ViewBag.Title = "لیست کاربران | ";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="breadcrumb">
+    <ul>
+        <li><a href="/Admin/Index">صفحه نخست</a></li>
+        <li><span>لیست کاربران</span></li>
+    </ul>
+</div>
+<br />
+
+<div class="create">
+    @Html.ActionLink("ایجاد کاربر جدید", "Register", null, new { @class = "btn btn-success" })
+</div>
+<table class="table">
+    <tr class="table-header">
+        <th>
+            # ردیف
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UserName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Password)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Roles)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BirthDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Mobile)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Tell)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Gender)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Status)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.Address)
+        </th>
+
+        <th></th>
+    </tr>
+    @{int rowNo = 0;}
+    @foreach (var item in Model)
+    {
+        <tr class="table-rowdata">
+            <td>
+                @(rowNo += 1)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Password)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Roles)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BirthDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Mobile)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Tell)
+            </td>
+            <td>
+                @if (item.Gender)
+                {
+                    <span>مرد</span>
+                }
+                else
+                {
+                    <span>زن</span>
+                }
+            </td>
+            <td>
+                @if (Convert.ToBoolean(item.Status))
+                {
+                    <span>فعال</span>
+                }
+                else
+                {
+                    <span>غیرفعال</span>
+                }
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Address)
+            </td>
+
+            <td>
+                @Html.ActionLink("ویرایش", "EditUser", new { id = item.Id, Name = item.Name }, new { @class = "btn btn-info" }) |
+                @Html.ActionLink("حذف", "DeleteUser", new { id = item.Id, Name = item.Name }, new { @class = "btn btn-danger" })
+            </td>
+        </tr>
+    }
+
+</table>
+

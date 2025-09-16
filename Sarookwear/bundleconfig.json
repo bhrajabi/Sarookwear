@@ -1,0 +1,104 @@
+[
+  {
+    "outputFileName": "Content/mnu.min.css",
+    "inputFiles": [
+      "Content/mnu.css"
+    ]
+  },
+  {
+    "outputFileName": "Content/Site.min.css",
+    "inputFiles": [
+      "Content/Site.css"
+    ]
+  },
+  {
+    "outputFileName": "Content/bootstrap.min.css",
+    "inputFiles": [
+      "Content/bootstrap.css"
+    ]
+  },
+  {
+    "outputFileName": "Content/jquery-ui.min.css",
+    "inputFiles": [
+      "Content/jquery-ui.css"
+    ]
+  },
+  {
+    "outputFileName": "Content/ProductsStyle.min.css",
+    "inputFiles": [
+      "Content/ProductsStyle.css"
+    ]
+  },
+  {
+    "outputFileName": "Content/font-awesome.min.css",
+    "inputFiles": [
+      "Content/font-awesome.css"
+    ]
+  },
+  {
+    "outputFileName": "Content/media.min.css",
+    "inputFiles": [
+      "Content/media.css"
+    ]
+  },
+  {
+    "outputFileName": "Content/Site_ftp.min.css",
+    "inputFiles": [
+      "Content/Site_ftp.css"
+    ]
+  },
+  {
+    "outputFileName": "Content/assets/css/cssrtl.min.css",
+    "inputFiles": [
+      "Content/assets/css/cssrtl.css"
+    ]
+  },
+  {
+    "outputFileName": "Content/assets/js/scripts.min.js",
+    "inputFiles": [
+      "Content/assets/js/scripts.js"
+    ]
+  },
+  {
+    "outputFileName": "Content/light-gallery/lightslider.min.js",
+    "inputFiles": [
+      "Content/light-gallery/lightslider.js"
+    ]
+  },
+  {
+    "outputFileName": "Content/light-gallery/slilder.min.js",
+    "inputFiles": [
+      "Content/light-gallery/slilder.js"
+    ]
+  },
+  {
+    "outputFileName": "Content/light-gallery/slider.min.js",
+    "inputFiles": [
+      "Content/light-gallery/slider.js"
+    ]
+  },
+  {
+    "outputFileName": "Parallex/js/jquery.cslider.min.js",
+    "inputFiles": [
+      "Parallex/js/jquery.cslider.js"
+    ]
+  },
+  {
+    "outputFileName": "Parallex/js/modernizr.custom.28468.min.js",
+    "inputFiles": [
+      "Parallex/js/modernizr.custom.28468.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/main.min.js",
+    "inputFiles": [
+      "Scripts/main.js"
+    ]
+  },
+  {
+    "outputFileName": "Content/Siteltr.min.css",
+    "inputFiles": [
+      "Content/Siteltr.css"
+    ]
+  }
+]

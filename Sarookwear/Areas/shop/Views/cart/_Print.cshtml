@@ -1,0 +1,16 @@
+﻿@using Stimulsoft.Report.Mvc;
+
+<section class="page-box PrintBOX w-container" id="page-container  ">
+    @Html.Stimulsoft().StiMvcViewer("aaa", new StiMvcViewerOptions
+{
+    GetReportSnapshot = "PrintPage",
+            ViewerEvent = "ViewerEvent",
+            PrintReport = "PrintReport",
+        },
+    Server =
+    {
+        GlobalReportCache = false
+    }
+})
+</section>
+

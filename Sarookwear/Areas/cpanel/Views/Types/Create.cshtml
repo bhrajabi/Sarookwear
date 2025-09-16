@@ -1,0 +1,66 @@
+﻿@model tblProductType
+
+    @{
+        ViewBag.Title = "مدل جدید";
+        Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+    }
+
+    <div class="row">
+        <div class="col-md-8">
+            <h3>
+                نوع ها
+                <a href="/cpanel/Types"><small>برگشت به لیست</small></a>
+            </h3>
+
+        </div>
+        <div class="col-md-4">
+            <a href="javascript:;" class="btn btn-primary btn-save" id="btnSave"><i class="fal fa-save"></i> ذخیره</a>
+        </div>
+    </div>
+    <section class="page-box">
+
+        @using (Html.BeginForm("Create", "Types", FormMethod.Post, new { enctype = "multipart/form-data", id = "Form" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="form-group">
+                    @Html.LabelFor(model => model.CategoryId, "fpid", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-3">
+                        <div class="input-container">
+                            <a href="javascript:;" onclick="Popup('دسته بندی ها', 'Groups', '_CategoryId', 'CategoryId');" class="btn btn-default">...</a>
+                            <input type="text" id="_CategoryId" name="_CategoryId" class="form-control" readonly value="" />
+                            <input type="hidden" name="CategoryId" id="CategoryId" value="" />
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.name, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-4">
+                        @Html.EditorFor(model => model.name, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.name, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        }
+    </section>
+
+    @section scripts{
+       
+        <script>
+
+            $('#btnSave').click(function () {
+                $.ajax({
+                    url: '/cpanel/Types/Create',
+                    type: 'post',
+                    data: $('#Form').serialize(),
+                    success: function (result) {
+                        eval(result.Script);
+                    }
+                });
+            })
+        </script>
+    }
+

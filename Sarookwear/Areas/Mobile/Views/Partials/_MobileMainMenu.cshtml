@@ -1,0 +1,72 @@
+﻿@{
+    var categories = Groups(1);
+}
+
+<nav id="main-menu">
+    <ul class="bg-white rounded">
+        @if (UserIsConnected)
+        {
+            var name = !string.IsNullOrEmpty(Account.FirstName) && !string.IsNullOrEmpty(Account.LastName) ?
+                Account.FirstName + " " + Account.LastName : Account.UserName;
+            <li>
+                <a href="/mobile/account/user-info" class="text-danger">
+                    @name
+                </a>
+            </li>
+        }
+        else
+        {
+            <li>
+                <a href="javascript:;" class="text-danger showMenu" onclick="login()">ورود</a>
+            </li>
+        }
+
+        <li>
+            <a href="/mobile">صفحه نخست</a>
+        </li>
+
+        @foreach (var item in categories)
+        {
+            <li>
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <a href="/mobile/products/@item.aliasname">@item.fname</a>
+                    <div class="float-end" style="cursor:pointer" onclick="showSubMenu(this)"> @Icons.SVGArrowLeft()</div>
+                </div>
+
+                @if (item.Childrens.Any())
+                {
+                    <ul class="children" style="display:none">
+                        @foreach (var ch1 in item.Childrens)
+                        {
+                            <li>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <a href="/mobile/products/@ch1.aliasname">@ch1.fname</a>
+
+                                    @if (ch1.Childrens.Any())
+                                    {
+                                        <div class="float-end" style="cursor:pointer" onclick="showSubMenu(this)"> @Icons.SVGArrowLeft()</div>
+                                    }
+                                </div>
+
+                                @if (ch1.Childrens.Any())
+                                {
+                                    <ul class="children" style="display:none">
+                                        @foreach (var ch2 in item.Childrens)
+                                        {
+                                            <li>
+                                                <a href="/mobile/products/@ch2.aliasname">@ch2.fname</a>
+                                            </li>
+                                        }
+                                    </ul>
+                                }
+
+                            </li>
+                        }
+                    </ul>
+                }
+            </li>
+        }
+
+    </ul>
+</nav>

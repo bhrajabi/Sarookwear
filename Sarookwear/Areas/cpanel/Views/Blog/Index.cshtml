@@ -1,0 +1,35 @@
+﻿@model PagingList
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3><i class="fal fa-book"></i> لیست وبلاگ ها </h3>
+    </div>
+    <div class="col-md-4">
+        <a href="/cpanel/Blog/create" class="btn btn-primary btn-add"><i class="fal fa-plus-square"></i> جدید</a>
+        <a href="/cpanel/BlogCategory" class="btn btn-info btn-add"><i class="fal fa-sitemap"></i> دسته بندی ها</a>
+    </div>
+</div>
+<section class="page-box" id="page-container">
+    @Html.Partial("_GridList", Model, new ViewDataDictionary {
+                { "Partial", "_List" },
+                { "FilterPartial", "_ListFilter" },
+                { "Model", Model.Entity as IEnumerable<Blog> }})
+</section>
+
+@section scripts{
+    <script>
+        $(function () {
+            _gridListUrl = "Blog";
+        })
+        $(document).on('click', '#btnView', function () {
+            _gridListUrl = "Blog";
+            LoadList();
+
+        })
+    </script>
+}

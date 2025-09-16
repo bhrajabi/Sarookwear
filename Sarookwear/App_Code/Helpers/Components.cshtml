@@ -1,0 +1,245 @@
+﻿@helper CHeader(string title, string backUrl = "", bool search = true, bool share = true)
+{
+    <div class="d-flex g-2 py-3 p-2 border-bottom align-items-center justify-content-between mb-2 " style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    z-index:100
+">
+        <div>
+            <a onclick="history.back()" style="cursor:pointer" class="showMenu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 1024 1024"><path fill="black" d="M340.864 149.312a30.592 30.592 0 0 0 0 42.752L652.736 512L340.864 831.872a30.592 30.592 0 0 0 0 42.752a29.12 29.12 0 0 0 41.728 0L714.24 534.336a32 32 0 0 0 0-44.672L382.592 149.376a29.12 29.12 0 0 0-41.728 0z" /></svg></a>
+            <span class="ms-2" style="color:#3e3e3e">@title</span>
+        </div>
+        <div>
+            @if (search)
+            {
+                <a class="showMenu" href="/mobile/product/serach">@Helpers.Utilities.Icons.SVGSearch()</a>
+            }
+            @if (share)
+            {
+                <a class="ms-3 showMenu">@Helpers.Utilities.Icons.SVGShare()</a>
+            }
+        </div>
+    </div>
+}
+
+@helper ColorSpan(string color, int height = 15, int width = 15)
+{
+    var h = height + "px";
+    var w = width + "px";
+    <span class="d-block me-2" style="background-color:@color;height:@h;width:@w;border-radius:100%"></span>
+}
+
+@helper ProductPrice(Sarookwear.Models.DBModels.tblProduct product, Sarookwear.Models.DBModels.tblSetting setting)
+{
+    var price = setting.IsRial ? product.newPrice * 10 : product.newPrice;
+    var old_price = setting.IsRial ? product.oldPrice * 10 : product.oldPrice;
+    
+    if (product.Discount != null)
+    {
+        <div class="price-discount w-100" style="position: relative; background: #ffd9cd; right: 0; bottom: 58px;">
+            <div class="d-flex align-items-center justify-content-between">
+                <img src="@product.Discount.Image" width="48" /> <span class="per discount">@old_price.ToPrice() @setting.CurrencyId  </span>
+                <span class="discount-value per">%@product.Discount.Percent</span>
+            </div>
+        </div>
+    }
+
+    if (product.ColorSizeStocks.Sum(c => c.Stock) > 0)
+    {
+        <div class="p-price text-center per"> @price.ToPrice()  @setting.CurrencyId</div>
+    }
+    else if (product.CallForPrice)
+{
+        <div class="p-price text-center text-success "><small>موجود | تماس بگیرید</small> </div>
+    }
+    else
+{
+        <div class="p-price text-center text-danger ">ناموجود </div>
+    }
+}
+
+@helper CartProductCount(long productId, int count, int attrId)
+{
+    <div class="input-group" style="max-width:80px">
+        <button class="btn btn-secondary p-2 cartUp" id="" onclick="cartUp(this, '@productId' , '@attrId')">+</button>
+        <input type="text" class="form-control p-2 per text-center cartValue" value="@count">
+        <button class="btn btn-secondary p-2 cartDown" id="" onclick="cartDown(this,'@productId', '@attrId')">-</button>
+    </div>
+}
+
+@helper ProductImages(Sarookwear.Models.DBModels.tblProduct product)
+{
+    var images = product.ColorSizeStocks.GroupBy(x => x.ColorId);
+
+    <ul class="m-slider">
+        @foreach (var item in images)
+        {
+            var image = product.ColorSizeStocks.FirstOrDefault(x => x.ColorId == item.Key);
+            <li>
+                <img id="img-@item.Key" src="@image.Image" alt="@image.Product.name" data-id="img-@image.ColorId" />
+            </li>
+
+
+        }
+    </ul>
+}
+
+@helper ProductSizeColor(Sarookwear.Models.DBModels.tblProduct product)
+{
+    if (product.ColorSizeStocks.Sum(c => c.Stock) > 0)
+    {
+        var colors = product.ColorSizeStocks.GroupBy(c => c.ColorId);
+        var sizes = product.ColorSizeStocks.GroupBy(x => x.SizeId);
+
+        <div class="mt-3">
+            <form action="/" method="post">
+
+                <div>انتخاب رنگ</div>
+                <ul class="d-flex align-items-center p-0 mb-3" id="product-color">
+                    @foreach (var color in colors)
+                    {
+                        var x = product.ColorSizeStocks.FirstOrDefault(c => c.ColorId == color.Key);
+
+                        <li class="me-1 d-flex align-items-center justify-content-center p-1" style="height:20px;width:20px;background-color:@x.Color.Color">
+                            <input type="radio" onchange="handleOnchange(this)" name="color" value="@color.Key" data-image="@x.Image" data-id="@color.Key" />
+                        </li>
+                    }
+                </ul>
+
+                <div>انتخاب اندازه</div>
+                <ul class="d-flex p-0 filter-size">
+                    @foreach (var size in sizes)
+                    {
+                        var x = product.ColorSizeStocks.FirstOrDefault(c => c.SizeId == size.Key);
+
+                        <li class="d-flex align-items-center justify-content-center me-1 border" title="@x.Size.Name" style="height:20px;width:20px;border-color:#3e3e3e">
+                            <a href="javascript:;" class=text-dark onclick="selectSize(this)" data-value="@x.Size.Id"> @x.Size.Name</a>
+                        </li>
+                    }
+
+                </ul>
+
+                @*@if (xcolor != null)
+                    {
+                        <ul class="d-flex filter-size p-0 m-0">
+                            @Html.Partial("_MProductSizes", new ViewDataDictionary { { "Key", xcolor.FirstOrDefault().Key }, { "Rows", xsize } })
+                        </ul>
+                    }*@
+                <input type="hidden" id="selected-varaible" name="name" value="" />
+            </form>
+        </div>
+
+    }
+
+}
+
+@helper ProductSizeHelper(Sarookwear.Models.DBModels.tblProduct product)
+{
+
+    if (!string.IsNullOrEmpty(product.description))
+    {
+        <div class="mt-4">توضیحات</div>
+        <p>@product.description</p>
+    }
+
+    if (!string.IsNullOrEmpty(product.SizeImage))
+    {
+        <div class="mt-4">راهنمای سایز بندی</div>
+        <div class="text-center">
+            <img src="@product.SizeImage" width="800" />
+        </div>
+    }
+}
+
+@helper Login()
+{
+    <div class="modal fade" id="LoginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="frmLogin">
+                    <div class="modal-header">
+                        <h5 class="modal-title">ورود / ثبت نام</h5>
+                        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                        <div class="mb-2">
+                            <label class="mb-2">شماره موبایل</label>
+                            <input class="form-control" dir="ltr" name="phoneNumber" type="tel" placeholder="09XXXXXXXXX" />
+                        </div>
+
+                        <div class="mb-2">
+                            @Captcha()
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="blue-button w-100 mb-3" onclick="requestVerifyCode(this)">ارسال کد اعتبار سنجی </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+@helper VerifyCode()
+{
+    <div class="modal fade" id="VerifyCodeModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="frmVerifyCode">
+                    <div class="modal-header">
+                        <h5 class="modal-title">اعتبارسنجی</h5>
+                        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                        <input type="hidden" id="phoneNumber" />
+                        <input type="hidden" id="key" />
+
+                        <div class="my-3 text-muted small" style="line-height:30px;"> یک کد اعتبارسنجی به شماره موبایل <span id="maskedPhoneNumber"></span> ارسال شد.</div>
+
+                        <label class="mb-2">کد دریافت شده</label>
+                        <div class="otp-input mb-2">
+                            <input class="form-control" required type="tel" id="input1" name="input1" maxlength="1">
+                            <input class="form-control" required type="tel" id="input2" name="input2" maxlength="1" onkeyup="moveToNext(this, 'input1')">
+                            <input class="form-control" required type="tel" id="input3" name="input3" maxlength="1" onkeyup="moveToNext(this, 'input2')">
+                            <input class="form-control" required type="tel" id="input4" name="input4" maxlength="1" onkeyup="moveToNext(this, 'input3')">
+                            <input class="form-control" required type="tel" id="input5" name="input5" maxlength="1" onkeyup="moveToNext(this,'input4')">
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="blue-button w-100"  onclick="onVerifyCode(this)">
+                            ارسال  (<span id="expiry"></span>)
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+@helper Captcha()
+{
+    <div class="captcha-container d-flex align-items-center">
+        <img class="captcha-image" width="100" />
+        <button onclick="reloadCaptcha(this)" class="ms-2 border-0 bg-white"> @Helpers.Utilities.Icons.SVGReload()</button>
+    </div>
+
+    <label class="mb-2">کد امنیتی</label>
+    <input type="text" class="form-control" name="captcha" />
+}
+
+@helper FormTextField(string field, string text)
+{
+    <div class="form-group">
+        <label class="col-md-3 control-label">@text</label>
+        <div class="col-md-9">
+            @Html.TextBox(field, "", new { @class = "form-control" })
+            @Html.ValidationMessage(field, "", new { @class = "text-danger" })
+        </div>
+    </div>
+}

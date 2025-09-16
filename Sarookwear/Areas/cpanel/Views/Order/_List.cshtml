@@ -1,0 +1,82 @@
+﻿@model IEnumerable<Order>
+@{ int rowNo = ViewData["Start"].ToInt32(); }
+@*<fieldset style="margin-top:15px;">
+    <legend>گزارش فروش</legend>
+    <table class="table table-bordered table-hover table-striped">
+        <thead>
+            <tr>
+                <td width="50%" style="background-color:#808080"> جمع مبالغ فروش</td>
+                <td width="50%" style="background-color:#808080"> جمع مبالغ تخفیف</td>
+            </tr>
+        </thead>
+        <tr>
+            <td class="fa-2x text-light bg-success">@ViewData["TotalAmount"].ToInt32().ToPrice() @R.CurrencyId</td>
+            <td class="fa-2x text-light bg-danger">@ViewData["OrderDiscountAmount"].ToInt32().ToPrice() @R.CurrencyId</td>
+
+        </tr>
+    </table>
+</fieldset>*@
+<table class="table table-bordered table-hover table-striped">
+    <thead>
+        <tr>
+            <th style="width:50px">#</th>
+            <th style="width:100px">
+                شماره سفارش
+            </th>
+            <th>
+                نام کاربر
+            </th>
+            <th style="width:150px">
+                شماره پیگیری
+            </th>
+            <th style="width:150px">
+                تاریخ سفارش
+            </th>
+            <th style="width:150px">
+                مبلغ سفارش
+            </th>
+            <th style="width:50px"></th>
+        </tr>
+    </thead>
+    <tbody class="table-body">
+        @foreach (var item in Model)
+        {
+            var price =  item.OrderAmount;
+            <tr class="center-items">
+                <td class="per identity" data-id="@item.Id">@(rowNo += 1)</td>
+                <td class="per">@Html.DisplayFor(modelItem => item.Id)</td>
+
+                <td>
+                    @if (item.User != null)
+                    {
+                        <span>
+                            @item.User.FirstName
+                            @item.User.LastName
+                        </span>}
+                </td>
+
+                <td class="identityName">
+                    @Html.DisplayFor(modelItem => item.RefID)
+                </td>
+                <td>
+                    @item.Crd.ToStringShamsiDate()
+                </td>
+                <td>
+                    @price.ToPrice() 
+                    @if(item.Crd>new DateTime(2024, 5, 29))
+                {
+                    <span> @R.CurrencyId</span>
+                }
+                else
+                {
+                    <span>تومان</span>
+                }
+                   
+                </td>
+                <td>
+                    <a href="javascript:;" class="text-success view-order" data-id="@item.Id"><i class="fal fa-eye"></i></a>
+                </td>
+            </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,248 @@
+﻿@using P.Models
+@using Plugins.P.Utility
+@model ExplorerModel
+
+@{
+    ViewBag.Title = "Index";
+}
+
+
+<section class="root">
+    <ul class="toolbar">
+        <li><a href="#" data-toggle="modal" data-target="#Upload" title="Upload" class="btn btn-success"> آپلود فایل <i class="fa fa-upload"></i> </a></li>
+        <li><a href="#" data-toggle="modal" data-target="#File" title="New File" class="btn btn-info"> ایجاد فایل <i class="fa fa-plus"></i> </a></li>
+        <li><a href="#" data-toggle="modal" data-target="#Directory" title="New Directory" class="btn btn-primary"> پوشه جدید <i class="fa fa-sitemap"></i> </a></li>
+    </ul>
+    <form action="@Request.Url.AbsolutePath" id="frm-main" method="post">
+        <input type="hidden" name="path" value="" id="url" />
+        <input type="hidden" name="delete_item" value="" id="delete-item" />
+        <ul class="breadcrumb">
+            @foreach (var item in Model.Bredcrumbs)
+            {
+                <li><a href="javascript:;" data-url="@item.Url" class="directory">@item.Name</a></li>
+            }
+        </ul>
+
+        <ul class="main">
+
+            @foreach (Dir dir in Model.dirModelList)
+            {
+                <li>
+                    @*<div class="info" style="display:none">
+                        @dir.DirAccessed
+                        <br />
+                       
+                    </div>*@
+                    <a href="javascript:;" data-url="@dir.Path" data-name="@dir.DirName" class="delete-category"><i class="fa fa-remove"></i></a>
+                    <a href="javascript:;" data-url="@dir.Path/@dir.DirName" class="directory" title="@dir.DirName">
+                        <figure>
+                            <img src="~/Areas/FManager/Content/ext/Folder.png" alt="Folder Logo" align="top" />
+                            <figcaption class="caption">
+                                @dir.DirName
+                            </figcaption>
+                        </figure>
+                    </a>
+                </li>
+            }
+
+            @foreach (FileModel file in Model.fileModelList.OrderByDescending(c=>c.FileAccessed))
+            {
+                var filetype = file.FileName.GetFileType(file.Path);
+                <li class="filemanger-file">
+                    @*<div class="info" style="display:none">
+                        Size:@file.FileSizeText
+                        <br />
+                        @file.FileAccessed
+                        <br />
+                        <a href="javascript:;" data-url="@file.CategoryPath" data-name="@file.FileName" class="delete-file"><i class="fa fa-remove"></i></a> |
+                        <a href="javascript:;" data-url="@file.CategoryPath/@file.FileName" data-name="@file.FileName" class="view"><i class="fa fa-eye"></i></a>
+                        @* <a href="javascript:;" data-url="@file.CategoryPath/@file.FileName" data-name="@file.FileName" class="download">Download</a>
+                    </div>*@
+                    <div class="file-control-btn">
+                        <a href="javascript:;" data-url="@file.CategoryPath" data-name="@file.FileName" class="delete-file"><i class="fa fa-remove"></i></a>
+                        <span>@file.FileAccessed</span>
+                        <a href="javascript:;" data-url="@file.CategoryPath/@file.FileName" data-name="@file.FileName" class="view"><i class="fa fa-eye"></i></a>
+
+                    </div>
+                    <a href="javascript:;" title="@file.FileName" class="filemanger-files" data-url="@file.CategoryPath/@file.FileName">
+                        <figure>
+                            <img src="@filetype" alt="File Logo" align="top" />
+                            @*<figcaption>
+                                @file.FileName <br />
+                              
+                            </figcaption>*@
+                        </figure>
+                    </a>
+                   
+                </li>
+            }
+        </ul>
+    </form>
+</section>
+
+<div id="File" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <form action="/FManager/FileManager/AddFile" method="post" id="addFileForm">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">New File</h4>
+                </div>
+                <div class="modal-body">
+                    <label>File Name: <input type="text" name="fileName" value="" class="form-control" required /></label>
+                    <input type="hidden" name="path" value="@ViewData["path"]" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">OK</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+<div id="Directory" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <form action="/FManager/FileManager/AddDirectory" method="post" id="addFileForm">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">New Directory</h4>
+                </div>
+                <div class="modal-body">
+                    <label>Directory Name: <input type="text" name="directoryName" value="" class="form-control" required /></label>
+                    <input type="hidden" name="path" value="@ViewData["path"]" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">OK</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+<div id="Upload" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <form action="/FManager/FileManager/Upload" method="post" id="addFileForm" enctype="multipart/form-data">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">New File</h4>
+                </div>
+                <div class="modal-body">
+                    <label>Upload File: <input type="file" name="files" value="" class="form-control" multiple /></label>
+                    <input type="hidden" name="path" value="@ViewData["path"]" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">OK</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+<div id="View" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <form action="/FManager/FileManager/Update" method="post" id="addFileForm">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">New File</h4>
+                </div>
+                <div class="modal-body">
+                    <section class="view-file"></section>
+                    <input type="hidden" name="path" value="@ViewData["path"]" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">OK</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+@section scripts{
+    <script>
+        $('.directory').click(function () {
+            $('#url').val($(this).attr('data-url'))
+            $('#frm-main').submit();
+        })
+        $('.delete-category').click(function () {
+            if (confirm('آیا برای حذف پوشه مطمئن هستید؟')) {
+                $('#url').val($(this).attr('data-url'))
+                $('#delete-item').val($(this).attr('data-name'))
+                $('#frm-main').attr('action', "/FileManager/DeleteDirectory");
+                setTimeout($('#frm-main').submit(), 500);
+            }
+            //$('#frm-main').submit();
+        })
+        $('.delete-file').click(function (e) {
+            if (confirm('آیا برای حذف فایل مطمئن هستید؟')) {
+                $('#url').val($(this).attr('data-url'))
+                $('#delete-item').val($(this).attr('data-name'))
+                $('#frm-main').attr('action', "/FileManager/DeleteFile");
+                setTimeout($('#frm-main').submit(), 500);
+                //$('#frm-main').submit();
+            }
+
+        })
+        $('.view').click(function () {
+            event.preventDefault();
+            PopupCenter($(this).attr('data-url'), 'xtf', '800', '800');
+        })
+        $('.download').click(function (e) {
+            $.ajax({
+                url: '/FileManager/Download',
+                type: 'post',
+                data: { path: $(this).attr('data-url') },
+            });
+        });
+
+        $(document.body).on('dblclick', 'ul.main li a.filemanger-files', function () {
+
+            _FileManagerSelectedPath = $(this).attr('data-url');
+            console.log(_FileManagerSelectedPath);
+
+            $(window.parent.document.body).find('.ui-widget-overlay').fadeOut('fast');
+            $(window.parent.document.body).find('[aria-describedby="popup-filemanager"]').fadeOut(function () {
+                $(this).remove();
+            });
+            var elem = $(window.parent.document.body).find('[aria-describedby="popup-filemanager"]').find('iframe').attr('data-id');
+
+            console.log( localStorage.getItem("_callBackElement"));
+
+            $(window.parent.document.body).find('#'+_callBackElement).val(_FileManagerSelectedPath);
+
+            $("#dialog ").dialog('close');
+
+        })
+        function PopupCenter(url, title, w, h) {
+            // Fixes dual-screen position                         Most browsers      Firefox
+            var dualScreenLeft = window.screenLeft != undefined ? window.screenLeft : window.screenX;
+            var dualScreenTop = window.screenTop != undefined ? window.screenTop : window.screenY;
+
+            var width = window.innerWidth ? window.innerWidth : document.documentElement.clientWidth ? document.documentElement.clientWidth : screen.width;
+            var height = window.innerHeight ? window.innerHeight : document.documentElement.clientHeight ? document.documentElement.clientHeight : screen.height;
+
+            var left = ((width / 2) - (w / 2)) + dualScreenLeft;
+            var top = ((height / 2) - (h / 2)) + dualScreenTop;
+            var newWindow = window.open(url, title, 'scrollbars=yes, width=' + w + ', height=' + h + ', top=' + top + ', left=' + left);
+
+            // Puts focus on the newWindow
+            if (window.focus) {
+                newWindow.focus();
+            }
+        }
+    </script>
+}

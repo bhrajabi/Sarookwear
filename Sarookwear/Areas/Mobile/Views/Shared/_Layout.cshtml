@@ -1,0 +1,45 @@
+﻿@{
+    var isMainPage = Context.Request.Url.AbsolutePath.Equals("/mobile");
+    string mt = isMainPage ? "5px" : "60px";
+}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link rel="manifest" href="~/manifest-mobile.json">
+    @Styles.Render("~/Styles/mobile")
+    @RenderSection("styles", required: false)
+</head>
+<body dir="rtl" class="m-auto" style="max-width:768px">
+
+    <div class="d-flex flex-column min-vh-100">
+
+        <div class="container-fluid overflow-auto flex-grow-1 " style="max-width:768px;margin-top:@mt">
+
+            @Html.Partial("_MobileMainMenu")
+            @RenderBody()
+
+            <div id="loadingSpinner"><span></span></div>
+            
+        </div>
+
+        <footer class="border-top mt-auto sticky-bottom" style="z-index:99">
+            @Html.Partial("_Footer")
+        </footer>
+
+        @Components.Login()
+        @Components.VerifyCode()
+
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/jqueryval")
+
+    @RenderSection("scripts", required: false)
+    @Scripts.Render("~/bundles/mobile")
+    <script src="~/index.js"></script>
+</body>
+</html>

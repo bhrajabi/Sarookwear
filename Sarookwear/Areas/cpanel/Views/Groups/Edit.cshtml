@@ -1,0 +1,203 @@
+﻿@model tblProductCategory
+
+@{
+    ViewBag.Title = "ویرایش گروه";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3>
+            گروهها
+            <a href="/cpanel/Groups"><small>برگشت به لیست</small></a>
+        </h3>
+
+    </div>
+    <div class="col-md-4">
+        <a href="javascript:;" class="btn btn-primary btn-save" id="btnSave"><i class="fal fa-save"></i> ذخیره</a>
+    </div>
+</div>
+<section class="page-box">
+
+    @using (Html.BeginForm("edit", "groups", FormMethod.Post, new { @id = "frmGroups" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.fid)
+        @Html.HiddenFor(model => model.gfiled)
+        @Html.HiddenFor(model => model.lang)
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.fpid, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                <div class="input-container">
+                    <a href="javascript:;" onclick="Popup('دسته بندی ها', 'Groups', '_fpid', 'fpid');" class="btn btn-default">...</a>
+                    <input type="text" id="_fpid" name="_fpid" class="form-control" readonly value="@Model.Parent.fname" />
+                    <input type="hidden" name="fpid" id="fpid" value="@Model.Parent.fid" />
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.fname, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.fname, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.fname, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.fname1, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.fname1, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.fname1, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.aliasname, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.aliasname, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.aliasname, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.pic, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                <div class="input-container">
+                    <a href="javascript:;" onclick="OPM('pic', 'FileManager', 'مدیریت فایل');" class="btn btn-default">...</a>
+                    <input type="text" id="pic" name="pic" class="form-control" readonly value="@Model.pic" />
+                    <img src="@Model.pic" width="300" id="_pic" class="m-2" />
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Banner, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                <div class="input-container">
+                    <a href="javascript:;" onclick="OPM('Banner', '/FileManager','مدیریت فایل');" class="btn btn-default">...</a>
+                    <input type="text" id="Banner" name="Banner" class="form-control" readonly value="@Model.Banner" />
+                    <img src="@Model.Banner" width="300" />
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Icon, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                <div class="input-container">
+                    <a href="javascript:;" onclick="OPM('Icon', '/FileManager','مدیریت فایل');" class="btn btn-default">...</a>
+                    <input type="text" id="Icon" name="Icon" class="form-control" readonly value="@Model.Icon" />
+                    <img src="@Model.Icon" width="300" />
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.DiscountId, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                <div class="input-container">
+                    <a href="javascript:;" onclick="Popup('تخفیف', 'Discount', '_DiscountId', 'DiscountId');" class="btn btn-default">...</a>
+                    <input type="text" id="_DiscountId" name="_DiscountId" class="form-control" readonly value="@Model.Discount.Title" />
+                    <input type="hidden" name="DiscountId" id="DiscountId" value="@Model.DiscountId" />
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.desc, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-8">
+                @Html.TextAreaFor(model => model.desc, new { @class = "form-control editor" })
+                @Html.ValidationMessageFor(model => model.desc, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-md-2">مشخصات فنی:</label>
+            <div class="col-md-8">
+                @Html.TextAreaFor(model => model.spec, new { @class = "form-control editor" })
+                @Html.ValidationMessageFor(model => model.spec)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.published, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-8">
+                <div class="checkbox">
+                    @Html.EditorFor(model => model.published)
+                    @Html.ValidationMessageFor(model => model.published, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Shopping, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-8">
+                <div class="checkbox">
+                    @Html.EditorFor(model => model.Shopping)
+                    @Html.ValidationMessageFor(model => model.Shopping, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MinPrice, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <div class="checkbox">
+                    @Html.TextBoxFor(model => model.MinPrice, new { @class = "price" })
+                    @Html.ValidationMessageFor(model => model.MinPrice, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.MaxPrice, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-2">
+                <div class="checkbox">
+                    @Html.TextBoxFor(model => model.MaxPrice, new { @class = "price" })
+                    @Html.ValidationMessageFor(model => model.MaxPrice, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.sortedId, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-1">
+                @Html.TextBoxFor(model => model.sortedId, new { @class = "form-control number" })
+                @Html.ValidationMessageFor(model => model.sortedId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.metakey, new { @class = "control-label col-md-2" })
+            <div class="col-md-8">
+                @Html.EditorFor(model => model.metakey)
+                @Html.ValidationMessageFor(model => model.metakey)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.metaDesc, new { @class = "control-label col-md-2" })
+            <div class="col-md-5">
+                @Html.TextAreaFor(model => model.metaDesc, new { @style = "width:100%;height:200px;padding:10px;" })
+                @Html.ValidationMessageFor(model => model.metaDesc)
+            </div>
+        </div>
+    </div>
+
+    }
+</section>
+
+
+@section scripts{
+    <script>
+
+        $('#btnSave').click(function () {
+            $('#frmGroups').submit();
+        })
+        $("#spec,#metakey").keypress(function (event) {
+            if (event.keyCode == 13) {
+                event.preventDefault();
+            }
+        }).tagsinput();
+
+        $('#fname').keyup(function () {
+            name_to_url($(this).val());
+        })
+        function name_to_url(name) {
+            //name = name.toLowerCase(); // lowercase
+            //name = name.replace(/^\s+|\s+$/g, ''); // remove leading and trailing whitespaces
+            name = name.replace(/\s+/g, '-'); // convert (continuous) whitespaces to one -
+            //name = name.replace(/[^a-z-]/g, ''); // remove everything that is not [a-z] or -
+            $('#aliasname').val(name);
+        }
+    </script>
+}
+

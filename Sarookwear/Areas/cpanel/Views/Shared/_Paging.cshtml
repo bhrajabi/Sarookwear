@@ -1,0 +1,45 @@
+﻿@model PagingItem
+    @{
+        int start = Model.Start + 1;
+        int end = Model.End;
+        int totalPages = Model.PageNumbers;
+        int pageNumber = Model.CurrentPage;
+        int totalItems = Model.TotalItems;
+    }
+
+    <ul class="pagination no-padding">
+        <li class="@if (pageNumber<=1) { <text>active</text>}"><a href="javascript:;" data-no="1">«</a></li>
+        @for (int i = 1; i < totalPages + 1; i++)
+        {
+            if (i == pageNumber)
+            {
+                <li class="active"><span class="per">@i</span></li>
+            }
+            else if (i > 0 && i < 4)
+            {
+                <li><a data-no="@i" href="javascript:;"><span class="per">@i</span></a></li>
+            }
+            else if (i == 4 && pageNumber > 5 || i == (totalPages - 4) && pageNumber < (totalPages - 5))
+            {
+                <li><span>&hellip;</span></li>
+            }
+            else if (i >= (pageNumber - 2) && i <= (pageNumber + 2))
+            {
+                <li><a data-no="@i" href="javascript:;"><span class="per">@i</span></a></li>
+            }
+            else if (i == (totalPages - 2) || i == (totalPages - 1) || i == totalPages)
+            {
+                <li><a data-no="@i" href="javascript:;"><span class="per">@i</span></a></li>
+            }
+        }
+
+        <li class="@if (pageNumber >= totalPages){ <text>active</text>}">
+            <a href="javascript:;" data-no="@totalPages">»</a>
+        </li>
+    </ul>
+
+    <input type="hidden" name="page" value="@pageNumber" id="pageNO" />
+    <p class="pull-left">
+        نمایش  [ <span class="per">@start</span>  ] تا [ <span class="per">@end</span> ]  از [ <span class="per">@totalItems</span> ]
+    </p>
+

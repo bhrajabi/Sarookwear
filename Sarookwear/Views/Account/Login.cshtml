@@ -1,0 +1,82 @@
+﻿@model Sarookwear.ViewModels.LoginViewModel
+
+<link href="~/Content/@(Sarookwear.Resources.MainText.bootstrap).css" rel="stylesheet" />
+<link href="~/Content/@(Sarookwear.Resources.MainText.site).css" rel="stylesheet" />
+
+@*@Html.Partial("_PartialTop")*@
+
+<div class="col-md-3 col-sm-12 col-xs-12 logo" style="display:none;">
+    <a href="/" title="@Sarookwear.Resources.MainText.Title">
+        @if (Sarookwear.Resources.MainText.lang == "fa")
+        {
+            <img src="/Media/logo.png" alt="@Sarookwear.Resources.MainText.Title" />
+        }
+        else
+        {
+            <h1 style="font-family:Arial;font-weight:bold;font-weight: bolder;font-size: 45px;color: #fff;">sarookwear</h1>
+        }
+    </a>
+</div>
+
+<div class="login ">
+
+    <img src="/Media/login.png" />
+
+    <h5 style="text-align:center;color:#fff;margin:15px 0;">@Sarookwear.Resources.MainText.Login_To_Account</h5>
+
+    <div style="text-align:right">
+
+        @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { ReturnUrl = ViewBag.ReturnUrl, id = "LoginForm" }))
+        {
+
+            <div class="input-group">
+                <span class="input-group-addon"><i class="glyphicon glyphicon-user ic"></i></span>
+                @Html.TextBoxFor(model => model.UserName, new { @placeholder = @Sarookwear.Resources.MainText.UserName, @class = "logininput" })
+            </div>
+            <div style="height:15px;">@Html.ValidationMessageFor(model => model.UserName)</div>
+            <div class="input-group">
+                <span class="input-group-addon"><i class="glyphicon glyphicon-lock ic"></i></span>
+                @Html.PasswordFor(model => model.Password, new { @placeholder = @Sarookwear.Resources.MainText.Password, @class = "logininput" })
+            </div>
+            <div style="height:15px;">@Html.ValidationMessageFor(model => model.Password)</div>
+            <p class="chk">
+                <input type="checkbox" id="RememberMe" name="RememberMe">
+                <label for="RememberMe"><span>@Sarookwear.Resources.MainText.Remember</span></label>
+            </p>
+            <label class="forgot-pass">
+                <a href="/Account/ForgetPass" class="forget">@Sarookwear.Resources.MainText.Forget_Pass</a>
+            </label>
+            <div style="margin-top:10px;">
+                <a href="javascript:void(0);" class="btn btn-success" id="login"><span class="glyphicon glyphicon-log-in"></span><span class="Sr" style="color:#eee;">@Sarookwear.Resources.MainText.Login</span></a>
+                <a href="/Account/Register" class="btn btn-info" style="position:relative;float:left"><span class="glyphicon glyphicon-edit"></span><span class="Sr" style="color:#eee;">@Sarookwear.Resources.MainText.Register</span></a>
+            </div>
+
+        }
+    </div>
+</div>
+
+
+
+
+<script src="~/Scripts/jquery-1.11.3.min.js"></script>
+<script>
+
+    $(function () {
+
+        var item = $('.NewProduct').val();
+
+        if (item == undefined) {
+            $('body').addClass('SinglePage');
+        }
+        else {
+            $('#main-menu2').remove();
+        }
+
+    })
+    $('#login').click(function () {
+        $("#LoginForm").submit();
+    })
+
+</script>
+
+

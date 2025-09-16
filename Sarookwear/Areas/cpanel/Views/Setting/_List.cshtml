@@ -1,0 +1,76 @@
+﻿@model IEnumerable<Sarookwear.Models.DBModels.tblSetting>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+
+
+<table class="table table-bordered table-hover table-striped">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.SmtpServer)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Port)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Email)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EmailPassword)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EmailSenderName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MinimumOrderTotal)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FreeShippingValue)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsShopping)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsRial)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+<tr>
+    <td>
+        @Html.DisplayFor(modelItem => item.SmtpServer)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.Port)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.Email)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.EmailPassword)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.EmailSenderName)
+    </td>
+    <td>
+        @item.MinimumOrderTotal.ToPrice()
+    </td>
+    <td>
+        @item.FreeShippingValue.ToPrice()
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.IsShopping)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.IsRial)
+    </td>
+    <td>
+        @Html.ActionLink("ویرایش", "Update", new { id = item.Id })
+    </td>
+</tr>
+}
+
+</table>

@@ -1,0 +1,6 @@
+﻿@model DatePicker
+
+<div class="date-container">
+    <input type="text" name="name" value="@Model.Shamsi" class="form-control show-date" data-field-miladi="@Model.Miladi" readonly />
+    <input type="hidden" class="form-control" id="@Model.Miladi" name="@Model.Miladi" value="@Model.Date.ToString("yyyy/MM/dd")" />
+</div>

@@ -1,0 +1,77 @@
+﻿@model IEnumerable<CategorySpecification>
+@{ int rowNo = ViewData["Start"].ToInt32(); }
+<table class="table table-bordered table-hover table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th class="sortable">
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th class="sortable">
+                دسته بندی
+            </th>
+            <th class="sortable">
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th style="width:150px">
+                @Html.DisplayNameFor(model => model.DisplayOrder)
+            </th>
+            <th>
+                قابلیت فیلتر
+            </th>
+            <th>
+                قابلیت نمایش
+            </th>
+            <th>
+                نمایش در صفحه محصول
+            </th>
+            <th>
+                قابلیت شناسایی
+            </th>
+            <th>
+                تاثیر قیمت
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody class="table-body">
+        @foreach (var item in Model)
+        {
+        <tr class="center-items">
+            <td class="per identity" data-id="@item.Id">@(rowNo += 1)</td>
+            <td class="per">@Html.DisplayFor(modelItem => item.Id)</td>
+            <td>
+                @if (item.Parent != null && item.Parent.Parent != null)
+                {<text>@item.Parent.Parent.Name <i class="fa fa-caret-right text-danger p-2"></i> </text>}
+                else { <span>گروه اصلی <i class="fa fa-caret-right text-danger p-2"></i> </span> } @Html.DisplayFor(modelItem => item.Parent.Name)
+            </td>
+            <td class="identityName" data-value="@item.Name">
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                <input type="text" name="name" value="@item.DisplayOrder" class="form-control" onkeyup="saveorder(@item.Id,this)" />
+            </td>
+            <td>
+                <input type="checkbox" name="name" @if (item.Filterable) { <text> checked</text> } onchange="saveFilterable(@item.Id,this)" />
+            </td>
+            <td>
+                <input type="checkbox" name="name" @if (item.Published) { <text> checked</text> } onchange="savePaublish(@item.Id,this)" />
+            </td>
+            <td>
+                <input type="checkbox" name="name" @if (item.inProduct) { <text> checked</text> } onchange="saveInProduct(@item.Id,this)" />
+            </td>
+            <td>
+                <input type="checkbox" name="name" @if (item.SelectFlag) { <text> checked</text> } onchange="saveSelectFlag(@item.Id,this)" />
+            </td>
+            <td>
+                <input type="checkbox" name="name" @if (item.PriceCheck) { <text> checked</text> } onchange="savePriceCheck(@item.Id,this)" />
+            </td>
+            <td>
+
+                <a href="/cpanel/CategorySpecification/Edit?Id=@item.Id" class="text-warning"><i class="fal fa-edit"></i></a> |
+                <a href="javascript:;" class="text-warning" onclick="Modal('/cpanel/CategorySpecification/Edit?Id=@item.Id','ویرایش @item.Name')"><i class="fal fa-window-restore"></i></a> |
+                <a href="/cpanel/CategorySpecification/Delete?Id=@item.Id" class="text-danger" onclick="return confirm('آیا برای حذف این مورد اطمینان دارید؟')"><i class="fal fa-remove"></i></a>
+            </td>
+        </tr>}
+    </tbody>
+</table>

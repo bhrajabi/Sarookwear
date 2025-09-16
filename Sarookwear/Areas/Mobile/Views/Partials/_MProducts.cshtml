@@ -1,0 +1,58 @@
+﻿@model IEnumerable<tblProduct>
+
+
+@foreach (var p in Model)
+{
+    <div class="m-auto mb-4 pb-4 d-flex border-bottom" style="cursor:pointer" onclick="document.location='/mobile/product/@p.aliasName'">
+        <div class="h-100 ml-3">
+            <img src="@p.thumbnileImage" width="100" class="shadow-1" />
+        </div>
+
+        <div id="color-size" class="flex-grow-1 d-flex flex-column justify-content-between" style="padding-right:15px;height:130px">
+            <div>
+                <h6 class="mt-3 pr-2 font-v-regular">@p.name</h6>
+            </div>
+
+            @if (p != null && p.ColorSizeStocks.Any())
+            {
+                <div>
+                    <ul class="d-flex flex-wrap p-0 m-0">
+                        @foreach (var item in p.ColorSizeStocks.GroupBy(x => x.Size.Name))
+                        {
+                            <li class="mb-1 p-1">
+                                @item.Key
+                            </li>
+                        }
+                    </ul>
+                    <div class="d-flex align-items-center flex-wrap p-0 m-0 ">
+                        @{
+                            var colors = p.ColorSizeStocks.Where(x => x.Color != null).GroupBy(x => x.Color.Color);
+                            var count = colors.Count();
+                            if (count >= 10)
+                            {
+                                foreach (var item in colors.Take(5))
+                                {
+                                    @Components.ColorSpan(item.Key, 10, 10)
+                                }
+                                <span class="ms-3 per" style="color:#acacac">@(count - 5)+</span>
+                            }
+                            else
+                            {
+                                foreach (var item in colors)
+                                {
+                                    @Components.ColorSpan(item.Key, 10, 10)
+                                }
+                            }
+
+                        }
+
+                    </div>
+                </div>
+            }
+
+            <div class="text-end per pe-2" style="font-size:1.3rem">  @Components.ProductPrice(p, R) </div>
+        </div>
+
+    </div>
+}
+

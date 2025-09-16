@@ -1,0 +1,43 @@
+﻿@model tblProduct
+@if (Model.ProductComments.Any())
+{
+    var rate = Model.ProductComments.Average(c => c.VotNumber);
+    var checkRate = rate.ToString().Split('.');
+    var intrate = Math.Floor(rate);
+
+    <div class="product-rate @ViewData["class"]" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+        <small>
+            @for (int i = 1; i <= intrate; i++)
+            {
+                <i class="fa fa-star"></i>
+            }
+
+            @if (checkRate[1].ToInt32() > 0)
+            {
+                <i class="fa fa-star-half"></i>
+            }
+
+            @for (int i = 5; i > rate.ToInt32(); i--)
+            {
+                <i class="fal fa-star"></i>
+            }
+
+            <span class="per text-info"><small>عملکرد @rate.ToRound() از 5</small></span>
+        </small>
+    </div>
+}
+else
+{
+    <div class="ltr @ViewData["class"] rate-container">
+        <small class="t-silver">
+            @for (int i = 0; i < 3; i++)
+            {
+                <i class="fa fa-star"></i>
+            }
+            @for (int i = 0; i < 2; i++)
+            {
+                <i class="fal fa-star"></i>
+            }
+        </small>
+    </div>
+}

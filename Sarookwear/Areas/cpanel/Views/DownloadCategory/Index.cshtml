@@ -1,0 +1,35 @@
+﻿@model PagingList
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3><i class="fal fa-book"></i> دسته بندی های دانلود </h3>
+    </div>
+    <div class="col-md-4">
+        <a href="/cpanel/DownloadCategory/create" class="btn btn-primary btn-add"><i class="fal fa-plus-square"></i> جدید</a>
+          <a href="/cpanel/Download" class="btn btn-info btn-add"><i class="fal fa-plus-square"></i> فایل ها</a>
+    </div>
+</div>
+<section class="page-box" id="page-container">
+    @Html.Partial("_GridList", Model, new ViewDataDictionary {
+                { "Partial", "_List" },
+                //{ "FilterPartial", "_ListFilter" },
+                { "Model", Model.Entity as IEnumerable<tblDownloadGroup> }})
+</section>
+
+@section scripts{
+    <script>
+        $(function () {
+            _gridListUrl = "DownloadCategory";
+        })
+        $(document).on('click', '#btnView', function () {
+            _gridListUrl = "Discount";
+            LoadList();
+
+        })
+    </script>
+}

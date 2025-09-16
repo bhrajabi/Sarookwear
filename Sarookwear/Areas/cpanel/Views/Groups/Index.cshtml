@@ -1,0 +1,66 @@
+﻿@model PagingList
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3><i class="fal fa-book"></i> گروهها </h3>
+    </div>
+    <div class="col-md-4">
+        <a href="/cpanel/Groups/Create" class="btn btn-primary btn-add"><i class="fal fa-plus-square"></i> جدید</a>
+    </div>
+</div>
+<section class="page-box" id="page-container">
+    @Html.Partial("_GridList", Model, new ViewDataDictionary {
+                { "Partial", "_List" },
+                { "FilterPartial", "_ListFilter" },
+                { "Model", Model.Entity as IEnumerable<tblProductCategory> }})
+</section>
+
+@section scripts{
+    <script>
+        $(function () {
+            _gridListUrl = "Groups";
+        })
+        $(document).on('click', '#btnView', function () {
+            _gridListUrl = "Groups";
+            LoadList();
+
+        })
+        var interval = 0;
+        function saveorder(a, b) {
+            clearTimeout(interval);
+            interval = setTimeout(function () {
+                $.ajax({
+                    url: '/cpanel/Groups/SaveOrder',
+                    type: 'post',
+                    data: { id: a, order: $(b).val() },
+                    success: function (r) {
+                        eval(r.Script);
+                    }
+                })
+            }, 500)
+
+        }
+
+       
+
+        function savePaublish(a, b) {
+            var value = $(b).val();
+            setTimeout(function () {
+                $.ajax({
+                    url: '/cpanel/Groups/SavePaublish',
+                    type: 'post',
+                    data: { id: a, f: $(b).is(':checked') },
+                    success: function (r) {
+                        eval(r.Script);
+                    }
+                })
+            }, 1000)
+        }
+
+    </script>
+}

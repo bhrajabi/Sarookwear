@@ -1,0 +1,41 @@
+﻿@model tblProductCategory
+@{
+    ViewBag.Title = "Specs";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3><i class="fal fa-book"></i> مشخصه های @Model.fname </h3>
+    </div>
+    <div class="col-md-4">
+        <a href="#" class="btn btn-primary btn-save"><i class="fal fa-save"></i> ذخیره</a>
+    </div>
+</div>
+<section class="page-box" id="page-container">
+    <fieldset>
+        <legend>
+            لیست مشخصه های گروه
+        </legend>
+        <form action="/cpanel/Groups/Specs" id="frm-group-spec" method="post">
+            <input type="hidden" name="id" value="@Model.fid" />
+            <ul>
+                @foreach (var item in Model.CategorySpecs)
+            {
+                    <li>
+                        <input type="checkbox" name="spec" value="@item.Id" checked /> @item.Name
+                    </li>
+                }
+            </ul>
+        </form>
+    </fieldset>
+</section>
+
+
+@section scripts{
+    <script>
+        $('.btn-save').click(function () {
+            $('form').submit();
+        })
+    </script>
+}

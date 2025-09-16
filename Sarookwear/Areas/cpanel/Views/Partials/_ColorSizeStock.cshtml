@@ -1,0 +1,85 @@
+﻿@model tblProduct
+
+@{
+    var Colors = Model.ProductOptions.Where(c => c.CategorySpecificationItem.CategorySpecification.Name.Equals("رنگ"));
+    var Sizes = Model.ProductOptions.Where(c => c.CategorySpecificationItem.CategorySpecification.Name.Equals("اندازه"));
+}
+
+<div class="row">
+        <input type="hidden" name="id" value="@Model.id" />
+        <div class="col-md-4">
+            <div class="p-3" style="background-color:#adadad">
+                <h5 class="bg-dark text-white p-3">رنگ</h5>
+                <table class="table">
+                    @foreach (var item in Colors)
+                    {
+                        <tr style="background-color:@item.CategorySpecificationItem.Color">
+                            <td width="5%"><input type="radio" name="color" value="@item.CategorySpecificationItem.Id" style="width:18px;height:18px" /></td>
+                            <td style="text-align:right !important;background-color:rgb(42 40 40 / 0.57)">@item.CategorySpecificationItem.Name</td>
+                        </tr>
+                    }
+
+                </table>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3" style="background-color:#808080">
+                <h5 class="bg-dark text-white p-3">اندازه</h5>
+                <table class="table">
+                    @foreach (var item in Sizes)
+                    {
+                        <tr>
+                            <td width="5%"><input type="radio" name="size" value="@item.CategorySpecificationItem.Id" style="width:18px;height:18px" /></td>
+                            <td style="text-align: right !important">@item.CategorySpecificationItem.Name</td>
+                        </tr>
+                    }
+                </table>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3" style="background-color:#94a8a2">
+                <h5 class="bg-dark text-white p-3">موجودی و قیمت</h5>
+                <table class="table">
+                    <tr>
+                        <td><input type="text" name="stock" value="" class="form-control number" placeholder="موجودی" /></td>
+                        <td><input type="text" name="price" value="0" class="form-control price" placeholder="تاثیر قیمت" /></td>
+                        <td><a href="javascript:;" class="btn btn-success btn-sm" onclick="saveColorSizeStock()"><i class="fa fa-plus"></i></a></td>
+                    </tr>
+                </table>
+                <div class="form-group">
+                    <label class = "control-label col-md-2"> تصویر </label>
+                    <div class="col-md-12">
+                        <div class="input-container">
+                            <a href="javascript:;" onclick="OPM('image', 'FileManager', 'مدیریت فایل');" class="btn btn-primary">...</a>
+                            <input type="text" id="image" name="image" class="form-control" readonly value="" />
+                            <img src="" width="50" id="_image" class="m-2" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+   
+    <div class="col-md-12 mt-3">
+        <div class="p-3" style="background-color:#5c8378">
+            <h5 class="bg-dark text-white p-3">جدول موجودی و قیمت</h5>
+            <table class="table table-bordered" >
+                <thead>
+                    <tr>
+                        <th>شناسه</th>
+                        <th>تصویر</th>
+                        <th>رنگ</th>
+                        <th>اندازه</th>
+                        <th>موجودی</th>
+                        <th>تاثیر قیمت</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="color-size">
+                    @Html.Partial("_ColorSizeTable", Model.ColorSizeStocks)
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+

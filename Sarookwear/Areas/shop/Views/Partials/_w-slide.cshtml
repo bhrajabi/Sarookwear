@@ -1,0 +1,72 @@
+﻿@model IEnumerable<tblProduct>
+@{
+    var i = 1;
+}
+<div id="slide2" class="d-none">
+    <ul class="w-slide-link-container">
+        @foreach (var item in Model)
+        {
+            <li>
+                <a href="javascript:;">
+                    <img src="https://sarookwear.com/@item.mediumImage" width="64" />
+                </a>
+
+                <div onclick="document.location.href='/shop/product/@item.aliasName'" style="cursor:pointer" title="@item.name">
+                    <figure>
+                        <section class="d-flex flex-column align-items-center justify-content-between">
+                            <img src="https://sarookwear.com/@item.mediumImage" alt="@item.name" />
+                        </section>
+                        <figcaption>
+                            <h4>
+                                <b> @item.name</b>
+                            </h4>
+                            <br />
+                            @if (item.DiscountId > 0)
+                            {
+                                <div class="discount-holder">
+                                    <h4>
+                                        <span class="discount-value per">%@item.Discount.Percent</span>
+                                        <span class="per discount">@item.oldPrice.ToPrice()تومان</span>
+                                    </h4>
+                                </div>
+                            }
+                            <h4>
+                                <span class="p-price text-center text-success per"> @item.newPrice.ToPrice() تومان </span>
+                            </h4>
+                            <hr />
+                            @{
+                                var spec_list = item.ProductOptions.Where(c => c.CategorySpecificationItem.CategorySpecification.Type < 3).OrderBy(c => c.CategorySpecificationItemsId).GroupBy(c => c.CategorySpecificationItemsId).Take(5);
+                                if (spec_list.Any())
+                                {
+                                    <ul class="no-padding">
+                                        @*<li><b>ویژگی های محصول</b></li>*@
+                                        @foreach (var items in spec_list)
+                                        {
+                                            var x = item.ProductOptions.SingleOrDefault(c => c.CategorySpecificationItemsId == items.Key);
+                                            <li>
+                                                <small><b> @x.CategorySpecificationItem.CategorySpecification.Name</b></small>
+                                                <ul class="no-padding extra-info-items ">
+                                                    @foreach (var sp in items)
+                                                    {
+                                                        <li><small class="fal fa-check"></small> <small> @sp.CategorySpecificationItem.Name</small></li>
+                                                    }
+                                                </ul>
+                                            </li>
+                                        }
+                                    </ul>
+                                }
+                            }
+                            <a href="/shop/product/@item.aliasName" class="w-slide-btn-view">مشاهده محصول <i class="fal fa-chevron-left"></i></a>
+                        </figcaption>
+                    </figure>
+                </div>
+            </li>
+
+            if (i >= 15)
+            {
+                break;
+            }
+            i++;
+        }
+    </ul>
+</div>

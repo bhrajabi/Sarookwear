@@ -1,0 +1,99 @@
+﻿@model PagingList
+
+@{ ViewBag.Title = "Index";
+                Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml"; 
+    }
+
+<div class="row">
+    <div class="col-md-8">
+        <h3><i class="fal fa-book"></i> محصولات </h3>
+    </div>
+    <div class="col-md-4">
+        <a href="/cpanel/Products/Create" class="btn btn-primary btn-add"><i class="fal fa-plus-square"></i> جدید</a>
+    </div>
+</div>
+<section class="page-box" id="page-container">
+    @Html.Partial("_GridList", Model, new ViewDataDictionary {
+                { "Partial", "_List" },
+                { "FilterPartial", "_ListFilter" },
+                { "Model", Model.Entity as IEnumerable<tblProduct> }})
+</section>
+
+@section scripts{
+    <script>
+
+        $(function () {
+            _gridListUrl = "Products";
+        })
+        $(document).on('click', '#btnView', function () {
+            _gridListUrl = "Products";
+            LoadList();
+
+        })
+        function savePrice(a) {
+
+            var price = $('#product-' + a).val().replace(',', '');
+
+            setTimeout(function () {
+                $.ajax({
+                    url: '/cpanel/Products/SavePrice',
+                    type: 'post',
+                    data: { id: a, price: parseInt(price) },
+                    success: function (r) {
+                        eval(r.Script);
+                    }
+                })
+            }, 1000)
+        }
+        function savePaublish(a, b) {
+            setTimeout(function () {
+                $.ajax({
+                    url: '/cpanel/Products/SavePaublish',
+                    type: 'post',
+                    data: { id: a, f: $(b).is(':checked') },
+                    success: function (r) {
+                        eval(r.Script);
+                    }
+                })
+            }, 1000)
+        }
+        function changeCompany(a) {
+
+            var id = $(a).attr('data-id');
+            var val = $(a).val();
+
+            setTimeout(function () {
+                $.ajax({
+                    url: '/cpanel/Products/changeCompany',
+                    type: 'post',
+                    data: { id: id, val: val },
+                    success: function (r) {
+                        eval(r.Script);
+                    }
+                })
+            }, 1000)
+        }
+        function saveCallForPrice(a, b) {
+            setTimeout(function () {
+                $.ajax({
+                    url: '/cpanel/Products/saveCallForPrice',
+                    type: 'post',
+                    data: { id: a, f: $(b).is(':checked') },
+                    success: function (r) {
+                        eval(r.Script);
+                    }
+                })
+            }, 1000)
+        }
+        function showGroup(a, id, t) {
+            $(document).find('#' + a).val(id);
+            $(document).find('#_' + a).val(t);
+            _gridListUrl = "Products";
+            LoadList();
+        }
+
+
+
+
+    </script>
+}

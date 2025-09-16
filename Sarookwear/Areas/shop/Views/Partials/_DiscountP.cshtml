@@ -1,0 +1,12 @@
+﻿@model tblProduct
+
+@if (Model.DiscountId > 0)
+{
+    var price = Model.oldPrice * 10;
+    <div class="price-discount w-100">
+        <div class="d-flex align-items-center justify-content-between">
+            <img src="@Model.Discount.Image" width="48" /> <span class="per discount">@price.ToPrice() ریال  </span>
+            <span class="discount-value per">%@Model.Discount.Percent</span>
+        </div>
+    </div>
+}

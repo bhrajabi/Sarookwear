@@ -1,0 +1,13 @@
+﻿@{
+    var key = ViewData["Key"] as CategorySpecificationItem;
+    var rows = ViewData["Rows"] as IEnumerable<ColorSizeStock>;
+
+    var xsize = rows.Where(c => c.Color.Id == key.Id);
+}
+
+@foreach (var size in xsize)
+{
+    <li data-id="" class="d-flex align-items-center" title="@size.Size.Name">
+        <a href="javascript:;" onclick="selectSize(this)" data-value="@size.Size.Id"> @size.Size.Name</a>
+    </li>
+}

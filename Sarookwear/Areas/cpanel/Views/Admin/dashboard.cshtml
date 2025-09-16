@@ -1,0 +1,382 @@
+﻿
+@{
+    ViewBag.Title = "dashboard";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+<style>
+    .dash-box {
+        width: 100%;
+        border-radius: 5px;
+        background: #fff;
+        box-shadow: 0 2px 4px 0 rgba(0,0,0,.1);
+    }
+
+    .bg :first-child {
+        display: flex;
+        align-items: center;
+        color: #fff;
+    }
+
+        .bg :first-child span {
+            font-size: 1.5em;
+        }
+
+    .bg > i {
+        color: #fff;
+        font-size: 5rem;
+        position: absolute;
+        left: 10%;
+        top: 20%;
+    }
+
+    .canvasjs-chart-canvas {
+        position: initial !important;
+    }
+</style>
+<div class=" info-box mt-3">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="bg bg-info p-3">
+                <div>
+                    <h1 id="users-count">
+                        <img src="~/Areas/cpanel/Content/Images/public/loading.gif" width="32" />
+                    </h1> <span>نفر</span>
+                </div>
+
+                <div><h3>تعداد کاربران</h3></div>
+                <i class="icofont-users"></i>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="bg bg-success p-3">
+                <div>
+                    <h1 id="comments-count">
+                        <img src="~/Areas/cpanel/Content/Images/public/loading.gif" width="32" />
+                    </h1> <span>عدد</span>
+                </div>
+                <div><h3>تعداد نظرات</h3></div>
+                <i class="icofont-comment"></i>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="bg bg-warning p-3">
+                <div>
+                    <h1 id="orders-count">
+                        <img src="~/Areas/cpanel/Content/Images/public/loading.gif" width="32" />
+                    </h1> <span>عدد</span>
+                </div>
+                <div><h3>تعداد سفارشات</h3></div>
+                <i class="icofont-shopping-cart"></i>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="bg bg-danger p-3">
+                <div>
+                    <h1 id="orders-amount">
+                        <img src="~/Areas/cpanel/Content/Images/public/loading.gif" width="32" />
+                    </h1> <span>تومان</span>
+                </div>
+                <div><h3>مبلغ سفارشات</h3></div>
+                <i class="icofont-dollar"></i>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="mt-4">
+    <div class="row">
+        <div class="col-md-6">
+            <h4 class="text-center p-3">نمودار ثبت نام کاربران</h4>
+            <canvas id="users"></canvas>
+        </div>
+        <div class="col-md-6">
+            <h4 class="text-center p-3">نمودار ثبت سفارش ها</h4>
+            <canvas id="orders"></canvas>
+        </div>
+        <div class="col-md-5">
+            <h3 class="p-3 text-center">فروش به تفکیک گروه محصولی</h3>
+            <canvas id="product-category-chart">
+            </canvas>
+        </div>
+        <div class="col-md-7">
+            <h3 class="p-3 text-center">بازدید به تفکیک محصول</h3>
+            <canvas id="product-visit">
+            </canvas>
+        </div>
+        @*<div class="col-md-8">
+            <h4 class="text-center p-3">آخرین نظرات ثبت شده</h4>
+           <div id="last-comment"></div>
+        </div>
+        <div class="col-md-4">
+            <h4 class="text-center p-3">کاربران آنلاین</h4>
+            <div class="d-flex flex-column align-items-center">
+                <i class="icofont-users fa-5x"></i>
+                <span id="onlins" class="fa-3x">@ApplicationInstance.Application["Totaluser"]</span>
+            </div>
+        </div>*@
+    </div>
+</div>
+
+@section scripts{
+
+    <script src="~/Areas/cpanel/Content/js/Chart.min.js"></script>
+
+    <script src="~/Areas/cpanel/Content/js/utils.js"></script>
+
+    <script>
+
+        $(function () {
+
+            $.ajax({
+                url: '/cpanel/admin/UsersCount', success: function (r) { $('#users-count').html(r); }
+            })
+            $.ajax({
+                url: '/cpanel/admin/CommentsCount', success: function (r) { $('#comments-count').html(r); }
+            })
+            $.ajax({
+                url: '/cpanel/admin/OrdersCount', success: function (r) { $('#orders-count').html(r); }
+            })
+            $.ajax({
+                url: '/cpanel/admin/OrdersAmount', success: function (r) { $('#orders-amount').html(r); }
+            })
+            $.ajax({
+                url: '/cpanel/admin/LastComments', success: function (r) { $('#last-comment').html(r); }
+            })
+           
+            getOrders();
+            getCustomers();
+            getCategoryOrder();
+            getVisit();
+
+            //setInterval(function () {
+            //    getCustomers();
+            //}, 15000);
+
+            //setInterval(function () {
+            //    getOrders();
+            //}, 10000);
+
+            //var chat = $.connection.onlineUsers;
+
+            //$.connection.hub.start().done(function () {
+            //    chat.server.userList();
+            //});
+
+            //chat.client.userList = function (count) {
+            //    $('#onlins').html(count);
+            //};
+
+
+        })
+
+        $(document).on('click', '.view-comment', function () {
+
+            var id = $(this).attr('data-id');
+            $.ajax({
+                url: '/manager/mhome/viewComment',
+                type: 'post',
+                data: { id: id },
+                success: function (r) {
+                    var w = $(window).width() / 2;
+                    var h = $(window).height() / 2;
+                    let data = [{
+                        title: 'نمایش نظر',
+                        html: r.Html,
+                        width: w,
+                        height: h
+                    }];
+                    PopupChat(data)
+                }
+            });
+        })
+
+        function getCustomers() {
+
+
+            $.ajax({
+                url: '/cpanel/admin/getCustomerChart',
+                type: 'post',
+                data: { time: 'm' },
+                success: function (result) {
+                    var ctx = document.getElementById('users').getContext('2d');
+
+                    var lables = [];
+                    var values = [];
+                    for (var i = 0; i < result.length; i++) {
+                        lables.push(result[i].Lable);
+                        values.push(result[i].Value);
+                    }
+
+                    var chart = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: lables,
+                            datasets: [{
+                                label: "مشتریان",
+                                backgroundColor: '#337ab7',
+                                borderColor: '#3c9bec',
+                                data: values,
+                            }
+                            ]
+                        },
+
+                        options: {
+                            scales: {
+                                yAxes: [{
+                                    ticks: {
+                                        beginAtZero: true
+                                    }
+                                }]
+                            },
+                            legend: {
+                                labels: {
+                                    defaultFontFamily: "Tahoma",
+                                    defaultFontSize: 13
+                                }
+                            }
+                        }
+                    });
+                }
+            });
+        }
+
+        function getOrders() {
+            $.ajax({
+                url: '/cpanel/admin/getOrdersChart',
+                type: 'post',
+                success: function (result) {
+                    var ctx = document.getElementById('orders').getContext('2d');
+                    var lables = [];
+                    var values = [];
+                    for (var i = 0; i < result.length; i++) {
+                        lables.push(result[i].Lable);
+                        values.push(result[i].Value);
+                    }
+
+                    var chart = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: lables,
+                            datasets: [{
+                                label: "سفارشات",
+                                backgroundColor: '#e91e63',
+                                borderColor: '#d2205c',
+                                data: values,
+                            }
+                            ]
+                        },
+
+                        options: {
+                            scales: {
+                                yAxes: [{
+                                    ticks: {
+                                        beginAtZero: true
+                                    }
+                                }]
+                            }
+                        }
+                    });
+                }
+            });
+        }
+
+        function getCategoryOrder() {
+
+            $.ajax({
+                url: '/cpanel/admin/getProductCategoryChart',
+                type: 'post',
+                data: { time: 'm' },
+                success: function (result) {
+                    var ctx = document.getElementById('product-category-chart').getContext('2d');
+
+                    var lables = [];
+                    var values = [];
+                    for (var i = 0; i < result.length; i++) {
+                        lables.push(result[i].Name);
+                        values.push(result[i].Count);
+                    }
+
+                    var chart = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: lables,
+                            datasets: [{
+                                label: "گروه محصولی",
+                                backgroundColor: '#dcff45',
+                                borderColor: '#3c9bec',
+                                data: values,
+                            }
+                            ]
+                        },
+
+                        options: {
+                            scales: {
+                                yAxes: [{
+                                    ticks: {
+                                        beginAtZero: true
+                                    }
+                                }]
+                            },
+                            legend: {
+                                labels: {
+                                    defaultFontFamily: "Tahoma",
+                                    defaultFontSize: 13
+                                }
+                            }
+                        }
+                    });
+                }
+            });
+        }
+
+        function getVisit() {
+
+            $.ajax({
+                url: '/cpanel/admin/getVisitChart',
+                type: 'post',
+                data: { time: 'm' },
+                success: function (result) {
+                    var ctx = document.getElementById('product-visit').getContext('2d');
+
+                    var lables = [];
+                    var values = [];
+                    for (var i = 0; i < result.length; i++) {
+                        lables.push(result[i].Name);
+                        values.push(result[i].Count);
+                    }
+
+                    var chart = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: lables,
+                            datasets: [{
+                                label: "محصولات",
+                                backgroundColor: '#f38cb7',
+                                borderColor: '#3c9bec',
+                                data: values,
+                            }
+                            ]
+                        },
+
+                        options: {
+                            scales: {
+                                yAxes: [{
+                                    ticks: {
+                                        beginAtZero: true
+                                    }
+                                }]
+                            },
+                            legend: {
+                                labels: {
+                                    defaultFontFamily: "Tahoma",
+                                    defaultFontSize: 13
+                                }
+                            }
+                        }
+                    });
+                }
+            });
+        }
+
+    </script>
+
+}

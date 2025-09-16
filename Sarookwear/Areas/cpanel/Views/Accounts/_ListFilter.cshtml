@@ -1,0 +1,12 @@
+﻿<div class="form-horizontal">
+    <label class="control-label col-md-2">نقش کاربر</label>
+    <div class="col-md-2">
+        @Html.DropDownList("Role", (SelectList)ViewData["FilterItems"], " -- تمام نقش ها -- ", new
+   {
+       @class = "form-control",
+       id = "Role",
+       @onchange = "LoadList()"
+   })
+    </div>
+
+</div>

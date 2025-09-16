@@ -1,0 +1,154 @@
+﻿@model Sarookwear.ViewModels.RegisterViewModel
+
+    @{
+        ViewBag.Title = Sarookwear.Resources.MainText.Users_Register_Title + " | ";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+    <div class="container">
+
+        <div class="col-lg-12 breadcrumb">
+            <ul>
+                @if (User.IsInRole("SupperAdmin"))
+            {
+                    <li><a href="/Admin/Index">صفحه نخست</a></li>
+                    <li><a href="/Account/UsersList">لیست کاربران</a></li>
+                }
+                else
+                {
+                    <li><a href="/Home/Index">@Sarookwear.Resources.MainText.Home</a></li>
+                }
+                <li><span>@Sarookwear.Resources.MainText.Users_Register_RegisterUser</span></li>
+            </ul>
+        </div>
+        <br />
+        <div class="new pad">
+            <div class="regTitle">
+                <h1 class="fa fa-group"> </h1><br />
+                <h3>@Sarookwear.Resources.MainText.Users_Register_JoinTosarookwear</h3>
+            </div>
+
+            @if (ViewBag.Result == true)
+            {
+                <div id="alert" class="alert alert-success">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    <h5 class="message">
+                        @Sarookwear.Resources.MainText.Users_Register_ThankyouMessage
+                        <br />
+                        @Sarookwear.Resources.MainText.Users_Register_AccountCreateMessage
+                    </h5>
+                </div>
+
+            }
+            @if (ViewBag.Result == false)
+            {
+                <div id="alert" class="alert alert-danger">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    <strong>ثبت ناموفق!</strong> @ViewBag.Message
+                </div>
+            }
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="hed">
+                        <h2>
+                            ثبت نام با آدرس ایمیل
+                        </h2>
+                    </div>
+                    @using (Html.BeginForm("Register", "Account"))
+            {
+
+                        <div class="form-horizontal">
+                            <h6 style="display:inline-block;margin:10px 0; ">@Sarookwear.Resources.MainText.Users_Register_EmailInfo</h6>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.UserName, new { @class = "control-label col-md-2" })
+                                <div class="Required col-md-10">
+                                    @Html.TextBoxFor(model => model.UserName, new { @placeholder = "Email", @class = " col-md-4", @direction = "ltr" })
+                                    @Html.ValidationMessageFor(model => model.UserName)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Password, new { @class = "control-label col-md-2" })
+                                <div class="Required col-md-10">
+                                    @Html.PasswordFor(model => model.Password, new { @placeholder = "Password", @class = " col-md-4", @direction = "ltr" })
+                                    @Html.ValidationMessageFor(model => model.Password)
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Captcha, new { @class = "control-label col-md-2" })
+                                <div class="Required col-md-10">
+                                    @Html.EditorFor(model => model.Captcha)
+                                    @Html.Partial("_Captcha")
+                                    @Html.ValidationMessageFor(model => model.Captcha)
+                                </div>
+                            </div>
+                            <div class="btnbox form-group">
+                                <div class="col-md-offset-2 col-md-10">
+                                    <input type="submit" value="@Sarookwear.Resources.MainText.Users_Register_SubmitButton" class="btn btn-info" />
+                                    @Html.ActionLink(Sarookwear.Resources.MainText.Users_Register_BeforeJoin, "Login", "Account", new { @class = "btn btn-success" })
+
+                                </div>
+                            </div>
+
+                        </div>
+                    }
+                </div>
+                <div class="col-md-6">
+                    <div class="hed">
+                        <h2>
+                            ثبت نام با شماره موبایل
+                        </h2>
+                    </div>
+
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <div class="Required col-md-10">
+                                @Html.TextBoxFor(model => model.Phone, new { @placeholder = "شماره موبایل", @class = " col-md-4", @direction = "ltr", @type = "Phone" })
+                                @Html.ValidationMessageFor(model => model.Phone)
+                            </div>
+                        </div>
+                        <div class="btnbox form-group">
+                            <div class="col-md-offset-2 col-md-10">
+                                <a href="javascript:;" id="submitPhone" class="btn btn-info">@Sarookwear.Resources.MainText.Users_Register_SubmitButton</a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+    @section scripts{
+
+        <script>
+            $(document).on('click', '#submitPhone', function () {
+                $.ajax({
+                    url: '/Account/RegisterM', type: 'post',
+                    data:
+                        {
+                            Phone: $('#Phone').val()
+                        },
+                    beforeSend: function () {
+                        $('#submitPhone').addClass('disabled');
+                    },
+                    success: function (r) {
+                        if (r.result == true) {
+                            document.location.href = "/Account/VerifyPhone";
+                        }
+                        else {
+                            alert(r.message);
+                        }
+                        $('#submitPhone').removeClass('disabled');
+                    },
+                    error: function () {
+                        $('#submitPhone').removeClass('disabled');
+                    }
+                })
+            })
+        </script>
+    }

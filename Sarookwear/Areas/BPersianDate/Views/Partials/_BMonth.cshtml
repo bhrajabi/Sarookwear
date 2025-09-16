@@ -1,0 +1,11 @@
+﻿@model int
+
+<select class="form-control" onchange="LoadDate()" name="BMonth" id="BMonth">
+    @{
+        string[] month = {"ماه","فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند" };
+        for (int i = 0; i <= 12; i++)
+        {
+            <option value="@i" @if (Model == i) { <text> selected="selected" class="active-date" </text>  }>@month[i]</option>
+        }
+    }
+</select>

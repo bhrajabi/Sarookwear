@@ -1,0 +1,176 @@
+﻿@model List<PagingList>
+@{
+    ViewBag.Title = "GroupSpecification";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3><i class="fal fa-book"></i> مشخصه های گروهها </h3>
+    </div>
+    <div class="col-md-4">
+        <a href="#" class="btn btn-primary btn-save"><i class="fal fa-save"></i> ذخیره</a>
+    </div>
+</div>
+<section class="page-box" id="page-container">
+    <div class="form-horizontal">
+
+        <form action="/" method="post" id="frm">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-2">جستجو</label>
+                        <div class="col-md-3">
+                            <input type="text" name="search_text" value="" class="form-control searchtext" placeholder="کد گروه یا نام گروه..." />
+                        </div>
+                    </div>
+                    <div id="Categories" style="overflow-y:scroll;max-height:320px;">
+                        @Html.Partial("_Groups", Model[0].Entity as IEnumerable<tblProductCategory>)
+                    </div>
+                    <div id="CategoryPaging">
+                        @Html.Partial("_Paging", Model[0].PagingItems)
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div id="group-sp">
+
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-2">جستجو</label>
+                        <div class="col-md-3">
+                            <input type="text" name="sp_search_text" value="" class="form-control searchtext" placeholder="کد مشخصه یا نام مشخصه..." />
+                        </div>
+                    </div>
+                    <div id="SpecList" style="overflow-y:scroll;max-height:320px;">
+                        @Html.Partial("_Specs", Model[1].Entity as IEnumerable<CategorySpecification>)
+                    </div>
+                    <div id="SpecPaging">
+                        @Html.Partial("_Paging", Model[1].PagingItems)
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section scripts{
+    <script>
+        $(document).on('change', '.group-select', function () {
+            var Id = $(this).val();
+            if ($(this).is(":checked")) {
+                $.ajax({
+                    url: '/cpanel/CategorySpecification/GetCategorySpec',
+                    type: 'post',
+                    data: { id: Id },
+                    success: function (result) {
+                        $('#group-sp').html(result);
+                    }
+                })
+            }
+            else {
+                $('#group-sp').empty();
+            }
+            
+        });
+
+        $(document).on('click', '.view-spec', function () {
+                var elem =
+              '<div id="GroupSpec" style="display:none;">' +
+                   '<div class="modal-header">' +
+                           '<div class="row top-selector">' +
+
+                          '</div>' +
+                   '</div>' +
+                  '<div class="modal-body">' +
+              '</div>' +
+            '</div>';
+
+            $('body').append(elem);
+
+            $('#GroupSpec').dialog({ modal: true, width: 600 });
+            $('.ui-dialog-titlebar-close').html('×');
+            $('.ui-dialog-title').html("مشاهده مشخصه ها");
+            var Id=$(this).attr('data-id');
+            $.ajax({
+                url: '/cpanel/CategorySpecification/GetCategorySpec',
+                type: 'post',
+                data:{id:Id},
+                success: function (result) {
+                    $('.modal-body').html(result);
+                }
+            })
+        })
+        $(document).on('click', '.remove-spec', function () {
+          
+            var Id = $(this).attr('data-id');
+            var catid = $(this).attr('data-catid');
+            var elem = $(this);
+            $.ajax({
+                url: '/cpanel/CategorySpecification/RemoveCategorySpec',
+                type: 'post',
+                data: { id: Id, catId: catid },
+                success: function (result) {
+                    if (result) {
+                        $(elem).parent().parent().remove();
+                    }
+                   
+                }
+            })
+        })
+        $(function () {
+            _gridListUrl = "CategorySpecification/GroupSpecification";
+        })
+
+        $('.btn-save').click(function () {
+            $.ajax({
+                url: '/cpanel/CategorySpecification/SaveGroupSpecification',
+                type: 'post',
+                data: $('form').serialize(),
+                success: function (result) {
+                    eval(result.Script);
+                }
+            });
+        })
+
+        $(document).on("keyup", ".searchtext", function () {
+            if (event.keyCode === 13) {
+                event.preventDefault();
+                LoadData(pageNumber);
+            }
+        })
+
+        $("#frm").submit(function (e) {
+            e.preventDefault();
+            return false;
+        });
+
+        var pageNumber = 1;
+        var SpecPageNumber = 1;
+        $(document).on('click', '#CategoryPaging .pagination li a', function () {
+            pageNumber = $(this).attr('data-no');
+            LoadData(pageNumber);
+        })
+
+        $(document).on('click', '#SpecPaging .pagination li a', function () {
+            SpecPageNumber = $(this).attr('data-no');
+            LoadData(pageNumber);
+        })
+
+        function LoadData(a) {
+            $.ajax({
+                url: '/cpanel/CategorySpecification/GroupSpecification',
+                type: 'post',
+                data: { page: a, sp_page: SpecPageNumber, search_text: $('.searchtext').val(), sp_search_text: $('input[name="sp_search_text"]').val() },
+                success: function (result) {
+                    $('#Categories').html(result.CategoryList);
+                    $('#CategoryPaging').html(result.CategoryPaging);
+                    $('#SpecList').html(result.SpecList);
+                    $('#SpecPaging').html(result.SpecPaging);
+                },
+                error: function (err) {
+                    console.log(err.ResponseData);
+                }
+            });
+        }
+    </script>
+}

@@ -1,0 +1,73 @@
+﻿@model Sarookwear.Models.ViewModels.ChangePassword
+@{
+    ViewBag.Title = "بروزرسانی کلمه عبور ";
+    Layout = "~/Areas/shop/Views/Shared/_sarookwear_Layout.cshtml";
+}
+
+<div class="w-container">
+    <div class="box mt-3 p-3">
+        <h4 class="mt-3 text-center">
+            <i class="fal fa-check-circle"></i>   بروزرسانی کلمه عبور
+        </h4>
+        @if (ViewBag.Success)
+        {
+            <div class="col-md-5">
+                <p>کلمه عبور جدید و تکرار آن را وارد نمایید</p>
+                @using (Html.BeginForm("reset", "account", FormMethod.Post, new { @class = "form-horizontal", id = "frm-reset" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="row">
+                        <div class="col-md-12">
+                            @Html.TextBoxFor(model => model.Code, new { @class = "txt-mobile", placeholder = "کد اعتبار سنجی" })
+                            <hr />
+                        </div>
+
+                        <div class="col-md-12">
+                            @Html.PasswordFor(model => model.CurrentPassword, new { @class = "txt-mobile", placeholder = "کلمه عبور فعلی" })
+                        </div>
+                        <div class="col-md-12 mt-2">
+                            @Html.PasswordFor(model => model.Password, new { @class = "txt-mobile", placeholder = "کلمه عبور جدید" })
+                        </div>
+                        <div class="col-md-12 mt-2">
+                            @Html.PasswordFor(model => model.Confirm, new { @class = "txt-mobile", placeholder = "تکرار کلمه عبور جدید" })
+                        </div>
+                        <div class="col-md-12  mt-4">
+                            <a href="javascript:;" onclick="verify();" class="red-button">ذخیره کلمه عبور</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <h3 class="text-danger">خطای ارتباط با سرور.لطفا مجددا تلاش نمایید</h3>
+        }
+
+        </div>
+    </div>
+
+
+    @section scripts{
+        <script>
+            function verify() {
+                $.ajax({
+                    url: '/shop/account/ChangePass',
+                    type: 'post',
+                    data: $('#frm-reset').serialize(),
+                    beforeSend: function () {
+                        toastr.info('لطفاً چند لحظه منتظر بمانید', 'در حال درخواست');
+                    },
+                    success: function (r) {
+                        toastr.remove();
+                        eval(r.Script);
+                        if (r.Success) {
+                            setTimeout(function () {
+                                document.location.href = '/shop/account/EditProfile';
+                            }, 1000)
+                        }
+                    }
+                })
+            }
+
+        </script>
+    }

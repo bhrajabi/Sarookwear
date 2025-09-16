@@ -1,0 +1,7 @@
+﻿
+<ul id="slider1" class="no-padding d-none">
+    @foreach (var item in MainSlides())
+    {
+        <li><a href="@item.Url"><img src="@item.Path" alt="@item.Title" /></a></li>
+    }
+</ul>

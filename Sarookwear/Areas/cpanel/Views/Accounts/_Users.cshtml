@@ -1,0 +1,39 @@
+﻿@model IEnumerable<ApplicationUser>
+@{
+    int rowNo = ViewData["Start"].ToInt32();
+}
+<table class="table table-bordered table-hover table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+         
+            <th class="sortable">
+               نام
+            </th>
+            <th>
+               موبایل
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody class="table-body">
+        @foreach (var item in Model)
+        {
+        <tr class="center-items">
+            <td>
+            <input type="checkbox" name="users" value="@item.Id"  class="user-select" />
+            </td>
+
+            <td>
+                @item.FirstName @item.LastName
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Mobile)
+            </td>
+            <td>
+                <a href="javascript:;" data-id="@item.Id" class="view-user"><i class="fa fa-eye"></i></a>
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>

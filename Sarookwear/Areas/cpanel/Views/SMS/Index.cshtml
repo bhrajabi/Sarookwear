@@ -1,0 +1,125 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+
+<div class="row">
+    <div class="col-md-6">
+        <h3><i class="fa fa-book"></i>ارسال اس ام اس</h3>
+    </div>
+</div>
+<section class="page-box" id="page-container">
+    <div class="row">
+        <div class="col-5">
+            <fieldset class="bg-secondary p-3 rounded shadow-sm mb-3 ">
+                <legend class="bg-info w-50 p-3 shadow-sm rounded">ارسال تکی</legend>
+                <form action="/cpanel/sms/sendToUser" method="post" id="frmsmsToUser">
+                    <div class="form-horizontal">
+                        <div class="col-6">
+                            <label>انتخاب کاربر</label>
+                            <div class="input-container">
+                                <a href="javascript:;" onclick="Popup('کاربران', '/Accounts', '_UserId', 'UserId');" class="btn btn-default">...</a>
+                                <input type="text" id="_UserId" name="_UserId" class="form-control" readonly value="" />
+                                <input type="hidden" name="UserId" id="UserId" value="" />
+                            </div>
+                        </div>
+                        <div class="col-8">
+                            <label>متن پیام</label>
+                            <textarea class="form-control" rows="5" name="Message"></textarea>
+                        </div>
+                        <div class="col-5 mt-3">
+                            <a href="#" onclick="send()" class="btn btn-primary">ارسال</a>
+                        </div>
+                    </div>
+                </form>
+            </fieldset>
+        </div>
+        <div class="col-5">
+            <fieldset class="bg-secondary p-3 rounded shadow-sm mb-3 ">
+                <legend class="bg-primary w-50 p-3 shadow-sm rounded">ارسال گروهی</legend>
+                <form action="/cpanel/sms/sendToAll" method="post" id="frmsmsSendAll">
+                    <div class="form-horizontal">
+                        <div class="col-5">
+                            <label>نوع ارسال</label>
+                            <select class="form-control" name="userType">
+                                <option value="1">تمام کاربران</option>
+                                <option value="2">تمام نصابان</option>
+                            </select>
+                        </div>
+                        <div class="col-8">
+                            <label>متن پیام</label>
+                            <textarea class="form-control" rows="5" name="Message"></textarea>
+                        </div>
+                        <div class="col-5 mt-3">
+                            <a href="#" onclick="sendAll()" class="btn btn-primary">ارسال</a>
+                        </div>
+                    </div>
+                </form>
+            </fieldset>
+        </div>
+        <div class="col-5">
+            <fieldset class="bg-secondary p-3 rounded shadow-sm mb-3 ">
+                <legend class="bg-warning w-50 p-3 shadow-sm rounded text-dark">ارسال به شماره موبایل</legend>
+                <form action="/cpanel/sms/sendToPhone" method="post" id="frmsmsToPhoner">
+                    <div class="form-horizontal">
+                        <div class="col-5">
+                            <label>شماره موبایل</label>
+                            <input type="tel" name="Mobile" value="" class="form-control" />
+                        </div>
+                        <div class="col-8">
+                            <label>متن پیام</label>
+                            <textarea class="form-control" rows="5" name="Message"></textarea>
+                        </div>
+                        <div class="col-5 mt-3">
+                            <a href="#" onclick="sendToPhone()" class="btn btn-primary">ارسال</a>
+                        </div>
+                    </div>
+                </form>
+            </fieldset>
+        </div>
+    </div>
+</section>
+
+@section scripts{
+    <script>
+        function send() {
+            $.ajax({
+                url: '/cpanel/sms/sendToUser',
+                type: 'post',
+                data: $('#frmsmsToUser').serialize(),
+                success: function (r) {
+                    eval(r.Script);
+                }
+
+            });
+        }
+        function sendAll() {
+            $.ajax({
+                url: '/cpanel/sms/sendToAll',
+                type: 'post',
+                data: $('#frmsmsSendAll').serialize(),
+                success: function (r) {
+                    eval(r.Script);
+                }
+
+            });
+        }
+        function sendToPhone() {
+            $.ajax({
+                url: '/cpanel/sms/sendToPhone',
+                type: 'post',
+                data: $('#frmsmsToPhoner').serialize(),
+                success: function (r) {
+                    eval(r.Script);
+                }
+
+            });
+        }
+    </script>
+}
+
+
+
+

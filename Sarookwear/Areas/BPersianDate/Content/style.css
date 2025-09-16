@@ -1,0 +1,44 @@
+﻿.ui-dialog .ui-dialog-content {
+    overflow-y: hidden;
+}
+
+.B_days {
+    padding: 0;
+    margin: 0;
+}
+
+    .B_days td, .B_days th {
+        display: inline-block;
+        padding: 3px;
+        border: 1px solid #ccc;
+        width: 34px;
+        text-align: center;
+        height: 25px;
+        margin-bottom: 5px;
+        vertical-align: middle;
+        position: relative;
+    }
+
+        .B_days td a {
+            position: absolute;
+            width: 100%;
+            right: 0;
+            height: 100%;
+            top: 0;
+            padding-top: 4px;
+            transition: .5s all;
+        }
+
+            .B_days td a.holiday {
+                background: #ffd4d1;
+            }
+
+            .B_days td a.active {
+                background: #337ab7;
+                color: #fff;
+            }
+
+            .B_days td a:hover {
+                background: #337ab7;
+                color: #fff;
+            }

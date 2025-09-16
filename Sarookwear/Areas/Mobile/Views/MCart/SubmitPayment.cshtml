@@ -1,0 +1,37 @@
+﻿@model SubmitPaymentResult
+
+@{ ViewBag.Title = "اعتبار سنجی پرداخت";
+
+    string className = Model.IsSuccess ? "text-success" : "text-danger"; }
+
+<div class="w-container">
+    <table class="table table-bordered mt-4">
+       
+        <tbody>
+
+            <tr>
+                <td>
+                    نتیجه پرداخت
+                </td>
+                <td class="@className">@Model.Message</td>
+            </tr>
+
+            @if (Model.IsSuccess)
+            {
+        <tr>
+            <td>مبلغ</td>
+            <td>@Model.Amount.ToPrice() تومان</td>
+        </tr>
+
+                        <tr>
+                            <td>شماره پیگیری</td>
+                            <td>@Model.RefId</td>
+                        </tr>
+}
+        </tbody>
+    </table>
+
+    <div class="mt-3">
+        <a href="/mobile" class="blue-button">بازگشت به فروشگاه</a>
+    </div>
+</div>

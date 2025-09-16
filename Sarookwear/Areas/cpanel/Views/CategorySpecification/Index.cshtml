@@ -1,0 +1,118 @@
+﻿@model PagingList
+
+    @{
+        ViewBag.Title = "Index";
+        Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+    }
+
+    <div class="row">
+        <div class="col-md-8">
+            <h3><i class="fal fa-book"></i> مشخصه ها </h3>
+        </div>
+        <div class="col-md-4">
+            <a href="/cpanel/CategorySpecification/Create" class="btn btn-primary btn-add"><i class="fal fa-plus-square"></i> جدید</a>
+        </div>
+    </div>
+    <section class="page-box" id="page-container">
+        @Html.Partial("_GridList", Model, new ViewDataDictionary {
+                { "Partial", "_List" },
+                { "FilterPartial", "_ListFilter" },
+                { "Model", Model.Entity as IEnumerable<CategorySpecification> }})
+    </section>
+
+    @section scripts{
+        <script>
+            $(function () {
+                _gridListUrl = "CategorySpecification";
+            })
+            $(document).on('click', '#btnView', function () {
+                _gridListUrl = "CategorySpecification";
+                LoadList();
+
+            })
+            function saveorder(a, b) {
+                var value = $(b).val();
+                setTimeout(function () {
+                    $.ajax({
+                        url: '/cpanel/CategorySpecification/SaveOrder',
+                        type: 'post',
+                        data: { id: a, order: value },
+                        success: function (r) {
+                            eval(r.Script);
+                        }
+                    })
+                }, 1000)
+            }
+
+            function saveFilterable(a, b) {
+                var value = $(b).val();
+                
+                setTimeout(function () {
+                    $.ajax({
+                        url: '/cpanel/CategorySpecification/SaveFilterable',
+                        type: 'post',
+                        data: { id: a, f: $(b).is(':checked') },
+                        success: function (r) {
+                            eval(r.Script);
+                        }
+                    })
+                }, 1000)
+            }
+
+            function savePaublish(a, b) {
+                var value = $(b).val();
+                setTimeout(function () {
+                    $.ajax({
+                        url: '/cpanel/CategorySpecification/SavePaublish',
+                        type: 'post',
+                        data: { id: a, f: $(b).is(':checked') },
+                        success: function (r) {
+                            eval(r.Script);
+                        }
+                    })
+                }, 1000)
+            }
+
+            function saveInProduct(a, b) {
+                var value = $(b).val();
+                setTimeout(function () {
+                    $.ajax({
+                        url: '/cpanel/CategorySpecification/saveInProduct',
+                        type: 'post',
+                        data: { id: a, f: $(b).is(':checked') },
+                        success: function (r) {
+                            eval(r.Script);
+                        }
+                    })
+                }, 1000)
+            }
+
+            function saveSelectFlag(a, b) {
+                var value = $(b).val();
+                setTimeout(function () {
+                    $.ajax({
+                        url: '/cpanel/CategorySpecification/saveSelectFlag',
+                        type: 'post',
+                        data: { id: a, f: $(b).is(':checked') },
+                        success: function (r) {
+                            eval(r.Script);
+                        }
+                    })
+                }, 1000)
+            }
+
+            function savePriceCheck(a, b) {
+                var value = $(b).val();
+                setTimeout(function () {
+                    $.ajax({
+                        url: '/cpanel/CategorySpecification/savePriceCheck',
+                        type: 'post',
+                        data: { id: a, f: $(b).is(':checked') },
+                        success: function (r) {
+                            eval(r.Script);
+                        }
+                    })
+                }, 1000)
+            }
+        </script>
+    }

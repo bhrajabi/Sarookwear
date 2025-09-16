@@ -1,0 +1,51 @@
+﻿@model UserRole
+@{
+    ViewBag.Title = "UserRoles";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3>
+            نقش کاربر
+            <a href="/cpanel/Accounts"><small>برگشت به لیست</small></a>
+        </h3>
+
+    </div>
+    <div class="col-md-4">
+        <a href="javascript:;" class="btn btn-primary btn-save" id="btnSave"><i class="fal fa-save"></i> ذخیره</a>
+
+    </div>
+</div>
+<section class="page-box" id="page-container">
+
+    <h4>
+        ویرایش نقش برای کاربر:[@Model.UserName] 
+    </h4>
+    <a href="/cpanel/Role" class="btn btn-warning"><i class="fal fa-user-secret"></i> نقش ها</a>
+    <hr />
+    <form action="/Accounts/UserRoles" method="post" id="frm-data">
+        <input type="hidden" name="UserName" value="@Request.QueryString["Id"]" />
+        <ul class="user-permission">
+            @foreach (var item in Model.dbRoles)
+            {
+                if (Model.UserRoles.SingleOrDefault(c => c.RoleId == item.Id) == null)
+                {
+                    <li><input type="checkbox" name="Roles" value="@item.Id" /> @item.Name</li>
+                }
+                else
+                {
+                    <li><input type="checkbox" name="Roles" value="@item.Id" checked /> @item.Name</li>
+                }
+            }
+        </ul>
+    </form>
+</section>
+
+@section scripts{
+    <script>
+        $('#btnSave').click(function () {
+            $('#frm-data').submit();
+        })
+    </script>
+}

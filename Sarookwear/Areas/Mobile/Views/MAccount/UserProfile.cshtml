@@ -1,0 +1,83 @@
+﻿@model UserDTO
+@{
+    ViewBag.Title = "ویرایش پروفایل";
+}
+
+@Components.CHeader(ViewBag.Title, "", false, false)
+
+
+
+<h6 class="my-4">اطلاعات پروفایل</h6>
+
+@using (Html.BeginForm("Update", "maccount", FormMethod.Post, new { enctype = "multipart/form-data", id = "user-form" }))
+{
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="row">
+
+            <div class="form-group">
+                <label class="col-md-3 control-label">نام</label>
+                <div class="col-md-9">
+                    @Html.TextBoxFor(model => model.FirstName, "", new { @class = "form-control" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-md-3 control-label">نام خانوادگی</label>
+                <div class="col-md-9">
+                    @Html.TextBoxFor(model => model.LastName, "", new { @class = "form-control" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-md-3 control-label">آدرس ایمیل</label>
+                <div class="col-md-9">
+                    @Html.TextBoxFor(model => model.Email, "", new { @class = "form-control",dir="ltr" })
+                    @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-md-3 control-label">استان</label>
+                <div class="col-md-9">
+                    @Html.TextBoxFor(model => model.Proviance, "", new { @class = "form-control" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-md-3 control-label">شهر</label>
+                <div class="col-md-9">
+                    @Html.TextBoxFor(model => model.City, "", new { @class = "form-control" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-md-3 control-label">کد پستی</label>
+                <div class="col-md-9">
+                    @Html.TextBoxFor(model => model.PostalCode, "", new { @class = "form-control" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-md-3 control-label">آدرس</label>
+                <div class="col-md-9">
+                    @Html.TextBoxFor(model => model.Address, "", new { @class = "form-control" })
+                </div>
+            </div>
+
+        </div>
+
+        <button type="button" class="blue-button my-3" onclick="onSaveProfile(this)">ذخیره</button>
+
+    </div>
+}
+
+@section scripts{
+    <script>
+        function onSaveProfile(elem) {
+            $('#user-form').validate().form();
+            saveProfile($('#user-form').serialize(), elem);
+        }
+
+    </script>
+}

@@ -1,0 +1,82 @@
+﻿@model tblProduct
+@{
+    ViewBag.Title = Model.name;
+}
+<div class="pb-5">
+    @Components.CHeader(Model.name)
+    @Components.ProductImages(Model)
+
+    <h4 class="p-1 my-3">@Model.name</h4>
+
+    <div class="t-description">
+        @Html.Raw(Model.sDescription)
+    </div>
+
+    @Components.ProductSizeHelper(Model)
+
+    @Html.Partial("_MProductSpecs", Model)
+
+    @Html.Partial("_AddToCart", Model)
+</div>
+
+@section scripts{
+    <script>
+        $(function () {
+            lightSliderOne('.m-slider', true, 1);
+        })
+
+        function handleOnchange(a) {
+            $('#selected-varaible').val('');
+            var colorId = $(a).val();
+            $.ajax({
+                    url: '/shop/temp/getStockSizes',
+                    type: 'post',
+                data: {
+                    productId:@Model.id,
+                    colorId,
+                    },
+                    beforeSend: function () {
+                        $(document).find('.filter-size').html('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="18" cy="12" r="0" fill="black"><animate attributeName="r" begin=".67" calcMode="spline" dur="1.5s" keySplines="0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8" repeatCount="indefinite" values="0;2;0;0"/></circle><circle cx="12" cy="12" r="0" fill="black"><animate attributeName="r" begin=".33" calcMode="spline" dur="1.5s" keySplines="0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8" repeatCount="indefinite" values="0;2;0;0"/></circle><circle cx="6" cy="12" r="0" fill="black"><animate attributeName="r" begin="0" calcMode="spline" dur="1.5s" keySplines="0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8" repeatCount="indefinite" values="0;2;0;0"/></circle></svg>');
+                        var elem = $(a).find(':selected').attr('data-id')
+                        $('#item-' + elem).parent().find('li').removeClass('active');
+                        $('#item-' + elem).addClass('active');
+                    },
+                    success: function (r) {
+                        $(document).find('.filter-size').html(r.html);
+                        var index = $(a).find(':selected').attr('data-index');
+                        
+                        productImageWrapper.goToSlide(index);
+                        
+                    }
+                });
+        }
+
+        function selectSize(a) {
+            
+            let colorId = $('.color-option').find(":selected").val();
+            let sizeId = $(a).attr('data-value');
+
+             $.ajax({
+                    url: '/shop/product/getPriceAffect',
+                    type: 'post',
+                    data: {
+                           productId:@Model.id,
+                           colorId: colorId,
+                           sizeId:sizeId,
+                           },
+                    beforeSend: function () {
+                        $('.price-value').html('.filter-size').html('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="18" cy="12" r="0" fill="black"><animate attributeName="r" begin=".67" calcMode="spline" dur="1.5s" keySplines="0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8" repeatCount="indefinite" values="0;2;0;0"/></circle><circle cx="12" cy="12" r="0" fill="black"><animate attributeName="r" begin=".33" calcMode="spline" dur="1.5s" keySplines="0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8" repeatCount="indefinite" values="0;2;0;0"/></circle><circle cx="6" cy="12" r="0" fill="black"><animate attributeName="r" begin="0" calcMode="spline" dur="1.5s" keySplines="0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8" repeatCount="indefinite" values="0;2;0;0"/></circle></svg>');
+                    },
+                    success: function (r) {
+                        $('.price-value').html(r.price);
+                        $('#selected-varaible').val(r.stockId);
+                        Localize();
+
+                        $('.filter-size > li').removeClass("active");
+                        $(a).parent().addClass("active");
+
+                    }
+                });
+        }
+    </script>
+}

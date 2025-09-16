@@ -1,0 +1,61 @@
+﻿@model UserClaims
+@{
+    string space = "";
+}
+<style>
+    li.t-first {
+        padding-right: 20px;
+    }
+
+    li.t-last {
+        padding-right: 35px;
+    }
+</style>
+
+@helper getMenu(tblProductCategory category, string classname)
+{
+    if (category.Childrens.Any())
+    {
+        foreach (var cat in category.Childrens.Where(c => c.published).OrderBy(c => c.sortedId))
+        {
+            <li class="sub-menu-title">
+                <input class="permission @classname" type="checkbox" name="Group" value="@cat.fid" @if (Model.UserGroups.Count(c => c.fid == cat.fid) > 0) { <text> checked </text> } /> @cat.fname
+            </li>
+            foreach (var item in cat.Childrens.Where(c => c.published).OrderBy(c => c.sortedId))
+            {
+                <li class="t-first">
+                    <input class="permission @classname" type="checkbox" name="Group" value="@item.fid" @if (Model.UserGroups.Count(c => c.fid == item.fid) > 0) { <text> checked </text> } />  @item.fname
+                </li>
+                foreach (var last in item.Childrens.Where(c => c.published).OrderBy(c => c.sortedId))
+                {
+                    <li class="t-last">
+                        <input class="permission @classname" type="checkbox" name="Group" value="@last.fid" @if (Model.UserGroups.Count(c => c.fid == last.fid) > 0) { <text> checked </text> } /> @last.fname
+                    </li>
+                }
+            }
+
+            getMenu(cat, classname);
+
+        }
+
+    }
+
+}
+
+
+
+@foreach (var item in Model.Groups.Where(c => c.fpid == 2))
+{
+    <div class="col-md-3 permission-box ">
+        <div class="permission-title d-flex align-items-center">
+            <input type="checkbox" name="name" value="" class="select-all-box" data-id="@item.fid" />
+            <span class="pr-2">
+                @item.fname
+            </span>
+        </div>
+        <ul class="user-permission">
+            @getMenu(item, "item-" + item.fid)
+
+        </ul>
+    </div>
+}

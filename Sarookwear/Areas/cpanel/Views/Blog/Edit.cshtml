@@ -1,0 +1,152 @@
+﻿@model Blog
+
+@{
+    ViewBag.Title = "دسته بندی وبلاگ | ";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+    int imageIndex = 0;
+}
+<div class="row">
+    <div class="col-md-8">
+        <h3>
+            وبلاگ جدید
+            <a href="/cpanel/Blog"><small>برگشت به لیست</small></a>
+        </h3>
+
+    </div>
+    <div class="col-md-4">
+        <a href="javascript:;" class="btn btn-primary btn-save" id="btnSave"><i class="fal fa-save"></i> ذخیره</a>
+    </div>
+</div>
+<section class="page-box">
+
+    @using (Html.BeginForm("Edit", "Blog", FormMethod.Post, new { enctype = "multipart/form-data", id = "myUploadForm" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(c => c.Id)
+        @Html.HiddenFor(c => c.Date)
+    <div class="form-horizontal">
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Title, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control", } })
+                @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-md-3"> دسته بندی</label>
+            <div class="col-md-3">
+                <div class="input-container">
+                    <a href="javascript:;" onclick="Popup('دسته بندی ها', 'BlogCategory', '_CategoryId', 'CategoryId');" class="btn btn-default">...</a>
+                    <input type="text" id="_CategoryId" name="_CategoryId" class="form-control" readonly value="@Model.Category.Title" />
+                    <input type="hidden" name="CategoryId" id="CategoryId" value="@Model.CategoryId" />
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.ShortDescription, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-5">
+                @Html.TextAreaFor(model => model.ShortDescription, new { @class = "form-control", @Rows = "5" })
+                @Html.ValidationMessageFor(model => model.ShortDescription, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextAreaFor(model => model.Description, new { @class = "form-control editor", })
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.MetaKey, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-5">
+                @Html.EditorFor(model => model.MetaKey, new { htmlAttributes = new { @class = "form-control keys", } })
+                @Html.ValidationMessageFor(model => model.MetaKey, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.MetaDescription, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-5">
+                @Html.TextAreaFor(model => model.MetaDescription, new { @class = "form-control", @Rows = "5" })
+                @Html.ValidationMessageFor(model => model.MetaDescription, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Published, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Published, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Published, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-md-2">تصاویر <a href="javascript:;" class="btn btn-success" onclick="addImage()"><i class="fa fa-plus"></i></a></label>
+            <div class="col-md-10">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>تصویر اصلی</th>
+                            <th>فایل</th>
+                            <th>تصویر</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="images">
+                        @foreach (var item in Model.Images)
+                        {
+                            <tr>
+                                <td><input type="radio" name="mainpic" value="@imageIndex" @if (item.IsMain) { <text> checked </text> } /></td>
+                                <td>
+                                    <div class="input-container mb-3">
+                                        <a href="javascript:;" onclick="OPM('pic-@imageIndex', '/FileManager','مدیریت فایل');" class="btn btn-default">...</a>
+                                        <input type="text" id="pic-@imageIndex" name="pic" class="form-control" readonly value="@item.Path" />
+                                    </div>
+                                </td>
+                                <td><img src="@item.Path" width="100" id="_pic-@imageIndex" class="rounded" /></td>
+                                <td><a href="javascript:;" class="btn btn-danger" onclick="removeRow(this)"><i class="fa fa-minus"></i></a></td>
+                            </tr>
+
+                            imageIndex++;
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    }
+</section>
+
+
+@section scripts{
+    <script>
+        $('#btnSave').click(function () {
+            $('#myUploadForm').submit();
+        })
+        var row = @imageIndex;
+        function addImage() {
+            var str = '<tr>' +
+                '<td><input type="radio" name="mainpic" value="' + row + '" /></td>' +
+                '<td>' +
+                ' <div class="input-container mb-3">' +
+                '<a href="javascript:;" onclick="showFileManager(' + row + ');" class="btn btn-default">...</a>' +
+                '<input type="text" id="pic-' + row + '" name="pic" class="form-control" readonly value="" />' +
+
+                '</div>' +
+                '</td>' +
+                '<td><img src="" width="100" id="_pic-' + row + '" class="rounded" /></td>' +
+                '<td><a href="javascript:;" class="btn btn-danger" onclick="removeRow(this)"><i class="fa fa-minus"></i></a></td>' +
+                '</tr>';
+
+            $('#images').append(str);
+            row++;
+        }
+        function showFileManager(a) {
+            OPM('pic-' + a, '/FileManager', 'مدیریت فایل');
+        }
+        function removeRow(a) {
+            $(a).parent().parent().remove();
+        }
+    </script>
+}

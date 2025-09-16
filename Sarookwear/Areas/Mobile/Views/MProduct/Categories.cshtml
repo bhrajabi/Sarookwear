@@ -1,0 +1,19 @@
+﻿@model tblProductCategory
+@{
+    ViewBag.Title = Model.fname;
+    ViewBag.keywords = Model.metakey;
+    ViewBag.description = Model.metaDesc;
+    ViewBag.Image = Model.pic;
+
+    var categories = Groups(Model.fid);
+}
+
+@Components.CHeader(Model.fname)
+
+@foreach (var item in categories)
+{
+    <div class="text-center m-auto mb-3" style="max-width: calc(100vh - 240px);cursor:pointer" onclick="document.location='/mobile/products/@item.aliasname'">
+        <img src="@item.pic" />
+        <div class="mt-1 font-alison" style="font-size:3rem;text-align:left">@item.fname1</div>
+    </div>
+}

@@ -1,0 +1,41 @@
+﻿@using Stimulsoft.Report.Mvc;
+
+
+@{
+    ViewBag.Title = "Print";
+    Layout = null;
+}
+<style>
+    .print-header .w-container {
+        width: 100%;
+        max-width: 1500px;
+        margin: auto;
+        text-align:center;
+        direction:inherit;
+    }
+</style>
+<div class="print-header">
+    <div class="w-container">
+        <a href="/shop" title="فروشگاه اینترنتی سیماران">
+            <img src="/Areas/shop/Content/images/logo.svg" alt="فروشگاه اینترنتی سیماران">
+
+        </a>
+    </div>
+</div>
+
+
+<section class="page-box PrintBOX" >
+    @Html.Stimulsoft().StiMvcViewer("aaa", new StiMvcViewerOptions
+{
+    Actions =
+        {
+            GetReportSnapshot = "PrintPage",
+            ViewerEvent = "ViewerEvent",
+            PrintReport = "PrintReport",
+        },
+    Server =
+    {
+        GlobalReportCache = false
+    }
+})
+</section>

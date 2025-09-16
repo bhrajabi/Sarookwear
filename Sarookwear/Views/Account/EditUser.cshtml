@@ -1,0 +1,192 @@
+﻿@model ApplicationUser
+
+@{
+    ViewBag.Title = "پروفایل | ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container">
+
+
+    <div id="info" class="tab-item active">
+        <h4 class="text-center" style="padding:30px 0;">ویرایش پروفایل</h4>
+        @using (Html.BeginForm("EditUser", "Account", FormMethod.Post, new { enctype = "multipart/form-data", id = "idForm" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+
+                @Html.ValidationSummary(true)
+                @Html.HiddenFor(model => model.Id)
+                @Html.Hidden("url",null,new {@Value=ViewBag.Url })
+                <div class="hed">
+                    <h2>
+                        اطلاعات شخصی
+                    </h2>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FirstName, new { @class = "control-label col-md-2" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.FirstName)
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.LastName, new { @class = "control-label col-md-2" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.LastName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.LastName)
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Mobile, new { @class = "control-label col-md-2" })
+                            <div class="col-md-6">
+                                
+                                @Html.TextBoxFor(model => model.Mobile, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Mobile)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.IdNumber, new { @class = "control-label col-md-2" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.IdNumber, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.IdNumber)
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.CardNumber, new { @class = "control-label col-md-2" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.CardNumber, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.CardNumber)
+                            </div>
+                        </div>
+                        <div class="form-group mt-lg-5">
+                            <div class="col-md-10">
+                                <a href="javascript:;" id="btnSave" class="btn btn-info">ذخیره اطلاعات</a>
+                                @*<a href="/shop/account/changepass"  class="green-button">تغییر کلمه عبور</a>*@
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                      
+                      
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Proviance, new { @class = "control-label col-md-6" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.Proviance, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Proviance)
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.City, new { @class = "control-label col-md-6" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.City, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.City)
+                            </div>
+                        </div>
+                       
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.PostalCode, new { @class = "control-label col-md-6" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.PostalCode, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.PostalCode)
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Address, new { @class = "control-label col-md-6" })
+                            <div class="col-md-4">
+                                @Html.TextAreaFor(model => model.Address, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Address)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+
+
+
+@section scripts{
+
+    <script>
+
+        $(document).find('#btnSave').click(function () {
+            var id = parseInt($(this).attr('data-id'));
+            $.ajax({
+                url: '/account/edituser',
+                type: 'post',
+                data: $('#idForm').serialize(),
+                success: function (r) {
+                    eval(r);
+                }
+            });
+        })
+        function getUrlVars() {
+            var vars = [], hash;
+            var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+            for (var i = 0; i < hashes.length; i++) {
+                hash = hashes[i].split('=');
+                vars.push(hash[0]);
+                vars[hash[0]] = hash[1];
+            }
+            return vars;
+        }
+
+        $(document).on('click', '.view-order', function () {
+
+            var id = $(this).attr('data-id');
+            $.ajax({
+                url: '/shop/account/viewOrder',
+                type: 'post',
+                data: { id: id },
+                beforeSend: function () {
+                    toastr.info('لطفاً چند لحظه منتظر بمانید', 'در حال درخواست');
+                },
+                success: function (r) {
+                    toastr.remove();
+                    eval(r.Script);
+                    setTimeout(function () {
+                        toastr.remove();
+                    }, 2000)
+                    
+                    $('#ThumbModal .modal-body').html(r.Html);
+                    $('#ThumbModal').modal();
+                    
+                }
+            });
+        })
+        $(document).find('.track-order').click(function () {
+
+            if ($('input[name="order-id"]').val()==='') {
+                toastr.warning('شماره پیگیری را وارد نمایید', 'توجه');
+                return;
+            }
+           
+            $.ajax({
+                url: '/shop/account/trackOrder',
+                type: 'post',
+                data: { id: $('input[name="order-id"]').val() },
+                beforeSend: function () {
+                    toastr.info('لطفاً چند لحظه منتظر بمانید', 'در حال درخواست');
+                },
+                success: function (r) {
+                    toastr.remove();
+                    eval(r.Script);
+                    setTimeout(function () {
+                        toastr.remove();
+                    }, 2000)
+                    
+                    $('.track-order-container').html(r.Html);
+                }
+            });
+        })
+    </script>
+}

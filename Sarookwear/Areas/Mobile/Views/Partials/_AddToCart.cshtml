@@ -1,0 +1,44 @@
+﻿@model tblProduct
+@{ 
+    var IsShoping = Model.ColorSizeStocks.Sum(c => c.Stock) > 0 && R.IsShopping && R.AddToCart;
+
+    if (IsShoping && R.OnlyShopingUser && !(Account != null && Account.IsShopingUser))
+    {
+        IsShoping = false;
+    }
+
+    var Price = Model.newPrice * 10 ;
+}
+<div class="position-fixed d-flex flex-column justify-content-between align-items-center bg-white px-3 pb-3 bordert-top shadow" style="bottom: 60px; width: 100%;right:0;z-index:99">
+    <div class="flex-grow-1 w-100 mb-2">
+        @if (IsShoping)
+        {
+            @Html.Partial("_MProductVaraible", Model)
+        }
+    </div>
+
+    <div class="flex-grow-1 d-flex align-items-center justify-content-between w-100">
+        @{
+
+            if(IsShoping)
+            {
+                @Html.Partial("_DiscountP", Model)
+                <a href="javascript:;" class="red-button cart-btn AddToCart w-100" data-id="@Model.id">
+                    @if (Model.ColorSizeStocks.Sum(c => c.Stock) > 0 && R.IsShopping)
+                    {
+                        <h5 class="p-0 m-0 d-flex align-items-center justify-content-between" itemprop="price" content="IRT">
+                            @Icons.SVGCart()
+                            <span> <span class="per price-value ">@Price.ToPrice()</span> <small> @R.CurrencyId </small></span>
+                        </h5>
+                    }
+                </a>
+            }
+
+            else
+            {
+                <p class="p-price text-center text-danger fa-2x ">ناموجود </p>
+            }
+        }
+    </div>
+
+</div>

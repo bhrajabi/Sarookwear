@@ -1,0 +1,2803 @@
+﻿@font-face {
+    font-family: 'IRANSansWeb';
+    src: url('../../fonts/woff/IRANSansWeb.woff') format('woff');
+}
+
+.rtl * {
+    direction: rtl;
+}
+
+.bg-dark > * {
+    color: #dedede !important;
+}
+
+body {
+    font-family: IRANSansWeb, Tahoma,Helvetica,Arial,sans-serif;
+    font-size: 12px;
+    line-height: 1.42857143;
+    color: #333;
+    background-color: #fff;
+    position: relative;
+}
+
+a, a:hover, a:visited, a:focus {
+    text-decoration: none;
+}
+
+
+
+ul li {
+    list-style: none;
+}
+
+#wrapper {
+    display: none;
+    height: 100%;
+    width: 100%;
+}
+
+#page-no-wrapper {
+    overflow: hidden;
+    padding: 15px;
+}
+
+span.field-validation-error {
+    color: #e92525;
+}
+
+.modal-content {
+    background-color: #5e5e5e;
+}
+
+.fade:not(.show) {
+    opacity: 1;
+}
+
+#login {
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    display: -o-flex;
+    display: flex;
+    height: 100vh;
+    /* margin: -50px 100px;*/
+}
+
+    #login .login {
+        margin: auto;
+    }
+
+        #login .login h4 {
+            color: #fff;
+            margin: 15px;
+        }
+
+    #login #loginForm {
+        background: rgba(0, 0, 0, 0.5);
+        /* padding-top: 50px; */
+        color: #fff;
+        -webkit-box-shadow: 0 0 1px 2px #0000006e;
+        box-shadow: 0 0 1px 2px #0000006e;
+        /* border-radius: 21px; */
+        border: 1px solid #ccc;
+        background: #29272787;
+    }
+
+.no-padding {
+    padding: 0;
+}
+
+.form-control {
+    color: #ffffff;
+    background-color: #4d4d4d;
+}
+
+.form-control, .btn {
+    font-size: 12px;
+}
+
+    .form-control:disabled, .form-control[readonly] {
+        background-color: #b0b0b0;
+        opacity: 1;
+    }
+
+.form-filter > .control-label {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.d-flex {
+    display: flex;
+    flex-flow: nowrap;
+}
+
+.bootstrap-tagsinput .tag {
+    font-size: 1.4rem;
+}
+
+.page-wrapper {
+    padding: 15px;
+}
+
+.main-frame {
+    background-image: url('../../images/loading.gif');
+    background-position: top right;
+    background-repeat: no-repeat;
+}
+
+.top-list-page {
+    padding: 10px;
+    border-bottom: 1px solid #ebeced;
+}
+
+    .top-list-page li {
+        display: inline-block;
+        margin-left: 10px;
+    }
+
+#dialog label, #dialog input {
+    display: block;
+}
+
+#dialog label {
+    margin-top: 0.5em;
+}
+
+#dialog input, #dialog textarea {
+    width: 95%;
+}
+
+#tabs li span.fa.fa-close {
+    float: left;
+    margin: 0.2em 1em 0 0;
+    cursor: pointer;
+}
+
+#add_tab {
+    cursor: pointer;
+}
+
+section.page-box {
+    position: relative;
+    /* background-color: #fff;*/
+    padding: 15px;
+    margin: 5px 0;
+    margin-bottom: 0;
+    border-right: 1px solid #ddd;
+    border-left: 1px solid #ddd;
+    border-bottom-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+    border-top: 2px solid #566980;
+    border-top-right-radius: 5px;
+    border-top-left-radius: 5px;
+    box-shadow: 0px 0px 1px 0px #909090;
+    -webkit-box-shadow: 0px 0px 1px 0px #909090;
+    -moz-box-shadow: 0px 0px 1px 0px #909090;
+    min-height: calc(100vh - 65px);
+    /* overflow: hidden; */
+    /* display: flex; */
+    /* flex-direction: column; */
+    /* flex-wrap: nowrap; */
+    /* margin-bottom: 30px; */
+    padding-bottom: 85px;
+}
+
+.btn-add, .btn-save, .language-filter {
+    float: left;
+    position: relative;
+    /*top: 20px;*/
+    width: auto;
+    margin-right: 10px;
+    /* margin: 15px; */
+}
+
+select:focus, textarea:focus, input:focus {
+    -webkit-box-shadow: 0 0 1px 0px red !important;
+    box-shadow: 0 0 1px 0px red !important;
+    border: 2px solid #f00 !important;
+}
+
+input.required {
+    border-right: 1px solid #f00;
+}
+
+.int {
+    direction: ltr;
+    text-align: center;
+}
+
+.label-wrapper {
+    text-align: left;
+}
+
+.tab-content {
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-top: 0;
+}
+
+.table thead {
+    background: #ebeced;
+}
+
+.table-responsive {
+    /* margin-top: 10px; */
+    /* display: inline-flex; */
+    height: 100%;
+    padding-bottom: 50px;
+}
+
+#list-form {
+    display: inline-block;
+    width: 100%;
+    /* height: 300px; */
+    /* position: absolute; */
+    height: 100%;
+    bottom: 0;
+    /* overflow: auto; */
+}
+
+    #list-form > div:first-child {
+        padding: 15px;
+        border-bottom: 2px solid #ddd;
+    }
+
+.pages {
+    position: absolute;
+    bottom: -2px;
+    right: 0;
+    background: #747474;
+    padding: 5px 20px 0 20px;
+    border-bottom: 1px solid #afafaf;
+    /* color: #fff; */
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 10px;
+    border-top: 1px solid #ddd;
+    align-items: center;
+}
+
+    .pages > ul {
+        margin: 0 !important;
+    }
+
+    .pages > p {
+        margin: 0;
+    }
+
+ul.pagination li {
+    padding: 5px;
+}
+
+    ul.pagination li.active > span, ul.pagination li.active > a {
+        color: #ff9800 !important;
+    }
+
+.TT .pages {
+    /* position: fixed !important; */
+}
+
+.disabled-form {
+    pointer-events: none;
+}
+
+.lock-bg {
+    display: none;
+    display: table;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+}
+
+.outer {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    right: 0;
+    left: 0;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    background-color: rgba(0,0,0,.3);
+}
+
+.middle {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.inner {
+    margin-left: auto;
+    margin-right: auto;
+    /* width: 100px; */
+    background: #eee;
+    padding: 10px;
+}
+
+
+.lock-form {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    right: 0;
+    background: #e2e2e2d1;
+    z-index: 1;
+    text-align: center;
+    display: none;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    vertical-align: middle;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+
+th {
+    height: 18px;
+    padding: 0px 5px;
+    padding-top: 4px;
+    font-weight: 600;
+    text-align: center;
+    border-left: 1px solid #999;
+    border-bottom: 1px solid #798189;
+    border-top: 1px solid #fefefe;
+    /* background-image: url('/Content/Images/header.png'); */
+    cursor: pointer;
+    background: #747474;
+}
+
+.notfound {
+    background: #FFF3F2;
+    padding: 20px 0;
+    text-align: center;
+    border-top: 1px solid #d01d1d;
+    border-bottom: 1px solid #d01d1d;
+}
+
+tr.center-items td {
+    text-align: center;
+    color: #fff;
+}
+
+.align-left {
+    text-align: left;
+    direction: ltr;
+}
+
+.align-right {
+    text-align: right;
+    direction: rtl;
+}
+
+.user-permission {
+    height: 210px;
+    overflow-y: scroll;
+    margin-bottom: 20px;
+}
+
+    .user-permission li {
+        list-style: none;
+        color: #fff;
+    }
+
+input.permission {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    position: relative;
+    top: 5px;
+}
+
+.pading-box {
+    padding: 25px 15px;
+}
+
+::-webkit-scrollbar {
+    width: 3px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ececec;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+
+b.p-view {
+    color: #f31915;
+}
+
+.tabs {
+    margin: 15px 0;
+}
+
+.text-area {
+    height: 150px !important;
+}
+
+.form-items {
+    display: block;
+    border-width: 0;
+    padding: 0 1em 1.4em;
+    background: none;
+}
+
+.date-container .date-item {
+    padding-left: 0;
+}
+
+option.active-date {
+    color: #f00;
+}
+
+label.error {
+    color: #b74747;
+}
+
+table#tblProductImage tr td, .List table tr td, .table tr td {
+    vertical-align: middle !important;
+    text-align: center !important;
+    padding: 5px !important;
+}
+
+.selected-row {
+    background-color: #7cabf7 !important;
+}
+
+.popup_list_form .sortable > a {
+    color: #337ab7 !important;
+    text-decoration: none;
+}
+
+.content-padding {
+    padding: 0 1.4em;
+}
+
+.text-sm {
+    font-size: 11px !important;
+}
+
+.text-md {
+    font-size: 15px !important;
+}
+
+.text-lg {
+    font-size: 20px !important;
+}
+
+tbody.table-body tr {
+    cursor: pointer;
+}
+
+.radio-button, .checkbox-button, input[type=checkbox] {
+    width: 16px;
+    height: 16px;
+    position: relative;
+    top: 6px;
+}
+
+.content-padding.product-attributes {
+    margin: 20px 0;
+}
+
+    .content-padding.product-attributes fieldset {
+        padding: 10px;
+    }
+
+        .content-padding.product-attributes fieldset > fieldset {
+            margin-bottom: 10px;
+            min-height: 300px;
+            margin: 0;
+            overflow: hidden;
+            overflow-y: scroll;
+        }
+
+            .content-padding.product-attributes fieldset > fieldset legend {
+                background: #566b80;
+                font-size: 13px;
+                color: #fff;
+            }
+
+            .content-padding.product-attributes fieldset > fieldset > ul li {
+                float: right;
+                margin-left: 10px;
+                position: relative;
+            }
+
+                .content-padding.product-attributes fieldset > fieldset > ul li span.t-color {
+                    height: 17px;
+                    content: '';
+                    width: 17px;
+                    position: absolute;
+                    right: 19px;
+                    top: 9px;
+                    border-radius: 3px;
+                }
+
+                .content-padding.product-attributes fieldset > fieldset > ul li label.p-color {
+                    margin-right: 18px;
+                }
+
+.loading-content {
+    display: inline-block;
+    padding: 30px;
+}
+
+tbody.table-body tr td a {
+    font-size: 17px;
+}
+
+.dl-horizontal dd {
+    margin-right: 0;
+}
+
+.permission-box {
+    border: 1px solid #cecece;
+    padding: 0;
+}
+
+.permission-title {
+    font-size: 15px;
+    font-weight: bold;
+    padding: 5px;
+    background-color: #cecece;
+    margin-top: 0;
+    padding-right: 10px;
+}
+
+.user-roles {
+    margin: 0;
+    padding: 0;
+}
+
+    .user-roles li {
+        display: inline-block;
+    }
+
+fieldset {
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.bg-red,
+.bg-yellow,
+.bg-aqua,
+.bg-blue,
+.bg-light-blue,
+.bg-green,
+.bg-navy,
+.bg-teal,
+.bg-olive,
+.bg-lime,
+.bg-orange,
+.bg-fuchsia,
+.bg-purple,
+.bg-maroon,
+.bg-black,
+.bg-red-active,
+.bg-yellow-active,
+.bg-aqua-active,
+.bg-blue-active,
+.bg-light-blue-active,
+.bg-green-active,
+.bg-navy-active,
+.bg-teal-active,
+.bg-olive-active,
+.bg-lime-active,
+.bg-orange-active,
+.bg-fuchsia-active,
+.bg-purple-active,
+.bg-maroon-active,
+.bg-black-active,
+.callout.callout-danger,
+.callout.callout-warning,
+.callout.callout-info,
+.callout.callout-success,
+.alert-success,
+.alert-danger,
+.alert-error,
+.alert-warning,
+.alert-info,
+.label-danger,
+.label-info,
+.label-warning,
+.label-primary,
+.label-success,
+.modal-primary .modal-body,
+.modal-primary .modal-header,
+.modal-primary .modal-footer,
+.modal-warning .modal-body,
+.modal-warning .modal-header,
+.modal-warning .modal-footer,
+.modal-info .modal-body,
+.modal-info .modal-header,
+.modal-info .modal-footer,
+.modal-success .modal-body,
+.modal-success .modal-header,
+.modal-success .modal-footer,
+.modal-danger .modal-body,
+.modal-danger .modal-header,
+.modal-danger .modal-footer {
+    color: #fff !important;
+}
+
+.bg-gray {
+    color: #000;
+    background-color: #d2d6de !important;
+}
+
+.bg-black {
+    background-color: #111111 !important;
+}
+
+.bg-red,
+.callout.callout-danger,
+.alert-danger,
+.alert-error,
+.label-danger,
+.modal-danger .modal-body {
+    background-color: #dd4b39 !important;
+}
+
+.bg-yellow,
+.callout.callout-warning,
+.alert-warning,
+.label-warning,
+.modal-warning .modal-body {
+    background-color: #f39c12 !important;
+}
+
+.bg-aqua,
+.callout.callout-info,
+.alert-info,
+.label-info,
+.modal-info .modal-body {
+    background-color: #00c0ef !important;
+}
+
+.bg-blue {
+    background-color: #0073b7 !important;
+}
+
+.bg-light-blue,
+.label-primary,
+.modal-primary .modal-body {
+    background-color: #3c8dbc !important;
+}
+
+.bg-green,
+.callout.callout-success,
+.alert-success,
+.label-success,
+.modal-success .modal-body {
+    background-color: #00a65a !important;
+}
+
+.bg-navy {
+    background-color: #353535 !important;
+}
+
+.bg-teal {
+    background-color: #39cccc !important;
+}
+
+.bg-olive {
+    background-color: #3d9970 !important;
+}
+
+.bg-lime {
+    background-color: #01ff70 !important;
+}
+
+.bg-orange {
+    background-color: #ff851b !important;
+}
+
+.bg-fuchsia {
+    background-color: #f012be !important;
+}
+
+.bg-purple {
+    background-color: #605ca8 !important;
+}
+
+.bg-maroon {
+    background-color: #d81b60 !important;
+}
+
+.bg-gray-active {
+    color: #000;
+    background-color: #b5bbc8 !important;
+}
+
+.bg-black-active {
+    background-color: #000000 !important;
+}
+
+.bg-red-active,
+.modal-danger .modal-header,
+.modal-danger .modal-footer {
+    background-color: #d33724 !important;
+}
+
+.bg-yellow-active,
+.modal-warning .modal-header,
+.modal-warning .modal-footer {
+    background-color: #db8b0b !important;
+}
+
+.bg-aqua-active,
+.modal-info .modal-header,
+.modal-info .modal-footer {
+    background-color: #00a7d0 !important;
+}
+
+.bg-blue-active {
+    background-color: #005384 !important;
+}
+
+.bg-light-blue-active,
+.modal-primary .modal-header,
+.modal-primary .modal-footer {
+    background-color: #357ca5 !important;
+}
+
+.bg-green-active,
+.modal-success .modal-header,
+.modal-success .modal-footer {
+    background-color: #008d4c !important;
+}
+
+.bg-navy-active {
+    background-color: #001a35 !important;
+}
+
+.bg-teal-active {
+    background-color: #30bbbb !important;
+}
+
+.bg-olive-active {
+    background-color: #368763 !important;
+}
+
+.bg-lime-active {
+    background-color: #00e765 !important;
+}
+
+.bg-orange-active {
+    background-color: #ff7701 !important;
+}
+
+.bg-fuchsia-active {
+    background-color: #db0ead !important;
+}
+
+.bg-purple-active {
+    background-color: #555299 !important;
+}
+
+.bg-maroon-active {
+    background-color: #ca195a !important;
+}
+
+[class^="bg-"].disabled {
+    opacity: 0.65;
+    filter: alpha(opacity=65);
+}
+
+.text-red {
+    color: #dd4b39 !important;
+}
+
+.text-yellow {
+    color: #f39c12 !important;
+}
+
+.text-aqua {
+    color: #00c0ef !important;
+}
+
+.text-blue {
+    color: #0073b7 !important;
+}
+
+.text-black {
+    color: #111111 !important;
+}
+
+.text-light-blue {
+    color: #3c8dbc !important;
+}
+
+.text-green {
+    color: #00a65a !important;
+}
+
+.text-gray {
+    color: #d2d6de !important;
+}
+
+.text-navy {
+    color: #001f3f !important;
+}
+
+.text-teal {
+    color: #39cccc !important;
+}
+
+.text-olive {
+    color: #3d9970 !important;
+}
+
+.text-lime {
+    color: #01ff70 !important;
+}
+
+.text-orange {
+    color: #ff851b !important;
+}
+
+.text-fuchsia {
+    color: #f012be !important;
+}
+
+.text-purple {
+    color: #605ca8 !important;
+}
+
+.text-maroon {
+    color: #d81b60 !important;
+}
+
+.List table {
+    -webkit-animation: fadeIn 1s;
+    animation: fadeIn 1s;
+    opacity: 1;
+}
+
+    .List table.fadeOut {
+        -webkit-animation: fadeOut 1s;
+        animation: fadeOut 1s;
+        opacity: 0;
+    }
+
+iframe {
+    display: block;
+    /* background: #000; */
+    width: 100%;
+    border: none;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+.footer {
+    margin-top: 10px;
+    background: #d8d8d8;
+    padding: 5px;
+    -webkit-box-shadow: 0 0 1px 1px #cccccc;
+    box-shadow: 0 0 1px 1px #cccccc;
+    border-bottom: 2px solid #566980;
+    text-align: center;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+.d-none {
+    display: none;
+}
+
+.d-block {
+    display: block;
+}
+
+select[multiple], select[size] {
+    min-height: 34px;
+}
+
+@media (min-width: 768px) {
+    .dl-horizontal dt {
+        float: right;
+        width: 160px;
+        overflow: hidden;
+        clear: right;
+        text-align: right;
+        -o-text-overflow: ellipsis;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        line-height: 39px;
+        border-bottom: 1px solid #e8e8e8;
+        background: #ddd;
+        padding-right: 15px;
+    }
+
+    .dl-horizontal dd {
+        padding-right: 180px;
+        padding-left: 10px;
+        line-height: 40px;
+        border-bottom: 1px solid #e8e8e8;
+        background: rgba(235, 236, 237, 0.25);
+    }
+}
+
+.version-container {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    padding: 0px;
+    margin: 0;
+    background: #25402d;
+    padding-top: 20px;
+    padding-bottom: 10px;
+}
+
+    .version-container li {
+        text-align: center;
+        border: 0 !important;
+        color: #fff;
+        font-size: 17px;
+    }
+
+.home-box-container {
+    padding: 15px;
+    background: #fff;
+    display: inline-block;
+    width: 100%;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-top: 2px solid #0073b7;
+    margin-bottom: 20px;
+}
+
+    .home-box-container .home-box {
+        border-radius: 5px;
+        padding: 15px;
+        min-height: 140px;
+        position: relative;
+    }
+
+        .home-box-container .home-box .home-box-footer {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            text-align: left;
+            padding: 6px 23px;
+            border-top: 1px solid #ccc;
+            background: #71717185;
+            -webkit-transition: .5s all;
+            -o-transition: .5s all;
+            transition: .5s all;
+        }
+
+            .home-box-container .home-box .home-box-footer:hover {
+                background: rgba(57, 57, 57, 0.59);
+            }
+
+            .home-box-container .home-box .home-box-footer a {
+                color: #ccc;
+            }
+
+        .home-box-container .home-box .home-box-right small {
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .home-box-container .home-box .home-box-left {
+            text-align: left;
+            padding-top: 5px;
+        }
+
+            .home-box-container .home-box .home-box-left i {
+                color: #fdfbfb57;
+                font-size: 6em;
+            }
+
+/*.home-box .home-box-right .caption {
+        padding-right: 10px;
+    }*/
+/**********Progress**********/
+.progress-circle {
+    position: relative;
+    display: inline-block;
+    margin: 1rem;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-color: #ebebeb;
+}
+
+    .progress-circle:after {
+        content: '';
+        display: inline-block;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        -webkit-animation: colorload 2s;
+        animation: colorload 2s;
+    }
+
+
+    .progress-circle span.complate-value {
+        font-size: 1.5rem;
+        color: #8b8b8b;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        display: block;
+        width: 100px;
+        height: 100px;
+        line-height: 100px;
+        margin-left: -50px;
+        margin-top: -50px;
+        text-align: center;
+        border-radius: 50%;
+        background: #fff;
+        z-index: 1;
+    }
+
+        .progress-circle span.complate-value:after {
+            content: "%";
+            font-weight: 600;
+            color: #8b8b8b;
+        }
+
+    .progress-circle.progress-0:after {
+        background-image: -webkit-gradient(linear, left top, right top, color-stop(50%, #ebebeb), color-stop(50%, transparent), to(transparent)), -webkit-gradient(linear, left top, right top, color-stop(50%, #f44336), color-stop(50%, #ebebeb), to(#ebebeb));
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(left, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(left, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(90deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-1:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(356.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(356.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(93.6deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-2:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(352.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(352.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(97.2deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-3:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(349.2deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(349.2deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(100.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-4:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(345.6deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(345.6deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(104.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-5:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(342deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(342deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(108deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-6:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(338.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(338.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(111.6deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-7:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(334.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(334.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(115.2deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-8:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(331.2deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(331.2deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(118.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-9:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(327.6deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(327.6deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(122.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-10:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(324deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(324deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(126deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-11:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(320.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(320.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(129.6deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-12:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(316.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(316.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(133.2deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-13:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(313.2deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(313.2deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(136.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-14:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(309.6deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(309.6deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(140.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-15:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(320.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(320.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(129.6deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-16:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(316.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(316.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(133.2deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-17:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(313.2deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(313.2deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(136.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-18:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(309.6deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(309.6deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(140.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-19:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(306deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(306deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(144deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-20:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(298.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(298.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(151.2deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-21:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(291.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(291.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(158.6deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-22:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(288.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(288.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(161.2deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-23:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(284.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(284.4deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(165.6deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-24:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(280.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(280.8deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(169.2deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-25:after {
+        background-image: -webkit-gradient(linear, left top, right top, color-stop(50%, #ebebeb), color-stop(50%, transparent), to(transparent)), -webkit-gradient(linear, left top, left bottom, color-stop(50%, #f44336), color-stop(50%, #ebebeb), to(#ebebeb));
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(top, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(top, #f44336 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(180deg, #f44336 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-26:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(266.4deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(266.4deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(183.6deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-27:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(262.8deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(262.8deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(187.2deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-28:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(259.2deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(259.2deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(190.8deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-29:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(255.6deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(255.6deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(194.4deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-30:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(252deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(252deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(198deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-31:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(248.4deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(248.4deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(201.6deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-32:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(244.8deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(244.8deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(205.2deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-33:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(241.2deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(241.2deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(208.8deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-34:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(237.6deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(237.6deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(212.4deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-35:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(234deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(234deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(216deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-40:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(216deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(216deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(234deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-36:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(230.4deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(230.4deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(219.6deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-37:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(226.8deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(226.8deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(223.2deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-38:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(223.2deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(223.2deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(226.8deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-39:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(219.6deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(219.6deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(230.4deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-41:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(212.4deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(212.4deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(237.6deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-42:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(208.8deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(208.8deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(241.2deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-43:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(205.2deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(205.2deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(244.8deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-44:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(201.6deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(201.6deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(248.4deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-45:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(198deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(198deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(252deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-46:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(194.4deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(194.4deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(255.6deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-47:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(190.8deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(190.8deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(259.2deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-48:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(187.2deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(187.2deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(262.8deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-49:after {
+        background-image: -webkit-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -webkit-linear-gradient(183.6deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #ebebeb 50%, transparent 50%, transparent), -o-linear-gradient(183.6deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #ebebeb 50%, transparent 50%, transparent), linear-gradient(266.4deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-50:after {
+        background-image: -webkit-gradient(linear, right top, left top, color-stop(50%, #ff9800), color-stop(50%, transparent), to(transparent)), -webkit-gradient(linear, right top, left top, color-stop(50%, #ff9800), color-stop(50%, #ebebeb), to(#ebebeb));
+        background-image: -webkit-linear-gradient(right, #ff9800 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(right, #ff9800 50%, transparent 50%, transparent), -o-linear-gradient(right, #ff9800 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-90deg, #ff9800 50%, transparent 50%, transparent), linear-gradient(270deg, #ff9800 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-51:after {
+        background-image: -webkit-linear-gradient(176.4deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(176.4deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-86.4deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-52:after {
+        background-image: -webkit-linear-gradient(172.6deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(172.6deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-82.6deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-53:after {
+        background-image: -webkit-linear-gradient(169.2deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(169.2deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-79.2deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-54:after {
+        background-image: -webkit-linear-gradient(165.6deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(165.6deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-75.6deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-55:after {
+        background-image: -webkit-linear-gradient(162deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(162deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-72deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-56:after {
+        background-image: -webkit-linear-gradient(158.4deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(158.4deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-68.4deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-57:after {
+        background-image: -webkit-linear-gradient(154.8deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(154.8deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-64.8deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-58:after {
+        background-image: -webkit-linear-gradient(151.2deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(151.2deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-61.2deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-59:after {
+        background-image: -webkit-linear-gradient(147.6deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(147.6deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-57.6deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-60:after {
+        background-image: -webkit-linear-gradient(144deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(144deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-54deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-61:after {
+        background-image: -webkit-linear-gradient(140.4deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(140.4deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-50.4deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-62:after {
+        background-image: -webkit-linear-gradient(136.8deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(136.8deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-46.8deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-63:after {
+        background-image: -webkit-linear-gradient(133.2deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(133.2deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-43.2deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-64:after {
+        background-image: -webkit-linear-gradient(129.6deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(129.6deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-39.6deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-65:after {
+        background-image: -webkit-linear-gradient(126deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(126deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-36deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-66:after {
+        background-image: -webkit-linear-gradient(122.4deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(122.4deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-32.4deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-67:after {
+        background-image: -webkit-linear-gradient(118.8deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(118.8deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-28.8deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-68:after {
+        background-image: -webkit-linear-gradient(115.2deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(115.2deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-25.2deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-69:after {
+        background-image: -webkit-linear-gradient(111.6deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(111.6deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-21.6deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-70:after {
+        background-image: -webkit-linear-gradient(108deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(108deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-18deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-71:after {
+        background-image: -webkit-linear-gradient(104.4deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(104.4deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-14.4deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-72:after {
+        background-image: -webkit-linear-gradient(100.8deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(100.8deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-10.8deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-73:after {
+        background-image: -webkit-linear-gradient(97.2deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(97.2deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-7.2deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-74:after {
+        background-image: -webkit-linear-gradient(93.6deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(93.6deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(-3.6deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-75:after {
+        background-image: -webkit-gradient(linear, left bottom, left top, color-stop(50%, #03a9f4), color-stop(50%, transparent), to(transparent)), -webkit-gradient(linear, right top, left top, color-stop(50%, #03a9f4), color-stop(50%, #ebebeb), to(#ebebeb));
+        background-image: -webkit-linear-gradient(bottom, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(bottom, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(0deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-76:after {
+        background-image: -webkit-linear-gradient(86.4deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(86.4deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(3.6deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-77:after {
+        background-image: -webkit-linear-gradient(82.8deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(82.8deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(7.2deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-78:after {
+        background-image: -webkit-linear-gradient(79.2deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(79.2deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(10.8deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-79:after {
+        background-image: -webkit-linear-gradient(75.6deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(75.6deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(14.4deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-80:after {
+        background-image: -webkit-linear-gradient(72deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(72deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(18deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-81:after {
+        background-image: -webkit-linear-gradient(68.4deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(68.4deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(21.6deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-82:after {
+        background-image: -webkit-linear-gradient(64.8deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(64.8deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(25.2deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-83:after {
+        background-image: -webkit-linear-gradient(61.2deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(61.2deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(28.8deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-84:after {
+        background-image: -webkit-linear-gradient(57.6deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(57.6deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(32.4deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-85:after {
+        background-image: -webkit-linear-gradient(54deg, #03a9f4 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(54deg, #03a9f4 50%, transparent 50%, transparent), -o-linear-gradient(right, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(36deg, #03a9f4 50%, transparent 50%, transparent), linear-gradient(270deg, #03a9f4 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-86:after {
+        background-image: -webkit-linear-gradient(50.8deg, #66b8ff 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #66b8ff 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(50.8deg, #66b8ff 50%, transparent 50%, transparent), -o-linear-gradient(right, #66b8ff 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(39.2deg, #66b8ff 50%, transparent 50%, transparent), linear-gradient(270deg, #66b8ff 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-87:after {
+        background-image: -webkit-linear-gradient(46.8deg, #4caf50 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(46.8deg, #4caf50 50%, transparent 50%, transparent), -o-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(43.2deg, #4caf50 50%, transparent 50%, transparent), linear-gradient(270deg, #4caf50 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-88:after {
+        background-image: -webkit-linear-gradient(43.2deg, #4caf50 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(43.2deg, #4caf50 50%, transparent 50%, transparent), -o-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(46.8deg, #4caf50 50%, transparent 50%, transparent), linear-gradient(270deg, #4caf50 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-89:after {
+        background-image: -webkit-linear-gradient(39.6deg, #4caf50 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(39.6deg, #4caf50 50%, transparent 50%, transparent), -o-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(50.4deg, #4caf50 50%, transparent 50%, transparent), linear-gradient(270deg, #4caf50 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-90:after {
+        background-image: -webkit-linear-gradient(36deg, #4caf50 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(36deg, #4caf50 50%, transparent 50%, transparent), -o-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(54deg, #4caf50 50%, transparent 50%, transparent), linear-gradient(270deg, #4caf50 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-91:after {
+        background-image: -webkit-linear-gradient(32.4deg, #4caf50 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(32.4deg, #4caf50 50%, transparent 50%, transparent), -o-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(57.6deg, #4caf50 50%, transparent 50%, transparent), linear-gradient(270deg, #4caf50 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-92:after {
+        background-image: -webkit-linear-gradient(28.8deg, #4caf50 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(28.8deg, #4caf50 50%, transparent 50%, transparent), -o-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(61.2deg, #4caf50 50%, transparent 50%, transparent), linear-gradient(270deg, #4caf50 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-93:after {
+        background-image: -webkit-linear-gradient(25.2deg, #4caf50 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(25.2deg, #4caf50 50%, transparent 50%, transparent), -o-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(64.8deg, #4caf50 50%, transparent 50%, transparent), linear-gradient(270deg, #4caf50 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-94:after {
+        background-image: -webkit-linear-gradient(21.6deg, #4caf50 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(21.6deg, #4caf50 50%, transparent 50%, transparent), -o-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(68.4deg, #4caf50 50%, transparent 50%, transparent), linear-gradient(270deg, #4caf50 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-95:after {
+        background-image: -webkit-linear-gradient(18deg, #4caf50 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(18deg, #4caf50 50%, transparent 50%, transparent), -o-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(72deg, #4caf50 50%, transparent 50%, transparent), linear-gradient(270deg, #4caf50 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-96:after {
+        background-image: -webkit-linear-gradient(14.4deg, #4caf50 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(14.4deg, #4caf50 50%, transparent 50%, transparent), -o-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(75.6deg, #4caf50 50%, transparent 50%, transparent), linear-gradient(270deg, #4caf50 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-97:after {
+        background-image: -webkit-linear-gradient(10.8deg, #4caf50 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(10.8deg, #4caf50 50%, transparent 50%, transparent), -o-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(79.2deg, #4caf50 50%, transparent 50%, transparent), linear-gradient(270deg, #4caf50 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-98:after {
+        background-image: -webkit-linear-gradient(7.2deg, #4caf50 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(7.2deg, #4caf50 50%, transparent 50%, transparent), -o-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(82.8deg, #4caf50 50%, transparent 50%, transparent), linear-gradient(270deg, #4caf50 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-99:after {
+        background-image: -webkit-linear-gradient(3.6deg, #4caf50 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(3.6deg, #4caf50 50%, transparent 50%, transparent), -o-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(86.4deg, #4caf50 50%, transparent 50%, transparent), linear-gradient(270deg, #4caf50 50%, #ebebeb 50%, #ebebeb);
+    }
+
+    .progress-circle.progress-100:after {
+        background-image: -webkit-gradient(linear, left top, right top, color-stop(50%, #4caf50), color-stop(50%, transparent), to(transparent)), -webkit-gradient(linear, right top, left top, color-stop(50%, #4caf50), color-stop(50%, #ebebeb), to(#ebebeb));
+        background-image: -webkit-linear-gradient(left, #4caf50 50%, transparent 50%, transparent), -webkit-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: -o-linear-gradient(left, #4caf50 50%, transparent 50%, transparent), -o-linear-gradient(right, #4caf50 50%, #ebebeb 50%, #ebebeb);
+        background-image: linear-gradient(90deg, #4caf50 50%, transparent 50%, transparent), linear-gradient(270deg, #4caf50 50%, #ebebeb 50%, #ebebeb);
+    }
+
+@-webkit-keyframes colorload {
+    0% {
+        opacity: 0;
+        -webkit-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+
+    100% {
+        opacity: 1;
+        -webkit-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+}
+
+
+#loading {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    background: #0000008c;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+    #loading div {
+        background: #9a9a9a;
+        padding: 10px;
+    }
+
+.table-body tr:first-child {
+    /*background: #a6ceaf !important;*/
+}
+
+ul.doors li {
+    float: right;
+    display: -ms-grid;
+    display: grid;
+    text-align: center;
+    margin: 10px;
+    border: 2px solid #ccc;
+    padding: 5px;
+    border-radius: 10px;
+    position: relative;
+    background: #ffbcbc;
+}
+
+    ul.doors li.active {
+        background: #aff5af;
+    }
+
+    ul.doors li span.badge {
+        position: absolute;
+        left: 3px;
+        top: 3px;
+    }
+
+.doors li input {
+    position: absolute;
+    right: 5px;
+    top: 0;
+}
+/*Date Modal***************************/
+#BDateModal {
+    overflow-y: hidden;
+    background: #1848177a;
+    margin: auto !important;
+    height: auto;
+}
+
+.B_days {
+    padding: 0;
+    margin: 0;
+}
+
+    .B_days td, .B_days th {
+        display: inline-block;
+        padding: 3px;
+        border: 1px solid #ccc;
+        width: 34px;
+        text-align: center;
+        height: 28px;
+        margin-bottom: 5px;
+        vertical-align: middle;
+        position: relative;
+        border-radius: 8px;
+        margin: 3px;
+    }
+
+        .B_days td a {
+            position: absolute;
+            width: 100%;
+            right: 0;
+            height: 100%;
+            top: 0;
+            padding-top: 4px;
+            -webkit-transition: .5s all;
+            -o-transition: .5s all;
+            transition: .5s all;
+            font-size: 15px;
+            color: #eee;
+        }
+
+            .B_days td a.holiday {
+                background: #f78279;
+                border-radius: 8px;
+            }
+
+            .B_days td a.active {
+                background: #337ab7;
+                color: #fff;
+                border-radius: 8px;
+                /* font-size: 15px; */
+            }
+
+            .B_days td a:hover {
+                background: #337ab7;
+                color: #fff;
+                border-radius: 8px;
+            }
+
+.inner-addon.left-addon label {
+    /* width: 123px; */
+    /* margin-right: 25px; */
+    padding-top: 10px;
+    position: relative;
+    padding-right: 40px;
+    font-size: 1.2em;
+}
+
+.inner-addon.left-addon a.show-date {
+    /* float: right; */
+    position: absolute;
+    top: 5px;
+    margin-left: 5px;
+    right: 5px;
+    z-index: 1;
+}
+
+.inner-addon.left-addon a.date-clear {
+    position: absolute !important;
+    left: 7px;
+    top: 7px !important;
+    font-size: 15px;
+    display: none;
+}
+
+#BDateModal .modal-body {
+    display: table;
+    margin: 0 auto;
+}
+/***************************************/
+
+/*******************Slider*******************/
+
+.ui-slider-horizontal {
+    height: 8px;
+    background: #D7D7D7;
+    border: 1px solid #BABABA;
+    -webkit-box-shadow: 0 1px 0 #FFF, 0 1px 0 #CFCFCF inset;
+    box-shadow: 0 1px 0 #FFF, 0 1px 0 #CFCFCF inset;
+    clear: both;
+    margin: 8px 0;
+    border-radius: 6px;
+}
+
+.ui-slider {
+    position: relative;
+    text-align: left;
+}
+
+.ui-slider-horizontal .ui-slider-range {
+    top: -1px;
+    height: 100%;
+}
+
+.ui-slider .ui-slider-range {
+    position: absolute;
+    z-index: 1;
+    height: 8px;
+    font-size: .7em;
+    display: block;
+    border: 1px solid #5BA8E1;
+    -webkit-box-shadow: 0 1px 0 #AAD6F6 inset;
+    box-shadow: 0 1px 0 #AAD6F6 inset;
+    border-radius: 6px;
+    background: #81B8F3;
+    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgi…pZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
+    background-size: 100%;
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#A0D4F5), to(#81B8F3));
+    background-image: -webkit-linear-gradient(top, #A0D4F5, #81B8F3);
+    background-image: -o-linear-gradient(top, #A0D4F5, #81B8F3);
+    background-image: linear-gradient(top, #A0D4F5, #81B8F3);
+}
+
+.ui-slider .ui-slider-handle {
+    border-radius: 50%;
+    background: #F9FBFA;
+    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgi…pZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
+    background-size: 100%;
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#C7CED6), to(#F9FBFA));
+    background-image: -webkit-linear-gradient(top, #C7CED6, #F9FBFA);
+    background-image: -o-linear-gradient(top, #C7CED6, #F9FBFA);
+    background-image: linear-gradient(top, #C7CED6, #F9FBFA);
+    width: 22px;
+    height: 22px;
+    -webkit-box-shadow: 0 2px 3px -1px rgba(0, 0, 0, 0.6), 0 -1px 0 1px rgba(0, 0, 0, 0.15) inset, 0 1px 0 1px rgba(255, 255, 255, 0.9) inset;
+    box-shadow: 0 2px 3px -1px rgba(0, 0, 0, 0.6), 0 -1px 0 1px rgba(0, 0, 0, 0.15) inset, 0 1px 0 1px rgba(255, 255, 255, 0.9) inset;
+    -webkit-transition: -webkit-box-shadow .3s;
+    transition: -webkit-box-shadow .3s;
+    -o-transition: box-shadow .3s;
+    transition: box-shadow .3s;
+    transition: box-shadow .3s, -webkit-box-shadow .3s;
+}
+
+.ui-slider .ui-slider-handle {
+    position: absolute;
+    z-index: 2;
+    width: 22px;
+    height: 22px;
+    cursor: default;
+    border: none;
+    cursor: pointer;
+}
+
+    .ui-slider .ui-slider-handle:after {
+        content: "";
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        top: 50%;
+        margin-top: -4px;
+        left: 50%;
+        margin-left: -4px;
+        background: #30A2D2;
+        -webkit-box-shadow: 0 1px 1px 1px rgba(22, 73, 163, 0.7) inset, 0 1px 0 0 #FFF;
+        box-shadow: 0 1px 1px 1px rgba(22, 73, 163, 0.7) inset, 0 1px 0 0 #FFF;
+    }
+
+.ui-slider-horizontal .ui-slider-handle {
+    top: -.8em;
+    margin-left: -.6em;
+}
+
+.ui-slider a:focus {
+    outline: none;
+}
+
+.slider-range {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.time-range {
+    width: 400px;
+    padding-top: 13px;
+}
+span.input-group-addon.bootstrap-touchspin-postfix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #7d7f81;
+    padding: 7px;
+}
+/*******************************************/
+.time-holder {
+    text-align: center;
+    font-size: 14px;
+}
+
+.large-lable {
+    font-size: 16px;
+}
+
+.devices-list {
+    max-height: 500px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+    .devices-list h5 {
+        color: #333;
+    }
+
+        .devices-list h5 small {
+            color: #333;
+        }
+
+.loading-container {
+    position: relative;
+    min-height: 200px;
+}
+
+    .loading-container .cover {
+        position: absolute;
+        background: #0000008a;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        right: 0;
+        top: 0;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+    }
+
+        .loading-container .cover div {
+            background: #eee;
+            padding: 15px;
+        }
+
+.tz-template {
+    text-align: center;
+}
+
+    .tz-template input {
+        width: 50px;
+        display: inline-block;
+        text-align: center;
+        border-radius: 5px;
+        margin: 2px;
+        font-size: 17px;
+    }
+
+.s-title {
+    padding: 3px 0 10px 30px;
+}
+
+img {
+    max-width: 100%;
+}
+
+.device-setting li {
+    display: inline-block;
+}
+
+.navbar-static-top {
+    /*background-color: #3a574147;*/
+    border-bottom: 5px solid #3a5741;
+    z-index: 0;
+}
+
+a {
+    color: #f8f9fa;
+    text-decoration: none;
+}
+
+ul.device-setting li {
+    margin-bottom: 5px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 54px;
+    height: 28px;
+}
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    -o-transition: .4s;
+    transition: .4s;
+}
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 20px;
+        width: 20px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        -webkit-transition: .4s;
+        -o-transition: .4s;
+        transition: .4s;
+    }
+
+input:checked + .slider {
+    background-color: #2196F3;
+}
+
+input:focus + .slider {
+    -webkit-box-shadow: 0 0 1px #2196F3;
+    box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+}
+
+/* Rounded sliders */
+.slider.round {
+    border-radius: 34px;
+}
+
+    .slider.round:before {
+        border-radius: 50%;
+    }
+
+th.sortable a {
+    color: #4a93b7;
+}
+
+ul.nav.navbar-nav.navbar-left.in {
+    position: relative;
+    top: 5px;
+}
+
+.navbar-default .navbar-brand {
+    color: #777;
+    line-height: 30px;
+}
+
+
+
+.input-container, .date-container {
+    position: relative;
+}
+
+    .input-container a {
+        position: absolute;
+        left: 0;
+        border-radius: 0;
+        color:#fff !important;
+        height:38px;
+    }
+
+        .input-container a.delete-item, .date-container a.delete-item {
+            position: absolute;
+            top: 0;
+            right: 8px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+            width: 10px;
+            color: #b50e0e;
+            display: none;
+        }
+
+    .date-container a.show-date {
+        font-size: 1.7rem;
+        position: absolute;
+        left: 6px;
+        top: 2px;
+        color: #444;
+    }
+
+    .input-container input, .date-container input {
+        padding-right: 21px;
+    }
+
+.nav {
+    flex-direction: column;
+}
+
+    .nav > li > a {
+        position: relative;
+        display: block;
+        padding: 5px 15px;
+        font-size: 14px;
+    }
+
+ul.nav.nav-second-level.collapse.in, ul.nav.nav-third-level.collapse.in {
+    display: block;
+}
+
+.navbar {
+    height: 60px;
+}
+
+.ui-tabs .ui-tabs-panel {
+    padding-bottom: 0;
+}
+
+.tab-loading {
+    float: left;
+    position: relative;
+    top: 6px;
+}
+
+ul.nav.navbar-nav.navbar-left.item-top {
+    position: relative;
+    top: 15px;
+}
+
+ul.nav.navbar-nav.navbar-right.item-top {
+    position: relative;
+    top: 15px;
+}
+/**************************/
+.col-md-offset-2.col-md-10.tleft.botton-top {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+    .col-md-offset-2.col-md-10.tleft.botton-top a {
+        margin-right: 15px;
+    }
+
+.x-holder {
+    display: inline-block;
+    /*padding: 15px;*/
+    width: 100%;
+}
+
+    .x-holder img {
+        position: absolute;
+        left: 20px;
+        top: 10px;
+        width: 16px;
+    }
+
+.x-item-holder li {
+    list-style: none;
+    display: inline-block;
+    margin-left: 5px;
+    margin-top: 5px;
+    background: #ccf3ff;
+    padding: 5px;
+    border-radius: 5px;
+    -webkit-box-shadow: 0 0 1px 1px #00000030;
+    box-shadow: 0 0 1px 1px #00000030;
+    font-size: 15px;
+}
+
+.dropdown-list-holder {
+    background: #fff;
+    width: 200px;
+    padding-right: 5px;
+    -webkit-box-shadow: -1px 3px 1px 1px #00000012;
+    box-shadow: -1px 3px 1px 1px #00000012;
+    display: none;
+    border: 1px solid #ccc;
+    position: absolute;
+    z-index: 1;
+    max-height: 300px;
+    overflow-y: scroll;
+}
+
+    .dropdown-list-holder li {
+        list-style: none;
+        padding-top: 10px;
+        cursor: pointer;
+        -webkit-transition: .5s all;
+        -o-transition: .5s all;
+        transition: .5s all;
+    }
+
+        .dropdown-list-holder li:hover {
+            color: #fe6106;
+        }
+
+        .dropdown-list-holder li:last-child {
+            padding-bottom: 10px;
+        }
+
+.iframe-waiting {
+    display: -webkit-box !important;
+    display: -ms-flexbox !important;
+    display: flex !important;
+    height: 100%;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    position: absolute;
+    text-align: center;
+    width: 100%;
+    background: #0000003b;
+    top: 0;
+}
+
+    .iframe-waiting .iframe-waiting-holder {
+        display: inline-block;
+        background: #fff;
+        padding: 15px;
+    }
+/*************************/
+.dashboard-count {
+    position: absolute;
+    top: 0;
+    left: -10px;
+}
+
+sub {
+    font-size: 100%;
+}
+
+.item-qc-valid {
+    position: relative;
+    overflow: hidden;
+}
+
+    .item-qc-valid b {
+        position: absolute;
+        bottom: 0;
+        /* left: 0; */
+        text-align: left;
+        padding-left: 5px;
+        display: inline-table;
+        -webkit-transition: 1s all;
+        -o-transition: 1s all;
+        transition: 1s all;
+        right: 0;
+    }
+
+.dtable {
+    border: 1px solid #ccc;
+}
+
+    .dtable .t-head {
+        padding-top: 4px;
+        font-weight: 600;
+        text-align: center;
+        border-bottom: 1px solid #798189;
+        border-top: 1px solid #fefefe;
+        background-image: url('../../../../../Content/Images/public/header.png');
+    }
+
+.t-body {
+    overflow-x: scroll;
+}
+
+.dtable .t-body .row div {
+    padding: 10px;
+    text-align: center;
+}
+
+.dtable .t-body .t-row {
+    border-bottom: 1px solid #ddd;
+    -webkit-transition: .5s all;
+    -o-transition: .5s all;
+    transition: .5s all;
+}
+
+    /*.dtable .t-body .t-row:hover {
+            background: #e0e0e0 !important;
+        }*/
+
+    .dtable .t-body .t-row .row div, .dtable .t-head .row div {
+        border-left: 1px solid #ddd;
+    }
+
+        .dtable .t-body .t-row .row div:last-child {
+            border-left: 0;
+        }
+
+            .dtable .t-body .t-row .row div:last-child > a {
+                font-size: 15px;
+                padding: 0 5px;
+            }
+
+.form-inline {
+    line-height: 35px;
+}
+
+.t-info {
+    display: none;
+    background: #fff;
+}
+
+    .t-info table {
+        margin-bottom: 0;
+    }
+
+        .t-info table th {
+            background-image: none;
+            background: beige;
+        }
+
+    .t-info fieldset {
+        margin: 20px;
+        background: #a49f9f;
+    }
+
+    .t-info table tbody tr {
+        background: #ebeced;
+    }
+
+.checkbox label .toggle, .checkbox-inline .toggle {
+    margin-left: -20px;
+    margin-right: 5px;
+}
+
+span.co-unit {
+    margin-left: 2px;
+    background: #71aac3;
+    padding: 2px 5px;
+    border-radius: 5px;
+    color: #f8f8f8;
+    border: 1px solid;
+}
+
+.toggle {
+    position: relative;
+    overflow: hidden;
+}
+
+    .toggle input[type=checkbox] {
+        display: none;
+    }
+
+.toggle-group {
+    position: absolute;
+    width: 200%;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    -o-transition: left .35s;
+    transition: left .35s;
+    -webkit-transition: left .35s;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+}
+
+.toggle.off .toggle-group {
+    left: -100%;
+}
+
+.toggle-on {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 50%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+.toggle-off {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    right: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+.toggle-handle {
+    position: relative;
+    margin: 0 auto;
+    padding-top: 0;
+    padding-bottom: 0;
+    height: 100%;
+    width: 0;
+    border-width: 0 1px;
+}
+
+.toggle.btn {
+    min-width: 59px;
+    min-height: 22px;
+}
+
+.toggle-on.btn {
+    padding-right: 24px;
+}
+
+.toggle-off.btn {
+    padding-left: 24px;
+}
+
+.toggle.btn-lg {
+    min-width: 79px;
+    min-height: 45px;
+}
+
+.toggle-on.btn-lg {
+    padding-right: 31px;
+}
+
+.toggle-off.btn-lg {
+    padding-left: 31px;
+}
+
+.toggle-handle.btn-lg {
+    width: 40px;
+}
+
+.toggle.btn-sm {
+    min-width: 50px;
+    min-height: 30px;
+}
+
+.toggle-on.btn-sm {
+    padding-right: 20px;
+}
+
+.toggle-off.btn-sm {
+    padding-left: 20px;
+}
+
+.toggle.btn-xs {
+    min-width: 35px;
+    min-height: 22px;
+}
+
+.toggle-on.btn-xs {
+    padding-right: 12px;
+}
+
+.toggle-off.btn-xs {
+    padding-left: 12px;
+}
+
+li.invoice-num div {
+    position: relative;
+}
+
+li.invoice-num a {
+    position: absolute;
+    top: 11px;
+    left: 10px;
+    font-size: 2rem;
+    color: #b1b1b1;
+    display: none;
+}
+
+li.invoice-num input {
+    width: 100px;
+    text-align: center;
+    font-size: 1.4rem;
+    margin: auto;
+    border: 0;
+}
+
+.d-table {
+    min-width: 300px;
+    min-height: 300px;
+    display: block;
+}
+
+    .d-table ul {
+        list-style-type: none;
+        max-width: 100%;
+        display: flex;
+        padding: 0;
+        margin: 0;
+    }
+
+        .d-table ul.dt-row {
+            padding-bottom: 10px;
+        }
+
+.d-column li {
+    flex: 1;
+    -webkit-flex: 1;
+    box-sizing: border-box;
+    padding: 0px 5px;
+    padding-top: 4px;
+    font-weight: 600;
+    text-align: center;
+    border-left: 1px solid #999;
+    border-bottom: 1px solid #798189;
+    border-top: 1px solid #fefefe;
+    background-image: url(../../../../../Content/Images/public/header.png);
+    cursor: pointer;
+}
+
+    .d-column li.sortField {
+        color: #3aa6c3;
+    }
+
+.d-row {
+    -moz-transition: all .3s;
+    -webkit-transition: all .3s;
+    transition: all .3s;
+}
+
+    .d-row:hover {
+        background-color: #e2e2e2 !important;
+    }
+
+    .d-row li {
+        padding: 0px;
+        flex: 1;
+        -webkit-flex: 1;
+        box-sizing: border-box;
+        padding: 5px 0px;
+        /* padding-top: 10px; */
+        text-align: center;
+        border-bottom: 1px solid #ccc;
+        border-right: 1px solid #ccc;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .d-row li a {
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .d-row li:last-child {
+            border-left: 1px solid #ccc;
+        }
+
+
+/*td.editable-item {
+    display: flex;
+    justify-content: center;
+}*/
+
+td.editable-item input {
+    text-align: center;
+    margin: auto;
+}
+
+.help {
+    display: flex;
+    margin: 15px;
+}
+
+    .help li {
+        margin-left: 5px;
+        padding: 5px;
+        box-shadow: 0 0 1px #b0aeae;
+    }
+
+        .help li:first-child {
+            box-shadow: none !important;
+        }
+
+.buttons a {
+    margin-left: 15px;
+}
+
+.tdesc {
+    background: #eee !important;
+}
+
+    .tdesc:first-child {
+        font-weight: bold;
+    }
+
+div#category-spec ul {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+    div#category-spec ul.spec-items {
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        box-shadow: 0px 2px 2px #eae8e8;
+    }
+
+        div#category-spec ul.spec-items li.attr-parent {
+            display: flex;
+            justify-content: space-between;
+            background: #f6f6f6;
+            padding: 5px 10px;
+            border-bottom: 1px solid #b4b4b4;
+            border-radius: 10px 10px 0 0;
+        }
+
+    div#category-spec ul li.spec-item {
+        margin: 6px;
+    }
+
+    div#category-spec ul li.att-item {
+        background: #c1f8ff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 3px;
+        border-radius: 5px;
+        direction: ltr;
+        box-shadow: 0px 2px 2px #999999;
+        margin: 5px;
+    }
+
+        div#category-spec ul li.att-item .input-group {
+            margin: 0 3px;
+        }
+
+    div#category-spec ul li.selected-att {
+        background: #efff00 !important;
+    }
+
+    div#category-spec ul li.att-item > input {
+        top: -3px;
+        margin-left: 10px;
+        right: 5px;
+    }
+
+.popup {
+    position: fixed;
+    width: 100%;
+    right: 0;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: #29272787;
+    background: rgba(0,0,0,.5);
+    z-index: 9999;
+    padding: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .popup .popup-header {
+        margin-bottom: 10px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 15px;
+        align-content: center;
+    }
+
+        .popup .popup-header h4 {
+            padding: 0;
+            margin: 0;
+            font-size: 1.3em;
+            padding-top: 5px;
+        }
+
+        .popup .popup-header .close-btn {
+            font-size: 1.5em;
+            display: flex;
+            align-items: start;
+        }
+
+    .popup .popup-container {
+        background: #fff;
+        border-radius: 3px;
+    }
+
+    .popup .popup-body {
+        padding: 15px;
+    }
+
+@-webkit-keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@-webkit-keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #view-doc-items, #view-doc-items * {
+        visibility: visible;
+        color: white;
+        font-size: 1.3rem;
+    }
+
+    #view-doc-items {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 100%;
+    }
+}

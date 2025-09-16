@@ -1,0 +1,15 @@
+﻿@model int
+@using System.Globalization;
+@{
+    var pc = new PersianCalendar();
+    var year = pc.GetYear(DateTime.Now);
+}
+
+<select class="form-control" onchange="LoadDate()" id="BYear" name="BYear">
+    @{
+        for (int i = 1300; i <= year; i++)
+        {
+            <option value="@i" @if (Model == i) { <text> selected="selected" class="active-date" </text> }>@i</option>
+        }
+    }
+</select>

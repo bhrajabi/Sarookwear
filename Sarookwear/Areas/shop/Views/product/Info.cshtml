@@ -1,0 +1,814 @@
+﻿@model tblProduct
+@{
+    ViewBag.Title = Model.SeoTitle + " | " + Model.name;
+    Layout = "~/Areas/shop/Views/Shared/_sarookwear_Layout.cshtml";
+    int index = 1;
+    ViewBag.keywords = Model.metaKey;
+    ViewBag.description = Model.metaDesc;
+    ViewBag.Image = Model.mediumImage;
+    var row = 1;
+    var imageindex = 1;
+
+    var price = R.IsRial ? Model.newPrice * 10 : Model.newPrice;
+
+    string url = "https://" + Request.Url.Authority + "/";
+    string imagePath = "https://" + Request.Url.Authority;
+    string context = "@context";
+    string type = "@type";
+    string domain = "https://sarookwear.com/";
+    string rate = Model.ProductComments.Any() ? Model.ProductComments.Average(c => c.VotNumber).ToRound() : "3";
+
+    var IsShoping = Model.ColorSizeStocks.Sum(c => c.Stock) > 0 && R.IsShopping && R.AddToCart;
+
+    //if (IsShoping && R.OnlyShopingUser && !(Account != null && Account.IsShopingUser))
+    //{
+    //    IsShoping = false;
+    //}
+}
+
+
+@section styles{
+    <style>
+
+        .product-more-image-bottom div {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-more-image-bottom > div > .image-cover {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            height: 50px;
+            background: #eee;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid;
+            padding: 0 10px;
+        }
+
+        .product-size {
+            margin-right: auto;
+        }
+
+        .image-cover > div > span {
+            width: 30px;
+            height: 30px;
+            border-radius: 100%;
+            box-shadow: 2px 0 0px 0px #dddddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: -5px;
+            background: #fff;
+            color: #2a2a2a;
+        }
+
+            .image-cover > div > span:first-child {
+                margin-right: 0px;
+            }
+
+        .fix-height {
+            min-height: 420px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="~/Areas/shop/Content/css/pages_media/product.info.css" rel="stylesheet" />
+    @*<link href="~/Content/Scripts/plugins/xzoom/xzoom.css" rel="stylesheet" />*@
+}
+<div>
+    @Html.Partial("_Breadcrumbs", Model.tblProductCategory)
+</div>
+<div class="container">
+
+    <section id="product-info" itemscope itemtype="http://schema.org/Product">
+        <div class="right-side mt-2">
+            <div class="box p-3" style="height:100%;">
+                <div class="row product-info">
+                    <div class="col-sm-12 col-md-12 col-lg-5 mt-1 product-info-sec-container pr-0">
+                        <div class="product-info-sec">
+                            <div class="pl-5">
+                                <h4 class="p-1 mb-0 sar fadeInRight" style="color:#000" sar-dalay=".2s" itemprop="name">@Model.name</h4>
+                                <div class="product-info-btns">
+                                    @if (IsShoping)
+                                    {
+                                        <div class="product-price sar fadeInLeft" sar-dalay=".3s" itemprop="priceCurrency">
+                                            @Html.Partial("_DiscountP", Model)
+                                            <span class="price-value per " itemprop="price" content="IRT">@price.ToPrice()</span><span> @R.CurrencyId </span>
+                                        </div>
+                                    }
+                                    else if (Model.CallForPrice)
+                                    {
+                                        <p class="p-price text-center text-success ">جهت استعلام قیمت تماس بگیرید </p>
+                                    }
+                                    else
+                                    {
+                                        <p class="p-price text-danger fa-2x ">ناموجود </p>
+                                    }
+
+                                </div>
+                                <div class="t-description">
+                                    @Html.Raw(Model.sDescription)
+                                </div>
+                                @{
+
+                                    string className = "";
+                                    if (Model.ProductOptions.Count(c => c.Stock > 0) <= 1)
+                                    {
+                                        className = "d-none";
+                                    }
+                                    if (Model.ColorSizeStocks.Sum(c => c.Stock) > 0)
+                                    {
+                                        @Html.Partial("_ProductVaraible", Model)
+
+                                        if (IsShoping)
+                                        {
+                                            <div class="mt-3">
+                                                <a href="javascript:;" class="red-button cart-btn AddToCart" data-id="@Model.id">
+                                                    <span>افزودن به سبد خرید</span>
+                                                </a>
+                                            </div>
+                                        }
+                                    }
+
+                                }
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-7 product-info-right">
+                        <ul class="d-flex product-btn">
+                            <li title="اشتراک گذاری"><a href="javascript:;" data-id="@Model.id" onclick="share(this)"><i class="fal fa-share-alt"></i></a></li>
+                            <li title="افزودن به لیست مورد علاقه">
+                                <a href="javascript:;" data-id="@Model.id" onclick="AddToFavorite(this)">
+                                    @if (Model.ProductFavorite.Where(c => c.UserId == GetUserId).Any())
+                                    {
+                                        <i class="fa fa-heart text-danger"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fal fa-heart"></i>
+                                    }
+                                </a>
+                            </li>
+                            <li title="گوش به زنگ">
+                                <a href="javascript:;" data-id="@Model.id" onclick="AddToBell(this)">
+                                    @if (Model.ProductBell.Any())
+                                    {
+
+                                        <i class="fa fa-bell text-danger"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fal fa-bell"></i>
+                                    }
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="product-master-image h-100 pb-3">
+                            @if (User.IsInRole("SupperAdmin"))
+                            {
+                                <a href="https://www.sarookwear.com/cpanel/Products/Edit?Id=@Model.id" target="_blank" style="position: absolute;top:10px;right: 25px;width: 100%;"><i class="fa fa-edit"></i></a>
+                            }
+                            <ul class="product-master-images p-0 h-100 d-flex flex-row justify-content-between">
+                                @if (!string.IsNullOrEmpty(Model.lable))
+                                {
+                                    <li class="bg-danger pt-3 text-light rounded fa-1x">
+                                        <p class="blink">@Model.lable</p>
+                                    </li>
+                                }
+                                <li class="product-master-image xzoom-container sar fadeInUp" sar-dalay=".3s" style="cursor:pointer">
+                                    <img  id="masterImage" itemprop="image">
+                                </li>
+                                <li class="lightbox">
+                                    <hr />
+                                    <ul class="d-flex product-more-image justify-content-center w-100 flex-column pt-5">
+                                        @*@foreach (var item in Model.tblProductMoreImages.Take(3))
+                                            {
+
+                                                <li class="img-thumbnail mb-1" data-image="@item.image" id="item-@item.Id">
+                                                    <img src="@item.image"
+                                                         width="100"
+                                                         alt="@Model.name"
+                                                         data-mdb-img="@item.image" />
+                                                </li>
+
+                                            }*@
+                                        @foreach (var item in Model.ColorSizeStocks.GroupBy(c => c.Color).Take(3))
+                                        {
+                                            var x = Model.ColorSizeStocks.FirstOrDefault(c => c.Color.Name == item.Key.Name);
+
+                                            <li class="img-thumbnail mb-1" data-image="@x.Image" id="item-@item.Key.Id">
+                                                <img src="@x.Image"
+                                                     width="100"
+                                                     alt="@Model.name"
+                                                     data-mdb-img="@x.Image" />
+                                            </li>
+                                            imageindex++;
+                                            if (imageindex >= 8)
+                                            {
+                                                break;
+                                            }
+                                        }
+                                    </ul>
+                                </li>
+                            </ul>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="row mt-3">
+        <div class="col-sm-12 col-md-12">
+            <div class="tab-items">
+                <ul id="tabs" class="tabs no-padding">
+                    <li class="active"><a href="javascript:;" data-id="view"><i class="fa fa-info-circle"></i> راهنمای سایزبندی </a></li>
+                    <li><a href="#" data-id="spec"><i class="fa fa-list"></i> مشخصات  </a></li>
+                    <li class="comments"><a href="#" data-id="comments"><i class="fa fa-comments"></i> نظرات کاربران</a></li>
+                    <li><a href="#" data-id="color-size"><i class="fa fa-images"></i> رنگ بندی و اندازه</a></li>
+                    <li><a href="#" data-id="more-pic"><i class="fa fa-images"></i> تصاویر بیشتر</a></li>
+                </ul>
+                <div id="view" class="tab-item active">
+                    <div class="product-info-description desc-section" itemprop="description">@Html.Raw(Model.description)</div>
+                    @if (!string.IsNullOrEmpty(Model.SizeImage))
+                    {
+                        <div class="text-center">
+                            <img src="@Model.SizeImage" />
+                        </div>
+
+                    }
+                </div>
+                <div id="spec" class="tab-item">
+                    <ul class="list-spec no-padding">
+                        @Html.Partial("_ProductSpecs", Model)
+                    </ul>
+                </div>
+                <div id="comments" class="tab-item" itemprop="review" itemscope itemtype="https://schema.org/Review">
+                    <span class="per">تعداد نظر ثبت شده @Model.ProductComments.Where(c => c.Published).Count() نظر</span>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        @Html.Partial("_AddComment", Model)
+                    }
+                    else
+                    {
+                        <p>شما هم میتوانید درباره این کالا نظر بدهید.</p>
+                        <h6 class="alert alert-info mt-3">برای ثبت نظر ابتدا <a href="javascript:;" class="signin text-success"> وارد </a> حساب کاربری خود شوید</h6>
+                    }
+                    @if (Model.ProductComments.Where(c => c.Published).Any())
+                    {
+                        <div class="row mt-5">
+                            <div class="col-md-5">
+                                <div class="mt-3"><i class="fa fa-caret-left"></i> <span>نظرات کاربران</span></div>
+                            </div>
+                            <div class="col-md-7 comments-order">
+                                <ul class="d-flex d-flex-padding-left">
+                                    <li>مرتب سازی:</li>
+                                    <li><a href="#">جدیدترین</a></li>
+                                    <li><a href="#">قدیمی ترین</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    }
+
+                    <ul class="user-comments">
+                        @Html.Partial("_ProductsComments", Model.ProductComments)
+                    </ul>
+                </div>
+                <div id="color-size" class="lightbox tab-item">
+                    <ul class="d-flex product-more-image w-100 pt-5 justify-content-center" style="flex-wrap: wrap">
+
+                        @foreach (var item in Model.ColorSizeStocks.GroupBy(c => c.Color))
+                        {
+                            var stocks = Model.ColorSizeStocks.Where(c => c.Color.Name == item.Key.Name);
+                            var x = stocks.FirstOrDefault();
+
+                            <li class="mb-1 p-2 xzoom-container sar fadeInUp product-more-image-bottom" data-image="@x.Image" id="item-@item.Key.Id" style="max-width: 50%; " sar-dalay=".3s">
+                                <div class="img-thumbnail">
+                                    <img src="@x.Image"
+                                         width="300"
+                                         alt="@Model.name"
+                                         data-mdb-img="@x.Image" style="cursor: pointer" />
+                                    <div class="image-cover">
+                                        <span style="margin-left:10px">@x.Color.Name</span>
+                                        <div class="d-flex product-size">
+
+                                            @foreach (var s in stocks)
+                                            {
+                                                <span>@s.Size.Name</span>
+                                            }
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </li>
+
+                        }
+                    </ul>
+                </div>
+
+                <div id="more-pic" class="lightbox tab-item">
+                    <ul class="d-flex product-more-image w-100 pt-5 justify-content-center" style="flex-wrap: wrap">
+                       
+                        @foreach (var x in Model.tblProductMoreImages.OrderBy(v => v.Id))
+                        {
+                            <li class="mb-1 p-2 xzoom-container sar fadeInUp product-more-image-bottom"   sar-dalay=".3s">
+                                <div class="img-thumbnail h-100">
+                                    <img src="@x.image"
+                                         width="300"
+                                         alt="@Model.name"
+                                         data-mdb-img="@x.image" style="cursor: pointer" />
+                                </div>
+                            </li>
+
+                        }
+                    </ul>
+                </div>
+
+                <div id="down" class="tab-item">
+                    @if (Model.Downloads.Where(c => c.Published).Any())
+                    {
+                        <table class="table basket shippingTable table-bordered text-center">
+                            <thead>
+                                <tr>
+                                    <td>#</td>
+                                    <td>عنوان</td>
+                                    <td>لینک</td>
+                                    <td>QR</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Downloads.Where(c => c.Published))
+                                {
+                                    <tr>
+                                        <td>@row</td>
+                                        <td>@item.Title</td>
+                                        <td><a href="@item.Link" target="_blank">دانلود <i class="fa fa-file-download"></i></a>  </td>
+                                        <td>@Html.GenerateQrCode("www.sarookwear.com" + item.Link, "", 100, 100)</td>
+                                    </tr>
+
+                                    row++;
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <h3 class="notfound">موردی یافت نشد</h3>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    @if (Model.tblProductCategory.Products.Where(c => c.id != Model.id).Count() > 0)
+    {
+        <div class="row mt-3">
+            <div class="col-md-12">
+                <h3 class="p-3 text-center mb-3 mt-3">کالاهای مشابه</h3>
+                <div class="">
+                    <ul id="related1" class="d-flex gap-2 flex-wrap">
+                        @Html.Partial("_SlidesProducts", Model.tblProductCategory.Products.Where(c => c.published && c.id != Model.id).Reverse(),new ViewDataDictionary { { "Class", "fix-height" } })
+                    </ul>
+                </div>
+            </div>
+        </div>
+    }
+
+
+
+</div>
+@section scripts{
+    @*<script src="~/Areas/shop/Content/slick/slick.js"></script>
+        <script src="~/Content/Scripts/plugins/xzoom/xzoom.min.js"></script>
+        <script src="~/Content/Scripts/plugins/xzoom/setup.js"></script>*@
+    <script type="application/ld+json">
+        {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "@Model.name",
+        "image": [
+        "@domain@Model.masterImage",
+        "@domain@Model.mediumImage",
+        "@domain@Model.thumbnileImage"
+        ],
+        "description": "@Model.description",
+        "sku": "@Model.name",
+        "mpn": "@Model.name",
+        "brand": {
+        "@type": "Brand",
+        "name": "ساروک - sarookwear"
+        },
+        "review": {
+        "@type": "Review",
+        "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "@rate",
+        "bestRating": "@rate"
+        },
+
+        "author": {
+        "@type": "Person",
+        "name": "sarookwear"
+        }
+        },
+
+        "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "@rate",
+        "reviewCount": "3"
+        },
+
+        "offers": {
+        "@type": "Offer",
+        "url": "https://sarookwear.com/shop/product/@Model.aliasName",
+        "priceCurrency": "IRT",
+        "price": "@Model.newPrice ",
+        "priceValidUntil": "2023-01-01",
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+        "@type": "Organization",
+        "name": "sarookwear"
+        }
+        }
+        }
+    </script>
+    <script>
+
+        function initialSlide(e, p, n, s) {
+            $(e).slick({
+                rtl: true,
+                dots: false,
+                infinite: true,
+                speed: 300,
+                slidesToShow: n,
+                centerPadding: '50px',
+                cssEase: 'ease',
+                easing: 'linear',
+                adaptiveHeight: true,
+                autoplay: p,
+                autoplaySpeed: s,
+                responsive: [{
+
+                    breakpoint: 1024,
+                    settings: {
+                        slidesToShow: 3,
+                        infinite: false,
+                        arrows: false,
+
+                    }
+
+                }, {
+
+                    breakpoint: 600,
+                    settings: {
+                        slidesToShow: 2,
+                        dots: false,
+                        arrows: false,
+                    }
+
+                }, {
+
+                    breakpoint: 300,
+                    arrows: false,
+                    dots: false,
+                    settings: "unslick" // destroys slick
+
+                }]
+            });
+        }
+
+        function SendEmailFun(a) {
+            if ($('#frind-email').val()=='') {
+                toastr.warning('لطفاً ایمیل را وارد نمایید', 'توجه');
+                return;
+            }
+            $.ajax({
+                url: '/shop/main/SendEmail',
+                type: 'post',
+                data: {id:$(a).attr('data-id'),email:$('#frind-email').val()},
+                beforeSend: function () {
+                    toastr.info('لطفاً چند لحظه منتظر بمانید', 'در حال درخواست');
+                },
+                success: function (r) {
+                    if (r) {
+                        toastr.success('ایمیل با موفقیت ارسال شد', 'ارسال موفق');
+                    }
+                }
+            });
+        }
+
+        function sendEmail() {
+            $('.send-email').css('opacity','1');
+        }
+
+        function share(a) {
+            $.ajax({
+                url: '/shop/main/shareProduct',
+                type: 'post',
+                data: {id:$(a).attr('data-id')},
+                success: function (r) {
+                    let data=[{
+                        title:'@Model.name'+ ' را به اشتراک بگذارید ',
+                        html:r,
+                        width:600,
+                        height:500
+                    }];
+                    PopupChat(data)
+                }
+            });
+        }
+
+
+        $(function () {
+            lightSliderOne('.slides-one', true, 1);
+            lightSlider('.product-master-image-small-view', true);
+            initialSlide('#related', true, 5, 3000);
+            //initialSlide('.product-master-images', true, 1, 3000);
+            var w = $(window).width();
+            var h = $(window).height();
+
+            $('#ThumbModal #ThumbModal-Dialog').css('width', w - 200);
+            $('#ThumbModal #ThumbModal-Dialog').css('height', '400px');
+
+            $(window).resize(function () {
+                var w = $(window).width();
+                var h = $(window).height();
+
+                $('#ThumbModal #ThumbModal-Dialog').css('height', h / 2);
+                $('#ThumbModal #ThumbModal-Dialog').css('width', w / 2);
+                $('#ThumbModal #ThumbModal-Dialog #main-modal-image').css('max-height', h / 2);
+                $('.main-modal-image').css('height', h / 2);
+            });
+
+            $(document).find(".p-rating").starRating({
+                totalStars: 5,
+                emptyColor: 'lightgray',
+                hoverColor: 'salmon',
+                activeColor: 'cornflowerblue',
+                initialRating: 3,
+                strokeWidth: 0,
+                starSize: 25,
+                useGradient: false,
+                callback: function (currentRating) {
+                    $(document).find('#VotNumber').val(currentRating);
+                }
+            });
+
+           // showMoreImage();
+
+            $('#masterImage').attr('src', $('.color-option').find(':selected').attr('data-image'));
+
+        })
+
+        $(document).on('click', '.product-more-image > li',function () {
+            $(this).parent().find('li').removeClass('active');
+            $(this).addClass('active');
+            $(".product-master-image > img").attr('src', $(this).attr('data-image'));
+            var item = $(this).attr('id').replace('item-', '');
+            let selectelem = document.getElementById('product-color');
+            selectelem.value = item;
+             $('#selected-varaible').val('');
+            $.ajax({
+                    url: '/shop/temp/getStockSizes',
+                    type: 'post',
+                data: {
+                    productId:@Model.id,
+                    colorId: item,
+                    },
+                    beforeSend: function () {
+                        $(document).find('.filter-size').html('<div class="spinner-border" role="status"><span class="sr-only"></span></div>');
+                    },
+                    success: function (r) {
+                        $(document).find('.filter-size').html(r.html);
+                        $('#masterImage').attr('src', $(a).find(':selected').attr('data-image'));
+                        var elem = $(a).find(':selected').attr('data-id')
+                        $('#item-'+ elem).parent().find('li').removeClass('active');
+                        $('#item-' + elem).addClass('active');
+                    }
+                });
+        })
+
+        function scrollToAnchor(aid) {
+            var aTag = $("#" + aid);
+            $('html,body').animate({ scrollTop: aTag.offset().top }, 'slow');
+            $(aTag).find('li.active').removeClass('active');
+            $(aTag).find('li.comments').addClass('active');
+            $('.tab-item.active').removeClass('active');
+            $('#comments').addClass('active');
+        }
+
+        $('.product-images li.thumbs a').click(function () {
+            $(this).parent().parent().children().removeClass('active');
+            $('.product-master-image').find('img').hide();
+            $('.product-master-image').find('img').attr('src', 'https://sarookwear.com/' + $(this).attr('data-medium-image'));
+            $('.product-master-image').find('img').fadeIn(100);
+            $(this).parent().addClass('active');
+        })
+
+        $('._view-more').click(function () {
+
+            var w = $(window).width();
+            var h = $(window).height();
+
+
+            $.ajax({
+                url: '/shop/product/viewMoreImage',
+                type: 'post',
+                data: {id:'@Model.id'},
+                success: function (r) {
+
+                   let data=[{
+                    title: '@Model.name',
+                    html: r,
+                    width:w,
+                    height: h,
+                    overflowY:'hidden'
+                    }];
+
+                    PopupChat(data);
+
+                }
+            });
+
+            initialSlide('.ct-slick-homepage', true, 1, 3000);
+           // ShowPopup(w, h, '@Model.name', elem);
+        })
+
+        $(document).find('#sendComment').click(function () {
+            $.ajax({
+                url: '/shop/product/submitComment',
+                type: 'post',
+                data: $(document).find('#frmSubmitComment').serialize(),
+                success: function (r) {
+                    if (r.Success) {
+                        eval(r.Script);
+                    }
+                }
+            });
+        })
+
+        function AddToFavorite(a) {
+            $.ajax({
+                url: '/shop/cart/AddToFavorite',
+                type: 'post',
+                data: {productId: $(a).attr('data-id') },
+                success: function (r) {
+                    eval(r.Script);
+                    if(r.ReturnFlag==2){
+                        $('#SignIn').modal()
+                        return;
+                    }
+
+                    $(a).empty();
+                     if (r.ReturnFlag==1) {
+                        $(a).html('<i class="fa fa-heart text-danger"></i>');
+                    }
+                    else {
+                        $(a).html('<i class="fal fa-heart"></i>');
+                    }
+                }
+            });
+        }
+
+        function AddToBell(a) {
+            $.ajax({
+                url: '/shop/cart/AddToBell',
+                type: 'post',
+                data: {productId: $(a).attr('data-id') },
+                success: function (r) {
+                    eval(r.Script);
+                    if(r.ReturnFlag==2){
+                        $('#SignIn').modal();
+                        return;
+                    }
+
+                    $(a).empty();
+                    if (r.ReturnFlag==1) {
+                        $(a).html('<i class="fa fa-bell text-danger"></i>');
+                    }
+                    else {
+                        $(a).html('<i class="fal fa-bell"></i>');
+                    }
+                }
+            });
+        }
+
+        $(document).find('.comment-like').click(function () {
+            var id = parseInt($(this).attr('data-id'));
+            $.ajax({
+                url: '/shop/product/commentLike',
+                type: 'post',
+                data: { id: id },
+                success: function (r) {
+                    if (r.success) {
+                        $('#like-' + id).find('.per').html('1');
+                        $('#dislike-' + id).find('.per').html('0');
+                        Localize();
+                    }
+                }
+            });
+        })
+
+        $(document).find('.comment-dislike').click(function () {
+            var id = $(this).attr('data-id');
+            $.ajax({
+                url: '/shop/product/commentDisLike',
+                type: 'post',
+                data: { id: id },
+                success: function (r) {
+                    if (r.success) {
+                        $('#dislike-' + id).find('.per').html('1');
+                        $('#like-' + id).find('.per').html('0')
+                        Localize();
+                    }
+                }
+            });
+        })
+
+        $(document).find('.attr-item').change(function () {
+            var id = $(this).val();
+            var elem= $(this);
+            if ($(this).is(':checked')) {
+
+                $('.attr-item').each(function (v,i) {
+                    $(i).prop('checked',false);
+                })
+
+                $.ajax({
+                    url: '/shop/product/getPriceAffect',
+                    type: 'post',
+                    data: { id: id, pid:@Model.id },
+                    beforeSend: function () {
+                        toastr.info('لطفاً چند لحظه منتظر بمانید', 'در حال درخواست');
+                    },
+                    success: function (r) {
+                        toastr.remove();
+                        $('.price-value').html(r);
+                        $(elem).prop('checked',true);
+                        Localize();
+
+                    }
+                });
+            }
+        })
+
+
+        function selectSize(a) {
+
+            let colorId = $('.color-option').find(":selected").val();
+            let sizeId = $(a).attr('data-value');
+
+             $.ajax({
+                    url: '/shop/product/getPriceAffect',
+                    type: 'post',
+                    data: {
+                           productId:@Model.id,
+                           colorId: colorId,
+                           sizeId:sizeId,
+                           },
+                    beforeSend: function () {
+                        $('.price-value').html('.filter-size').html('<div class="spinner-border" role="status"><span class="sr-only"></span></div>');
+                    },
+                    success: function (r) {
+                        $('.price-value').html(r.price);
+                        $('#selected-varaible').val(r.stockId);
+                        Localize();
+
+                        $('.filter-size > li').removeClass("active");
+                        $(a).parent().addClass("active");
+
+                    }
+                });
+        }
+
+        function handleOnchange(a) {
+            $('#selected-varaible').val('');
+            $.ajax({
+                    url: '/shop/temp/getStockSizes',
+                    type: 'post',
+                data: {
+                    productId:@Model.id,
+                    colorId: $(a).val(),
+                    },
+                    beforeSend: function () {
+                        $(document).find('.filter-size').html('<div class="spinner-border" role="status"><span class="sr-only"></span></div>');
+                        $('#masterImage').attr('src', $(a).find(':selected').attr('data-image'));
+                        var elem = $(a).find(':selected').attr('data-id')
+                        $('#item-' + elem).parent().find('li').removeClass('active');
+                        $('#item-' + elem).addClass('active');
+                    },
+                    success: function (r) {
+                        $(document).find('.filter-size').html(r.html);
+                    }
+                });
+        }
+
+    </script>
+
+}

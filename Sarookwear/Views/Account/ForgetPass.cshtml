@@ -1,0 +1,65 @@
+﻿@model Sarookwear.Models.DBModels.ExternalLoginConfirmationViewModel
+
+@{
+    ViewBag.Title = "ForgetPass";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="container">
+
+    <div class="col-lg-12 breadcrumb">
+        <ul>
+            <li><a href="/Home/Index">صفحه نخست</a></li>
+            <li><span>فراموشی رمز عبور</span></li>
+        </ul>
+    </div>
+    <div class="new pad">
+        <div class="hed">
+            <h2>
+                فراموشی رمز عبور
+            </h2>
+        </div>
+
+
+        <h5 class="alert-info" style="padding:10px;display:inline-block;width:100%">جهت بازیابی اطلاعات ورود به سایت لطفا آدرس ایمیل خود را وارد نمایید.توجه نمایید آدرس ایمیل شما با نام کاربری شما یکسان می باشد.</h5>
+
+
+
+        @using (Html.BeginForm("ForgetPass", "Account"))
+        {
+            <div class="form-horizontal" style="margin:50px 0;">
+                <div class="form-group">
+                    <label class="control-label col-md-2">آدرس ایمیل:</label>
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.UserName)
+                        @Html.ValidationMessageFor(model => model.UserName)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="ارسال اطلاعات ورود" class="btn btn-info" />
+                    </div>
+                </div>
+
+                @if (ViewBag.Result == true)
+                {
+                    <div id="alert" class="alert alert-success">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                        <strong>ارسال موفق!</strong> @ViewBag.Message
+                    </div>
+
+                }
+                @if (ViewBag.Result == false)
+                {
+                    <div id="alert" class="alert alert-danger">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                        <strong>ارسال ناموفق!</strong> @ViewBag.Message
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+</div>

@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>@ViewBag.Title تولیدی پوشاک ساروک</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <meta http-equiv="content-language" content="fa" />
+    <meta name="language" content="fa" />
+    <meta name="document-type" content="Public" />
+    <meta name="document-rating" content="General" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="resource-type" content="document" />
+    <meta property="place:location:latitude" content="35.715472" />
+    <meta property="place:location:longitude" content="51.418457" />
+    <meta property="business:contact_data:street_address" content="خیابان شریعتی - پایینتر از بهار شیراز - روبروی میثاق 5 - بن بست دوج - پلاک2 - تولیدی ساروک" />
+    <meta property="business:contact_data:locality" content="ایران" />
+    <meta property="business:contact_data:country_name" content="تهران" />
+    <meta property="business:contact_data:phone_number" content="0098-21-77527150" />
+    <meta property="business:contact_data:website" content="https://sarookwear.com" />
+    <meta property="business:contact_data:postal_code" content="15875-5995" />
+    <meta property="business:contact_data:email" content="info@sarookwear.com" />
+    <link href="https://sarookwear.com" rel="canonical" />
+    <meta name="keywords" content="@ViewBag.keywords">
+    <meta name="description" content="@ViewBag.description">
+    <meta name='copyright' content='تولیدی پوشاک ساروک'>
+    <meta name="author" content="Behnam Rajabi,bhrajabi@gmail.com,+989100912770" />
+    <meta name="robots" content="index, follow" />
+    <meta name='distribution' content='Global'>
+    <meta property="og:type" content="@ViewBag.type" />
+    <meta property="og:image" content="http://@Request.Url.Host@ViewBag.Image" />
+    <meta property="og:image:width" content="200" />
+    <meta property="og:image:height" content="200" />
+    <meta property="og:description" content="@ViewBag.description" />
+    <meta property="og:url" content="@Request.Url.AbsoluteUri" />
+    <meta property="og:site_name" content="تولیدی پوشاک ساروک" />
+    <meta property="og:product:availability" content="OOS" />
+    <meta property="og:title" content="@ViewBag.Title تولیدی پوشاک ساروک" />
+    <meta property="og:video" content="https://sarookwear.com/@ViewBag.Path">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="msapplication-starturl" content="/">
+    <meta name="theme-color" content="#fff">
+    <link rel="manifest" href="~/manifest.json">
+    @Styles.Render("~/Styles/sarook")
+    @RenderSection("styles", required: false)
+</head>
+
+<body class="rtl">
+    <div id="waiting" style="display:none">
+        <div>
+            <img src="/Media/logo.svg" alt="فروشگاه اینترنتی ساروک" width="100">
+        </div>
+    </div>
+
+    <header id="header">
+        @Html.Partial("_shopHeader")
+    </header>
+
+    <div class="w-container-fluid 1111">
+        @RenderBody()
+        @Components.Login()
+        @Components.VerifyCode()
+        @Html.Partial("_MainSearch")
+        @Html.Partial("_MainContactInfo")
+
+        <div id="popup" style="display:none"></div>
+    </div>
+
+    @Scripts.Render("~/bundles/sarook")
+    @RenderSection("scripts", required: false)
+    <script src="~/index.js"></script>
+
+
+    <script>
+        $('.dropdown').hover(function () {
+            $(this).find('.dropdown-menu').stop(true, true).delay(200).fadeIn(500);
+        }, function () {
+            $(this).find('.dropdown-menu').stop(true, true).delay(200).fadeOut(500);
+        });
+    </script>
+</body>
+
+</html>

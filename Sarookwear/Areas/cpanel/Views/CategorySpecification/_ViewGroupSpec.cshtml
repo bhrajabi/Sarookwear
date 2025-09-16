@@ -1,0 +1,30 @@
+﻿@model tblProductCategory
+
+<fieldset>
+    <legend>
+        مشخصات فنی @Model.fname
+    </legend>
+    </fieldset>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>شناسه</th>
+                <th>عنوان</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model.CategorySpecs)
+            {
+                <tr>
+                    <td>@item.Id
+                        <input type="hidden" name="spec" value="@item.Id" />
+                    </td>
+                    <td>@item.Name</td>
+                    <td><a href="javascript:;" data-id="@item.Id" data-catId="@Model.fid" class="remove-spec"><i class="fa fa-remove"></i></a></td>
+                </tr>
+            }
+        </tbody>
+
+    </table>

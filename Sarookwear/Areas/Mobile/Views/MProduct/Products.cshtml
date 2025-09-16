@@ -1,0 +1,14 @@
+﻿@model tblProductCategory
+@{
+    ViewBag.Title = Model.fname;
+    ViewBag.keywords = Model.metakey;
+    ViewBag.description = Model.metaDesc;
+    ViewBag.Image = Model.pic;
+
+    var products = CategoryProducts(Model.fid);
+}
+
+@Components.CHeader(Model.fname)
+
+@Html.Partial("_MProducts", products)
+

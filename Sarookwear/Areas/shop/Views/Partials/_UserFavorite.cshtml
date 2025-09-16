@@ -1,0 +1,42 @@
+﻿@model IEnumerable<ProductFavorite>
+@{
+    int row = 1;
+}
+@if (Model.Any())
+{
+    <table class="table basket shippingTable table-bordered text-center">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>تصویر محصول</th>
+                <th>نام محصول</th>
+                <th>قیمت</th>
+                @*<th></th>*@
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="per">@row</td>
+                    <td><img src="@item.Product.thumbnileImage" width="100" /></td>
+                    <td>
+                        <a href="/shop/product/@item.Product.aliasName">
+                            @item.Product.name
+                        </a>
+                    </td>
+                    <td class="per">@item.Product.newPrice.ToPrice() تومان</td>
+                    @*<td>
+                        <a href="javascript:;" class="text-danger" data-id="@item.Id" onclick="AddToFavorite(this)"><i class="fa fa-heart"></i></a>
+                    </td>*@
+                </tr>
+
+                row++;
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <h5 class="notfound">اطلاعاتی در سیستم موجود نیست</h5>
+}

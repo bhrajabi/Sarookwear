@@ -1,0 +1,21 @@
+﻿@model CategorySpecs
+
+@helper AddOption(int? parentId, string space)
+{
+foreach (var item in Model.CatgeoryList.Where(p => p.ParentId == parentId).ToList())
+{
+    if (Model.CatgeoryListFromSpec != null && Model.CatgeoryListFromSpec.Any(c => c == item.Id))
+    {
+            <li><input type="checkbox" name="category_item" value="@item.Id" class="checkbox-button" checked /> <b>@space @item.Name</b> </li>
+    }
+    else
+    {
+            <li><input type="checkbox" name="category_item" value="@item.Id" class="checkbox-button" /> <b>@space @item.Name</b> </li>
+    }
+
+        @Html.Raw(HttpUtility.HtmlDecode(AddOption(item.Id, space + item.Name + " » ").ToString()));
+}
+}
+<ul>
+    @AddOption(0, "")
+</ul>

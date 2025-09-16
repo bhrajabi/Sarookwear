@@ -1,0 +1,84 @@
+﻿.t-info {
+    display: ' + info + ';
+}
+
+#t-body div {
+    border: 1px solid #aaa;
+    padding: 10px;
+    text-align: center;
+}
+
+#t-body, span.co-unit {
+    margin-left: 2px;
+    background: #71aac3;
+    padding: 2px 5px;
+    border-radius: 5px;
+    color: #222;
+    border: 1px solid;
+    font-size: .8rem;
+    line-height: 25px;
+}
+
+.T {
+    display: none;
+}
+
+.doc-item {
+    display: block !important;
+}
+
+.border-holder {
+    border: 2px solid #555;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+* {
+    font-family: tahoma;
+    font-size: .8rem;
+}
+
+body {
+    direction: rtl;
+}
+
+ul {
+    width: 100%;
+}
+
+    table tr td, table thead tr th {
+        border: 1px solid #aaa;
+        padding: 10px;
+        text-align: center;
+    }
+
+    table thead tr th {
+        background: #ccc;
+        color: #000;
+        font-size: .5rem padding:5px;
+    }
+
+.print-items {
+    display: none;
+}
+
+sub.l {
+    float: left;
+}
+
+fieldset {
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #e8e8e8;
+    background: #fbfbfb;
+}
+
+legend {
+    font-size: 18px;
+    padding: 5px 15px;
+    border: 1px solid #e5e5e5;
+    background-color: gray !important;
+    border-radius: 15px;
+    margin-bottom: 10px;
+}

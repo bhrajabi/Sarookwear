@@ -1,0 +1,10 @@
+﻿@model IEnumerable<tblProductType>
+<select name="Type" class="form-control">
+    @if (Model != null)
+    {
+        foreach (var item in Model)
+        {
+            <option value="@item.Id" @if (item.Id == ViewData["Type"].ToInt32()) { <text> selected </text>    }>@item.name</option>
+        }
+    }
+</select>

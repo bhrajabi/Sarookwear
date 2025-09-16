@@ -1,0 +1,65 @@
+﻿@model IEnumerable<CategorySpecification>
+<style>
+    /*.filter-box-container {
+        max-height: 200px;
+        overflow-y: scroll;
+    }*/
+</style>
+@foreach (var specs in Model.Where(c => c.Filterable).OrderBy(c => c.DisplayOrder))
+{
+<div class="box mt-3">
+    <div class="box-header">
+        <div class="filter-box-title"><i class="fal fa-chevron-down"></i><span class="box-title-sp">@specs.Name</span> </div>
+        <ul class="no-padding filtering mt-3">
+            @if (specs.CategorySpecificationItems.Any())
+            {
+                specs.Childrens.Add(specs);
+            }
+
+            @foreach (var spec in specs.Childrens.Where(c => c.Filterable && !c.Childrens.Any()).OrderBy(c => c.DisplayOrder))
+            {
+<li>
+    <span><i class="fa fa-caret-left"></i> @spec.Name</span>
+
+    <ul class="filter-box-container">
+        @foreach (var attr in spec.CategorySpecificationItems.Where(c => c.Published).OrderBy(c => c.DisplayOrder))
+        {
+<li>
+    <div class="checkbox item-filter">
+
+
+        @if (spec.Type == 3)//Color
+        {
+            List<string> colors = new List<string>();
+            var g = attr.Name.Split('-');
+            if (!colors.Where(c => c == g[0]).Any())
+            {
+                colors.Add(g[0]);
+            }
+            foreach (var color in colors)
+            {
+                <label>
+                    <input type="checkbox" name="filter_item" value="@attr.Id" data-name="@color" id="filter-item-input-@attr.Id" />
+                    <span class="cr"><i class="cr-icon fal fa-check"></i></span>
+                    <span @if (attr.Direction) { <text> style="direction:ltr" </text> }>@color</span>
+                </label>
+            }
+    <span class="color-filter-sp" style="background-color:@attr.Color"></span> }
+                            else
+                            {
+    <label>
+        <input type="checkbox" name="filter_item" value="@attr.Id" data-name="@attr.Name" id="filter-item-input-@attr.Id" />
+        <span class="cr"><i class="cr-icon fal fa-check"></i></span>
+        <span @if (attr.Direction) { <text> style="direction:ltr" </text> }>@attr.Name</span>
+    </label>}
+    </div>
+</li>}
+    </ul>
+
+    <hr />
+</li>                }
+
+        </ul>
+
+    </div>
+</div>}

@@ -1,0 +1,44 @@
+﻿@model  IEnumerable<tblProduct>
+
+
+@if (Model != null && Model.Count() > 0)
+{
+    foreach (var item in Model)
+    {
+        var price = item.newPrice;
+        if (R.IsRial)
+        {
+            price = item.newPrice * 10;
+        }
+<li class="lslide @ViewData["Class"] product-item-container w3-animate-zoom" title="@item.name">
+    <div class="product-item" id="item-id-@item.id">
+        <a href="/shop/product/@item.aliasName" class="w-100" target="_self">
+            <figure id="p-@item.id" class="p-@item.id">
+                <div class="_rate">
+                    @Html.Partial("_Rate", item, new ViewDataDictionary { { "class", "text-center" } })
+                </div>
+                <img src="@item.thumbnileImage" alt="@item.aliasName" />
+                <figcaption>
+                    <p class="m-0 p-0">@item.name</p>
+
+                </figcaption>
+                @if (R.IsShopping)
+                {
+@Html.Partial("_DiscountP", item) if (item.ProductOptions.Sum(c => c.Stock) > 0)
+{
+<p class="p-price text-center per"> @price.ToPrice() @R.CurrencyId </p> }
+else if (item.CallForPrice)
+{
+<p class="p-price text-center text-success ">تماس بگیرید </p> }
+else
+{
+<p class="p-price text-center text-danger ">ناموجود </p>}
+}
+            </figure>
+        </a>
+    </div>
+</li> }
+}
+else
+{
+<h3 class="notfound">موردی یافت نشد</h3>}

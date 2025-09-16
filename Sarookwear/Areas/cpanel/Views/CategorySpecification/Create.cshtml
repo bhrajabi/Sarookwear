@@ -1,0 +1,119 @@
+﻿@model CategorySpecification
+
+@{
+    ViewBag.Title = "مدل جدید";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3>
+            مشخصه ها
+            <a href="/cpanel/CategorySpecification"><small>برگشت به لیست</small></a>
+        </h3>
+
+    </div>
+    <div class="col-md-4">
+        <a href="javascript:;" class="btn btn-primary btn-save" id="btnSave"><i class="fal fa-save"></i> ذخیره</a>
+    </div>
+</div>
+<section class="page-box">
+
+    @using (Html.BeginForm("Create", "CategorySpecification", FormMethod.Post, new { enctype = "multipart/form-data", id = "Form" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(c => c.Lang, new { @Value = GetLanguageId() })
+        <div class="form-horizontal">
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="form-group">
+               <label class = "control-label col-md-2">دسته بندی</label>
+                <div class="col-md-4">
+                    <div class="input-container">
+                        <a href="javascript:;" onclick="Popup('مشخصه ها', 'CategorySpecification', '_ParentId', 'ParentId');" class="btn btn-default">...</a>
+                        <input type="text" id="_ParentId" name="_ParentId" class="form-control" readonly value="گروه اصلی" />
+                        <input type="hidden" name="ParentId" id="ParentId" value="" />
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Type, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    <select class="form-control" name="Type">
+                        <option value="1">دو حالته</option>
+                        <option value="2">وابستگی</option>
+                        <option value="3">رنگ</option>
+                    </select>
+
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.PriceCheck, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.PriceCheck, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.PriceCheck, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.DisplayOrder, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-2">
+                    @Html.TextBoxFor(model => model.DisplayOrder,  new { @class = "form-control number"  })
+                    @Html.ValidationMessageFor(model => model.DisplayOrder, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Filterable, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.Filterable, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Filterable, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Published, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.Published, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Published, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.SelectFlag, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.SelectFlag, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.SelectFlag, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.inProduct, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.inProduct, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.inProduct, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+    }
+</section>
+
+@section scripts{
+
+    <script>
+
+        $('#btnSave').click(function () {
+            $.ajax({
+                url: '/cpanel/CategorySpecification/Create',
+                type: 'post',
+                data: $('#Form').serialize(),
+                success: function (result) {
+                    eval(result.Script);
+                }
+            });
+        })
+    </script>
+}
+

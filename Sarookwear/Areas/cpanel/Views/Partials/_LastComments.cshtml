@@ -1,0 +1,31 @@
+﻿@model IEnumerable<ProductComment>
+@{ 
+    int row = 1;
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>ردیف</th>
+            <th>نام کاربر</th>
+            <th>عکس محصول</th>
+            <th>نام محصول</th>
+            <th>تاریخ</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderByDescending(c => c.Date))
+        {
+            <tr>
+                <td>@row</td>
+                <td>@item.User.FirstName @item.User.LastName</td>
+                <td><img src="@item.Product.thumbnileImage" width="100" /></td>
+                <td>@item.Product.name</td>
+                <td>@item.Date.ToShamsi()</td>
+                <th><a href="javascript:;" data-id="@item.Id" class="view-comment"><i class="fal fa-eye"></i></a></th>
+            </tr>
+
+            row++;
+        }
+    </tbody>
+</table>

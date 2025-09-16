@@ -1,0 +1,81 @@
+﻿@model suOperator
+
+@{
+    ViewBag.Title = "اپراتورها  | ";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+
+}
+<div class="row">
+    <div class="col-md-8">
+        <h3>
+            اپراتور جدید
+            <a href="/cpanel/SupportOperator"><small>برگشت به لیست</small></a>
+        </h3>
+
+    </div>
+    <div class="col-md-4">
+        <a href="javascript:;" class="btn btn-primary btn-save" id="btnSave"><i class="fal fa-save"></i> ذخیره</a>
+    </div>
+</div>
+<section class="page-box">
+
+    @using (Html.BeginForm("Create", "SupportOperator", FormMethod.Post, new { enctype = "multipart/form-data", id = "myUploadForm" }))
+    {
+        @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            <label class="control-label col-md-2">انتخاب دپارتمان</label>
+            <div class="col-md-3">
+                <div class="input-container">
+                    <a href="javascript:;" onclick="Popup('دپارتمان ها', '/SupportDepartment', '_GroupId', 'GroupId');" class="btn btn-default">...</a>
+                    <input type="text" id="_GroupId" name="_GroupId" class="form-control" readonly value="" />
+                    <input type="hidden" name="GroupId" id="GroupId" value="" />
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-md-2">انتخاب کاربر</label>
+            <div class="col-md-3">
+                <div class="input-container">
+                    <a href="javascript:;" onclick="Popup('کاربران', '/Accounts', '_UserName', 'UserName');" class="btn btn-default">...</a>
+                    <input type="text" id="_UserName" name="_UserName" class="form-control" readonly value="" />
+                    <input type="hidden" name="UserName" id="UserName" value="" />
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Title, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control", } })
+                @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Type, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-1">
+                @Html.EditorFor(model => model.Type, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Type, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Published, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Published, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Published, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+    }
+</section>
+
+
+@section scripts{
+    <script>
+        $('#btnSave').click(function () {
+            $('#myUploadForm').submit();
+        })
+    </script>
+}

@@ -1,0 +1,89 @@
+﻿@model MainSlideShow
+
+@{
+    ViewBag.Title = "حمل و نقل | ";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3>
+            اسلاید شو اصلی
+            <a href="/cpanel/SlideShow"><small>برگشت به لیست</small></a>
+        </h3>
+
+    </div>
+    <div class="col-md-4">
+        <a href="javascript:;" class="btn btn-primary btn-save" id="btnSave"><i class="fa fa-save"></i> ذخیره</a>
+
+    </div>
+</div>
+
+<section class="page-box">
+
+    @using (Html.BeginForm("Create", "SlideShow", FormMethod.Post, new { enctype = "multipart/form-data", id = "myUploadForm" }))
+    {
+        @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Title, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control", } })
+                @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Url, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.EditorFor(model => model.Url, new { htmlAttributes = new { @class = "form-control", } })
+                @Html.ValidationMessageFor(model => model.Url, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-md-2"></label>
+            <div class="col-md-3">
+                <div class="input-container">
+                    <a href="javascript:;" onclick="OPM('Path', 'FileManager', 'مدیریت فایل');" class="btn btn-default">...</a>
+                    <input type="text" id="Path" name="Path" class="form-control" readonly value="@Model.Path" />
+                    <img src="@Model.Path" width="300" />
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Published, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Published, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Published, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.DisplayOrder, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-1">
+                @Html.TextBoxFor(model => model.DisplayOrder, new { @class = "form-control number" })
+                @Html.ValidationMessageFor(model => model.DisplayOrder, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+    }
+</section>
+
+@section scripts{
+
+    <script>
+
+        $('#btnSave').click(function (e) {
+            if ($('#Name').val() == '') {
+                $('#Name').focus();
+                return false;
+            }
+            $('#myUploadForm').submit();
+        })
+    </script>
+
+}
+

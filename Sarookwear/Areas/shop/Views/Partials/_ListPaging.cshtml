@@ -1,0 +1,46 @@
+﻿@{
+    int start = ViewData["Start"].ToInt32() + 1;
+    int totalPages = ViewData["PageNumber"].ToInt32();
+    int pageNumber = ViewData["Page"].ToInt32();
+}
+
+@if (totalPages > 1)
+{
+    <ul class="pagination">
+        <li class="@if (ViewData["Page"].ToInt32()<=1) {<text>active</text>}"><a href="javascript:;" data-no="1">«</a></li>
+        @for (int i = 1; i < totalPages + 1; i++)
+        {
+            if (i == pageNumber)
+            {
+                <li class="active"><span class="per">@i</span></li>
+            }
+            else if (i > 0 && i < 4)
+            {
+                <li><a data-no="@i" href="javascript:;"><span class="per">@i</span></a></li>
+            }
+            else if (i == 4 && pageNumber > 5 || i == (totalPages - 4) && pageNumber < (totalPages - 5))
+            {
+                <li><span>&hellip;</span></li>
+            }
+            else if (i >= (pageNumber - 2) && i <= (pageNumber + 2))
+            {
+                <li><a data-no="@i" href="javascript:;"><span class="per">@i</span></a></li>
+            }
+            else if (i == (totalPages - 2) || i == (totalPages - 1) || i == totalPages)
+            {
+                <li><a data-no="@i" href="javascript:;"><span class="per">@i</span></a></li>
+            }
+        }
+
+        <li class="@if (ViewData["Page"].ToInt32() >= ViewData["PageNumber"].ToInt32()){ <text>active</text>}">
+            <a href="javascript:;" data-no="@ViewData["PageNumber"].ToInt32()">»</a>
+        </li>
+    </ul>
+}
+<input type="hidden" name="page" value="@ViewData["Page"].ToInt32()" id="pageNO" />
+
+
+<div class="list-total-item">
+    نمایش  [ <span class="per">@start</span>  ] تا [ <span class="per">@ViewData["End"].ToInt32()</span> ]  از [ <span class="per">@ViewData["TotalItems"].ToInt32()</span> ] مورد
+</div>
+

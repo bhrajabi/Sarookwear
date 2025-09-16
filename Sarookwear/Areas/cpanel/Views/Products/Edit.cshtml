@@ -1,0 +1,617 @@
+﻿@model tblProduct
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3>
+            <img src="@Model.thumbnileImage" width="100" />
+            ویرایش @Model.name
+            <a href="/cpanel/Products"><small>برگشت به لیست</small></a>
+        </h3>
+
+    </div>
+    <div class="col-md-4">
+        <a href="javascript:;" class="btn btn-primary btn-save" id="btnSave"><i class="fal fa-save"></i> ذخیره</a>
+    </div>
+</div>
+<section class="page-box">
+
+    @using (Html.BeginForm("Edit", "Products", FormMethod.Post, new { @id = "frmEdit", enctype = "multipart/form-data", }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.visited)
+        @Html.HiddenFor(model => model.score)
+        @Html.HiddenFor(model => model.lang)
+
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="tabs">
+                <ul>
+                    <li><a href="#Step1">اطلاعات عمومی</a></li>
+                    <li><a href="#Step2"> مشخصات </a></li>
+                    <li><a href="#StepStock"> رنگ و اندازه </a></li>
+                    <li><a href="#Step3"> SEO</a></li>
+                    <li><a href="#Step4"> مدیریت تصاویر</a></li>
+                    <li><a href="#Step5"> قیمت گذاری</a></li>
+
+                </ul>
+
+                <div id="Step1" class="p-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.id, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-2">
+                            @Html.EditorFor(model => model.id, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.name, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-5">
+                            @Html.EditorFor(model => model.name, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.name, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.aliasName, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-5">
+                            @Html.EditorFor(model => model.aliasName, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.aliasName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.sDescription, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-5">
+                            @Html.TextAreaFor(model => model.sDescription, new { @class = "form-control", @cols = 50, @rows = 10 })
+                            @Html.ValidationMessageFor(model => model.sDescription, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.description, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.TextAreaFor(model => model.description, new { @class = "form-control editor" })
+                            @Html.ValidationMessageFor(model => model.description, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.categoryId, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-4">
+                            <div class="input-container">
+                                <a href="javascript:;" onclick="Popup('دسته بندی ها', 'Groups', '_categoryId', 'categoryId');" class="btn btn-default">...</a>
+                                <input type="text" id="_categoryId" name="_categoryId" class="form-control" readonly value="@Model.tblProductCategory.fname" />
+                                <input type="hidden" name="categoryId" id="categoryId" value="@Model.tblProductCategory.fid" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Code, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-2">
+                            @Html.EditorFor(model => model.Code, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Code, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.isNew, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-2">
+                            @Html.EditorFor(model => model.isNew)
+                            @Html.ValidationMessageFor(model => model.isNew, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.published, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            <div class="checkbox">
+                                @Html.EditorFor(model => model.published)
+                                @Html.ValidationMessageFor(model => model.published, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.DisplayOrder, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-2">
+                            @Html.TextBoxFor(model => model.DisplayOrder, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.DisplayOrder, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.lable, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-5">
+                            @Html.TextBoxFor(model => model.lable, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.lable, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                </div>
+                <div id="Step2" class="p-3">
+                    <a href="javascript:;" class="btnCopySpec btn btn-success">کپی مشخصات فنی این محصول به محصولات هم گروه <i class="fa fa-copy"></i></a>
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            @Html.HiddenFor(model => model.spec, new { htmlAttributes = new { @class = "form-control" } })
+                            <div id="category-spec">
+                                @Html.Partial("_CategorySpec", new Sarookwear.Areas.cpanel.Models.ViewModel.CategorySpec { Spec = Model.spec, Category = Model.tblProductCategory, Options = Model.ProductOptions.ToList(), ProductId = Model.id.ToInt32() })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div id="attrib" style="display:none">
+                        @foreach (var item in Model.ProductOptions)
+                        {
+                            <input type="hidden" name="attr" id="attr_@item.CategorySpecificationItemsId" value="@item.CategorySpecificationItemsId" />
+                        }
+                    </div>
+                </div>
+
+                <div id="StepStock" class="p-3">
+                    @Html.Partial("_ColorSizeStock", Model)
+
+                </div>
+
+                <div id="Step3" class="p-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.metaKey, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.metaKey, new { htmlAttributes = new { @class = "form-control keys", } })
+                            @Html.ValidationMessageFor(model => model.metaKey, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.metaDesc, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.metaDesc, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.metaDesc, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.SeoTitle, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.SeoTitle, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.SeoTitle, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="Step4" class="p-3">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>
+                                تصویر اصلی
+                            </h5>
+                            <div class="form-group">
+                                <label class="control-label col-md-2">انتخاب تصویر</label>
+                                <div class="col-md-5">
+                                    @Html.UploadFor(model => model.masterImage, new { @class = "form-control" })
+                                    @Html.HiddenFor(model => model.masterImage)
+                                    @Html.HiddenFor(model => model.thumbnileImage)
+                                    @Html.HiddenFor(model => model.mediumImage)
+                                </div>
+                                <img src="@Model.masterImage" width="128" class="mt-3" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>
+                                تصاویر بیشتر
+                            </h5>
+                            <div class="form-group">
+                                <label class="control-label col-md-2">انتخاب تصاویر</label>
+                                <div class="col-md-5">
+                                    <input type="file" name="Pictures" multiple class="form-control" />
+                                    <hr />
+                                    <ul class="d-flex">
+                                        @foreach (var item in Model.tblProductMoreImages)
+                                        {
+                                            <li class="pading-box thumbnail"><a href="javascript:;" class="fa-3x remove-image" data-id="@item.Id">×</a><img src="@item.mediumImage" width="128" /></li>
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group">
+                                <h5>
+                                    تصویر جدول سایز بندی
+                                </h5>    
+                                
+                                <div class="col-md-5">
+                                    <div class="input-container">
+                                        <a href="javascript:;" onclick="OPM('SizeImage', '/FileManager','مدیریت فایل');" class="btn btn-default">...</a>
+                                        <input type="text" id="SizeImage" name="SizeImage" class="form-control"  value="@Model.SizeImage" />
+                                        <img src="@Model.SizeImage" width="400" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="Step5" class="p-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.newPrice, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-4">
+                            <input type="text" name="newPrice" class="form-control" value="@Model.newPrice" onkeyup="digitformat(this)" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.DiscountId, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-3">
+                            <div class="input-container">
+                                <a href="javascript:;" onclick="Popup('تخفیف', 'Discount', '_DiscountId', 'DiscountId');" class="btn btn-default">...</a>
+                                @if (Model.Discount != null)
+                                {
+                                    <input type="text" id="_DiscountId" name="_DiscountId" class="form-control" readonly value="@Model.Discount.Title" />
+                                    <input type="hidden" name="DiscountId" id="DiscountId" value="@Model.Discount.Id" />
+                                }
+                                else
+                                {
+                                    <input type="text" id="_DiscountId" name="_DiscountId" class="form-control" readonly value="" />
+                                    <input type="hidden" name="DiscountId" id="DiscountId" value="" />
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.CallForPrice, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-2">
+                            @Html.EditorFor(model => model.CallForPrice)
+                            @Html.ValidationMessageFor(model => model.CallForPrice, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</section>
+
+
+
+
+@section scripts{
+    <script>
+
+        $(function () {
+            $('[data-toggle="popover"]').popover()
+        })
+
+        $('#btnSave').click(function () {
+            $('#frmEdit').submit();
+
+        })
+
+        $('.remove-image').click(function () {
+            var elem = $(this);
+            $.ajax({
+                url: '/cpanel/Products/RemoveImage',
+                type: 'post',
+                data: { id: $(elem).attr('data-id') },
+                success: function () {
+                    $(elem).parent().remove();
+                }, error: function (err) {
+
+                }
+            });
+
+        })
+        $('.btnCopySpec').click(function () {
+            if (confirm('آیا برای انجام این کار اطمینان دارید؟')) {
+                $.ajax({
+                    url: '/cpanel/Products/CopySpec',
+                    type: 'post',
+                    data: { id: @Model.id },
+                    success: function (r) {
+                        eval(r.Script);
+                    }, error: function (err) {
+
+                    }
+                });
+            }
+        })
+        function saveInProduct(a, b) {
+            var value = $(b).val();
+            setTimeout(function () {
+                $.ajax({
+                    url: '/cpanel/CategorySpecification/saveInProduct',
+                    type: 'post',
+                    data: { id: a, f: $(b).is(':checked') },
+                    success: function (r) {
+                        eval(r.Script);
+                    }
+                })
+            }, 1000)
+        }
+        function saveAttribute(a) {
+
+            setTimeout(function () {
+                $.ajax({
+                    url: '/cpanel/CategorySpecificationItems/saveAttribute',
+                    type: 'post',
+                    data: { id:$(a).attr('data-productid'),attrId:$(a).val(),f:$(a).is(':checked') },
+                    success: function (r) {
+                        eval(r.Script);
+                        $(document).find('#StepStock').html(r.Html);
+                    }, error: function (err) {
+
+                    }
+                });
+            }, 1000)
+        }
+
+        function editAttr(a) {
+            UpdateAttr(a,'e');
+        }
+        function UpdateAttr(f,t) {
+            var elem =
+      '<div id="GroupSpecs" style="display:none;">' +
+           '<div class="modal-header">' +
+                   '<div class="row top-selector">' +
+
+                  '</div>' +
+           '</div>' +
+          '<div class="modal-body">' +
+      '</div>' +
+    '</div>';
+
+            $('body').append(elem);
+
+            $('#GroupSpecs').dialog({ modal: true, width: 1100,height:800 });
+            $('.ui-dialog-titlebar-close').html('×');
+            $('.ui-dialog-title').html("افزودن خصیصه");
+
+            var colorStr='';
+            if ($(f).attr('data-color')=='1') {
+                colorStr='<div class="form-group">'+
+        '<label class="control-label col-md-12" >رنگ</label>'+
+       ' <div class="col-md-12">'+
+            '<input type="color" name="Color" class="form-control" />'+ colorStr +
+        '</div>'+
+    '</div> ';
+            }
+
+            var Id =$(f).attr('data-id');
+            var url='';
+
+            if (t=='c') {
+                url='/Cpanel/CategorySpecificationItems/Create?groupId='+Id;
+            }
+            else {
+                url='/Cpanel/CategorySpecificationItems/Edit?Id='+Id;
+            }
+
+            var formContainer='<iframe src="'+url+'" frameborder="0" style="overflow:hidden;height:calc(100vh - 50px);width:100%" height="100%" width="100%"></iframe>';
+            $('.modal-body').html(formContainer);
+        }
+
+        $(document).on('click', '.add-attr', function () {
+            UpdateAttr($(this),'c');
+        })
+
+        $(document).on('click','.btn-save-spec',function () {
+            var parent=$(this).parent();
+            if ($(this).parent().find('input[type="text"]').val()==='') {
+                alert('مقدار را وارد نمایید');
+                return;
+            }
+            else {
+
+                $.ajax({
+                    url: '/cpanel/CategorySpecificationItems/Create',
+                    type: 'post',
+                    data: {Name:$(this).parent().find('input[type="text"]').val(),CategorySpecificationId:$(this).attr("data-id"),DisplayOrder:1,Published:true},
+                    success: function (result) {
+                        eval(result.Script);
+
+                        if (result.Success) {
+                            var Id =parseInt($('#categoryId').val());
+                            $.ajax({
+                                url: '/cpanel/Groups/GetCategorySpec',
+                                type: 'post',
+                                beforeSend:function () {
+                                    $(window.parent.document.body).find('#loading').fadeIn();
+                                },
+                                data: { catId: Id, productId: @Model.id },
+                                success: function (result) {
+                                    $('#category-spec').html(result.Spec);}});
+                        }
+                    }
+                });
+            }
+        })
+        $(document.body).on('dialogclose', '#popup-window', function (event) {
+            var Id =parseInt($('#categoryId').val());
+            if (Id > 0) {
+                $.ajax({
+                    url: '/cpanel/Groups/GetCategorySpec',
+                    type: 'post',
+                    beforeSend:function () {
+                        $(window.parent.document.body).find('#loading').fadeIn();
+                    },
+                    data: { catId: Id, productId: @Model.id },
+                    success: function (result) {
+                        $('#category-spec').html(result.Spec);
+                        $('#Models').html(result.Model);
+                        $('#Types').html(result.Type);
+                        $('#Chanels').html(result.Chanel);
+                        $(window.parent.document.body).find('#loading').fadeOut();
+                    }, error: function (err) {
+
+                    }
+                });
+
+            }
+
+        });
+        $(document.body).on('dialogclose', '#GroupSpecs', function (event) {
+            var Id =parseInt($('#categoryId').val());
+            if (Id > 0) {
+                $.ajax({
+                    url: '/cpanel/Groups/GetCategorySpec',
+                    type: 'post',
+                    beforeSend:function () {
+                        $(window.parent.document.body).find('#loading').fadeIn();
+                    },
+                    data: { catId: Id, productId: @Model.id },
+                    success: function (result) {
+                        $('#category-spec').html(result.Spec);
+                        Touch();
+
+                        $(window.parent.document.body).find('#loading').fadeOut();
+                    }, error: function (err) {
+
+                    }
+                });
+
+            }
+
+        });
+        $(document).on("change", '.attr', function () {
+            if ($(this).is(':checked')) {
+                $('#attrib').append('<input type="hidden" name="attr" id="attr_' + $(this).val() + '" value="' + $(this).val() + '" />');
+            }
+            else {
+                $('#attrib').find('#attr_' + $(this).val()).remove();
+            }
+        })
+        $(document).on("change", '.specItems', function () {
+            getSpec();
+        })
+
+        function getSpec() {
+            $('#spec').val('');
+            var Spec = '';
+            $('.specItems').each(function (index) {
+                if ($(this).val() != '') {
+                    Spec = Spec + ',' + $(this).val();
+                }
+
+            })
+            $('#spec').val(Spec);
+        }
+
+        $('#name').keyup(function () {
+            name_to_url($(this).val());
+        })
+        function name_to_url(name) {
+            name = name.replace(/\s+/g, '-');
+            $('#aliasName').val(name);
+        }
+
+        function saveStock(i, id) {
+            var input = $(i);
+            var val = $(input).val();
+            if (!val) return;
+            clearTimeout(intervalserach);
+            intervalserach = setTimeout(function () {
+                $.ajax({
+                    url: '/cpanel/products/saveStock',
+                    type: 'post',
+                    data: {
+                        id: id,
+                        value: val
+                    },
+                    success: function (r) {
+                        eval(r.Script);
+                    },
+                    error: function (xhr) {
+                        alert(xhr.responseText);
+                    }
+                })
+            }, 500)
+
+        }
+
+        var intervalserach = 0;
+        function saveEffectivePrice(i, id) {
+            digitformat(i);
+            var input = $(i);
+            var val = $(input).val();
+            if (!val) return;
+            if (val && val.length > 3) val = val.replace(',', '');
+
+
+            clearTimeout(intervalserach);
+            intervalserach = setTimeout(function () {
+                $.ajax({
+                    url: '/cpanel/products/saveEffectivePrice',
+                    type: 'post',
+                    data: {
+                        id: id,
+                        value: val
+                    },
+                    success: function (r) {
+                        eval(r.Script);
+
+                    },
+                    error: function (xhr) {
+                        alert(xhr.responseText);
+                    }
+                })
+            }, 500)
+        }
+
+
+
+        function saveColorSizeStock() {
+
+            let color = $(document).find('input[name="color"]:checked');
+            let size = $(document).find('input[name="size"]:checked');
+            let price = $(document).find('input[name="price"]');
+            let stock = $(document).find('input[name="stock"]');
+            let image = $(document).find('input[name="image"]');
+            let id = $(document).find('input[name="id"]');
+
+            $.ajax({
+                url: '/cpanel/products/saveColorSizeStock',
+                type: 'post',
+                data: {
+                    id: id.val(),
+                    color: color.val(),
+                    price: price.val(),
+                    size: size.val(),
+                    stock: stock.val(),
+                    image: image.val()
+                },
+                success: function (r) {
+                    eval(r.Script);
+                    $(document).find('#color-size').html(r.Html);
+                },
+                error: function (xhr) {
+                    alert(xhr.responseText);
+                }
+            })
+        }
+
+        function deleteColorStock(a) {
+            console.log(a);
+                $.ajax({
+                    url: '/cpanel/products/deleteColorStock',
+                    type: 'post',
+                    data: {
+                        id: a,
+                    },
+                    success: function (r) {
+                        eval(r.Script);
+                        $(document).find('#color-size').html(r.Html);
+                    },
+                    error: function (xhr) {
+                        alert(xhr.responseText);
+                    }
+                })
+           }
+    </script>
+}

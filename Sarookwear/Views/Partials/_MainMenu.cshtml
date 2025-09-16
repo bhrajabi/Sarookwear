@@ -1,0 +1,33 @@
+﻿@{
+    var categories = ProductCategories();
+}
+
+<style>
+    .dropdown-toggle{
+        font-size:16px;
+    }
+    .dropdown-toggle, .dropdown-item {
+        text-align: right;
+        direction: rtl;
+    }
+</style>
+
+<div class="d-flex align-items-center">
+    @foreach (var item in categories.Where(x => x.fpid == 1))
+    {
+        <div class="dropdown">
+            <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenuButton1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                @item.fname
+            </button>
+
+            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                @foreach (var items in categories.Where(x => x.fpid == item.fid))
+                {
+                    <a class="dropdown-item" href="/shop/products/@items.aliasname">@items.fname</a>
+                }
+
+            </div>
+
+        </div>
+    }
+</div>

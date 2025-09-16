@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/cssrtl")
+    <link href="~/Areas/FManager/Content/css/public.css" rel="stylesheet" />
+    <link href="~/Areas/FManager/Content/css/font-awesome.min.css" rel="stylesheet" />
+   
+</head>
+<body>
+    <div class="body-content ">
+        <div class="wrapper">
+            @RenderBody()
+        </div>
+    </div>
+
+    <script src="~/Areas/FManager/Content/js/bootstrap.min.js"></script>
+    <script src="~/Areas/FManager/Content/js/jquery-2.1.4.min.js"></script>
+    
+    @RenderSection("scripts", required: false)
+
+    <script>
+        $('body').fadeIn();
+        $(function () {
+            $('img').css('background-image','none');
+        })
+    </script>
+</body>
+</html>

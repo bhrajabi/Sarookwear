@@ -1,0 +1,171 @@
+﻿
+.wrapper {
+    padding: 40px !important;
+    margin: 15px !important;
+    border: 1px solid #ddd;
+}
+
+    .wrapper * {
+        direction: ltr !important;
+    }
+
+    .wrapper .root {
+        display: inline-block;
+        width: 100%;
+    }
+
+    .wrapper ul {
+        padding: 0;
+    }
+
+        .wrapper ul.breadcrumb {
+            padding: 5px;
+        }
+
+            .wrapper ul.breadcrumb li {
+                margin-right: 16px;
+                position: relative;
+            }
+
+                /*.wrapper ul.breadcrumb li:after {
+                position: absolute;
+                content: '';
+                width: 1px;
+                background: #abaeb1;
+                top: 6px;
+                height: 9px;
+                right: -8px;
+            }*/
+
+                .wrapper ul.breadcrumb li:last-child:after {
+                    display: none;
+                }
+
+        .wrapper ul.main li {
+            list-style: none;
+            float: left;
+            margin: 5px;
+            border: 1px solid #ebeced;
+            padding: 10px;
+            text-align: center;
+            height: 166px;
+            width: 150px;
+            /* background: #dadada; */
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wrapper ul.main > li a figure figcaption {
+            position: absolute;
+            bottom: 0;
+            text-align: center;
+            width: 100%;
+            right: 0;
+            height: 35px;
+            background: #fff;
+            padding-top: 8px;
+            color: #000;
+            transition: .5s all;
+            white-space: nowrap;
+            padding: 8px 10px;
+            cursor: pointer;
+        }
+
+        .wrapper ul.main > li a figure img {
+            max-width: 100%;
+            height: auto;
+            background-image: url('../ext/loading.gif');
+            background-position: center;
+            background-repeat: no-repeat;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+        }
+
+        .wrapper ul.main li .info {
+            animation: fadeIn .5s;
+            opacity: 1;
+        }
+
+            .wrapper ul.main li .info a {
+                color: #f8ce25;
+                font-size: 15px;
+            }
+
+        .wrapper ul.main li:hover > .info {
+            display: block !important;
+            position: absolute;
+            height: 125px;
+            background: #808080;
+            width: 100%;
+            top: 0;
+            right: 0;
+            color: #eee;
+            padding-top: 30px;
+        }
+
+        .wrapper ul.toolbar li {
+            display: inline-block;
+            list-style: none;
+            margin-right: 5px;
+            font-size: 14px;
+            /* border: 1px solid #ccc; */
+            padding: 5px;
+            /* width: 37px; */
+            text-align: center;
+        }
+
+i {
+    color: #fff;
+}
+
+a.delete-category {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    background: #e89898;
+    width: 20px;
+    height: 20px;
+    border-radius: 100%;
+    display: flex;
+    vertical-align: middle;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+.file-control-btn {
+    left: 0;
+    position: absolute;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: #b8b8b8;
+    top: 0;
+    padding: 0 20px;
+    opacity: 0;
+    transition: all .5s;
+}
+
+.wrapper ul.main li:hover > .file-control-btn {
+    opacity: 1;
+}
+
+.file-control-btn > a {
+    font-size: 1.3em;
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}

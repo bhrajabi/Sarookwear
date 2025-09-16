@@ -1,0 +1,21 @@
+﻿@model Dictionary<tblProductCategory, IEnumerable<tblProduct>>
+@{
+    var sliderSize = ViewData["SliderSize"] == null ? "m" : ViewData["SliderSize"];
+    var f = Model.SingleOrDefault();
+}
+@if (f.Value.Any())
+{
+    <div class="box">
+        <div class="item-box">
+            <h5 class="box-title">
+                <span>منتخب @f.Key.fname </span>
+            </h5>
+            <a href="/shop/product/category/@f.Key.aliasname">نمایش همه</a>
+        </div>
+        <div class="">
+            <ul class="slides" data-slide-no="5">
+                @Html.Partial("_SlidesProducts", f.Value)
+            </ul>
+        </div>
+    </div>
+}

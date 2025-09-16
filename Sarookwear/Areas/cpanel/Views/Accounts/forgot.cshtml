@@ -1,0 +1,44 @@
+﻿@using QCWEB.Models
+@model ForgotViewModel
+@{
+    ViewBag.Title = "فراموشی رمز";
+    Layout = "~/Views/Shared/_SinglePageLayout.cshtml";
+
+}
+
+<style>
+    body {
+        background-image: url('../../Content/Images/public/bg/a(@{Html.RenderAction("GetBackImage", "Home"); }).png');
+    }
+</style>
+
+<div class="row" id="login">
+    <div class="col-md-5 login">
+        <section id="loginForm">
+            <h4>بازیابی رمز عبور</h4>
+
+            @using (Html.BeginForm("Forgot", "Accounts", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Email, new { @class = "col-md-4 control-label" })
+                        <div class="col-md-4">
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", dir = "ltr" })
+                            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="pull-left col-md-10">
+                            <input type="submit" value="ارسال رمز" class="btn btn-default" />
+                        </div>
+                    </div>
+            }
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

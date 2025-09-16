@@ -1,0 +1,63 @@
+﻿<div class="form-horizontal">
+
+    <div class="row mb-2">
+        <div class="col-md-2">
+            <select class="form-control" name="PayStatus" onchange="LoadList()">
+                <option value="1">پرداخت شده</option>
+                <option value="0">پرداخت نشده</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select class="form-control" name="DiscountStatus" onchange="LoadList()">
+                <option value="1">همه</option>
+                <option value="0">تخفیف دارها</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <div class="input-container">
+                <a href="javascript:;" onclick="Popup('کاربران', '/Accounts', '_userId', 'userId');" class="btn btn-default">...</a>
+                <input type="text" id="_userId" name="_userId" class="form-control" readonly value="" placeholder="انتخاب مشتری" />
+                <input type="hidden" name="userId" id="userId" value="" />
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="input-container">
+                <a href="javascript:;" onclick="Popup('دسته بندی', '/Groups', '_groupId', 'groupId');" class="btn btn-default">...</a>
+                <input type="text" id="_groupId" name="_groupId" class="form-control" readonly value="" placeholder="انتخاب دسته بندی" />
+                <input type="hidden" name="groupId" id="groupId" value="" />
+            </div>
+        </div>
+
+      
+
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="input-container">
+                <a href="javascript:;" onclick="Popup('محصولات', '/products', '_productId', 'productId');" class="btn btn-default">...</a>
+                <input type="text" id="_productId" name="_productId" class="form-control" readonly value="" placeholder="انتخاب محصول" />
+                <input type="hidden" name="productId" id="productId" value="" />
+            </div>
+        </div>
+        <div class="col-md-2">
+            <select class="form-control" name="Company" onchange="LoadList()">
+                <option value="-1">همه</option>
+                <option value="1">ساروک</option>
+                <option value="2">فوژان</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            @Html.Partial("_DatePicker", new DatePicker { Miladi = "_dateStartM", Date = FirstDateOfMonth(), Shamsi = FirstDateOfMonth().ToShamsi() })
+        </div>
+        <div class="col-md-2">
+            @Html.Partial("_DatePicker", new DatePicker { Miladi = "_dateEndM", Date = DateTime.Now.Date, Shamsi = DateTime.Now.Date.ToShamsi() })
+        </div>
+
+        <div class="col-md-2">
+            <a href="javascript:;" id="btnView" class="btn btn-info"><i class="fal fa-eye"></i> نمایش</a>
+        </div>
+    </div>
+
+</div>

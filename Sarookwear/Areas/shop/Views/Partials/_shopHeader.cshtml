@@ -1,0 +1,58 @@
+﻿<style>
+    .main-right li a, .cart-left li a{
+        display: flex;
+        align-items: center;
+        gap: 2px;
+    }
+</style>
+<div id="top-menu" class="bg-dark">
+    <div class="container">
+        <div class=" top-menu">
+            <ul>
+                <li>
+                    <ul class="main-right">
+                        <li > <a href="/" class="d-flex"> <i class="icofont-home"></i><span class="d-none d-lg-block"> صفحه نخست</span> </a></li>
+                        <li class="px-2" ><a href="javascript:;" class="show-contact-info d-flex"><i class="icofont-envelope"></i> <span class="d-none d-lg-block">تماس با ما</span> </a></li>
+                        <li class="px-2"><a href="tel:02177527150" dir="ltr"><i class="icofont-phone d-flex"></i> <span class="d-none d-lg-block">02177527150</span> </a></li>
+                        <li class="px-2"><a href="javascript:;" class="show-main-search d-flex"><i class="icofont-search"></i> <span class="d-none d-lg-block">جستجو</span> </a></li>
+                    </ul>
+                </li>
+                <li>
+                    <ul class="cart-left">
+                        <li><a href="/shop/cart" class="d-flex"><i class="icofont-cart"></i> <span class="d-none d-lg-block">سبد خرید</span> <span class="cartNo per" id="cartNo">@{Html.RenderAction("CartCount", "cart");}</span></a></li>
+                        <li>
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                <a class="ml-3"><i class="icofont-user-alt-3"></i> @UserInfo()</a>
+                                <a class="ml-3  text-info" href="/shop/account/editprofile"><i class="icofont-edit"></i> پروفایل</a>
+                                <form action="/shop/Account/LogOff" method="post" id="logoutForm">
+                                    @Html.AntiForgeryToken()
+                                    <a href="javascript:document.getElementById('logoutForm').submit()" class="text-danger"><i class="fal fa-sign-out"></i> خروج</a>
+                                </form>
+                            }
+                            else
+                            {
+                                <a href="javascript:;"  onclick="login()"> ورود <i class="icofont-sign-in"></i></a>
+                            }
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+
+        </div>
+    </div>
+</div>
+
+@if (!this.ViewContext.RouteData.Values["controller"].ToString().Equals("Home"))
+{
+    <div class="container">
+
+        <div class="top-header">
+            <a href="/" title="فروشگاه اینترنتی ساروک" class="animate__animated  animate__heartBeat">
+                <img src="~/Media/logo.svg" alt="فروشگاه اینترنتی ساروک" width="150" />
+            </a>
+             @*@Html.Partial("_MainMenu")*@
+        </div>
+
+    </div>
+}

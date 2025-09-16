@@ -1,0 +1,133 @@
+﻿@model UserClaims
+
+@{
+    ViewBag.Title = "Permissions";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+<style>
+    .td-btn {
+        display: flex;
+        align-items: center;
+        flex-direction: row-reverse;
+        padding-top: 15px;
+    }
+
+    .btn-add {
+        top: 0;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-6">
+        <h3><i class="fal fa-book"></i> سطوح دسترسی</h3>
+    </div>
+    <div class="col-md-6 td-btn">
+        <a href="javascript:;" class="btn btn-primary btn-add" id="btnSave"><i class="fal fa-plus-square"></i> ذخیره</a>
+        <a href="/cpanel/Accounts" class="btn btn-info btn-add" id="btnSave"><i class="fal fa-users"></i> لیست کاربران</a>
+       
+    </div>
+</div>
+<section class="page-box" id="page-container">
+    <form action="/Role/UpdatePermissions" method="post" id="list-permission-form">
+        <input type="hidden" name="url" value="@if(Request.QueryString["url"]!=null){<text>@Request.QueryString["url"]</text>} " />
+        <div class="row">
+            <div class="pading-box col-md-3 ">
+
+                <div class="input-container">
+                    <a href="javascript:;" onclick="Popup('کاربران', '/Accounts', '_UserId', 'UserId');" class="btn btn-default">...</a>
+                    <input type="text" id="_UserId" name="_UserId" class="form-control" readonly value="" />
+                    <input type="hidden" name="UserId" id="UserId" value="" />
+                </div>
+
+            </div>
+            <div class="pading-box col-md-3 col-md-12">
+                <input type="checkbox" name="all_permissions" value="" id="all_permissions" class="permission" /><b> تمام مجوزها</b>
+                @if (ViewData["SavePermission"] != null)
+                {
+                    <h3>@ViewData["SavePermission"].ToString()</h3>
+                }
+            </div>
+            <div class="col-md-12">
+                <div class="tabs" style="display:inline-block;width:100%;padding-bottom:20px;">
+                    <ul>
+                        <li><a href="#systemAccess">دسترسی سیستمی</a></li>
+                    </ul>
+
+                    <div id="systemAccess">
+                        <div class="row" id="permissions">  </div>
+                    </div>
+                   
+                </div>
+            </div>
+        </div>
+        <input type="hidden" name="checkAll" value="0" />
+        <input type="hidden" name="AddToGroup" value="0" />
+    </form>
+</section>
+
+@section scripts{
+
+    <script>
+
+        $('#btnSave').click(function () {
+            $('#list-permission-form').submit();
+        })
+        $('#btnAllContact').click(function () {
+            $('input[name="checkAll"]').val('1');
+            $('#list-permission-form').submit();
+        })
+        $('#btnAddToGroup').click(function () {
+            $('input[name="AddToGroup"]').val($('#WorkUnitId').val());
+            $('#list-permission-form').submit();
+        })
+        $('#all_permissions').change(function () {
+            if ($(this).is(":checked")) {
+                $('input[type="checkbox"]').prop("checked", true)
+            }
+            else {
+                $('input[type="checkbox"]').prop("checked", false)
+            }
+        })
+
+        // $('#page-container').append(
+        //            '<div class="loader outer" style="display: none">' +
+        //                 '<div class="middle">' +
+        //                     '<div class="inner">' +
+
+        //             '</div>' +
+        // '</div>' +
+        //'</div>'
+        //    );
+
+        $(document).on('focus', '.input-container input', function () {
+            if ($(this).val().length > 0) {
+                $(this).parent().find('a.delete-item').show();
+
+
+                $.ajax({
+                    url: '/cpanel/Role/Permissions',
+                    type: 'post',
+                    data: { userId: $('#UserId').val() },
+                    beforeSend: function () {
+                        $('#list-permission-form').addClass('disabled-form');
+                        $(window.parent.document.body).find('#loading').fadeIn();
+                    },
+                    success: function (result) {
+                        $('#permissions').html(result.permissions);
+                        $('#Cpanel').html(result.panelSidebar);
+                        $('#list-permission-form').removeClass('disabled-form');
+                        $(window.parent.document.body).find('#loading').fadeOut(400);
+                    }
+                });
+            }
+            else {
+                $(this).parent().find('a.delete-item').hide();
+            }
+        });
+
+
+
+    </script>
+
+}
+

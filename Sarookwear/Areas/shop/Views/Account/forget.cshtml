@@ -1,0 +1,55 @@
+﻿
+@{
+    ViewBag.Title = "فراموشی رمز ";
+    Layout = "~/Areas/shop/Views/Shared/_sarookwear_Layout.cshtml";
+}
+
+<div class="w-container">
+    <div class="box mt-3 p-3">
+        <h4 class="mt-3 text-center">
+         <i class="fal fa-check-circle"></i>   فراموشی رمز حساب کاربری
+        </h4>
+        <div class="col-md-5 t-holder">
+            <form action="/shop/account/activeAccount" method="post">
+                <input type="tel" name="mobile" value="" maxlength="11" class="txt-mobile mt-1 mb-4" placeholder="شماره موبایل خود را وارد نمایید" style="font-size:16px" />
+                <a href="javascript:;" onclick="verify(this);" class="red-button">بررسی شماره</a>
+                
+                <input type="hidden" name="Phone" value="@ViewBag.Phone" />
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+    <script>
+       
+        function verify(a) {
+            if ($('input[name="mobile"]').val()==='') {
+                toastr.info('شماره موبایل خود را وارد نمایید', 'توجه');
+                return;
+            }
+            $.ajax({
+                url: '/shop/account/forget',
+                type:'post',
+                data: { mobile: $('input[name="mobile"]').val() },
+                beforeSend:function () {
+                    toastr.info('لطفاً چند لحظه منتظر بمانید', 'در حال درخواست');
+                    $(a).prop('disabled', true);
+                },
+                success: function (r) {
+                    $(a).prop('disabled', false);
+                    eval(r.Script);
+                    if (r.Success) {
+                        setTimeout(function () {
+                            document.location.href = r.ReturnUrl;
+                        },2000)
+                    }
+                },
+                error: function () {
+                    $(a).prop('disabled', false);
+                }
+            })
+        }
+    </script>
+    }

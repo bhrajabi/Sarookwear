@@ -1,0 +1,8 @@
+﻿@model IEnumerable<Company>
+<select class="form-control set-company" name="companyID" onchange="SetCompany()">
+   
+    @foreach (var item in Model)
+    {
+        <option value="@item.Id" @if (CompanyId() == item.Id) { <text> selected </text>     }>@item.Title</option>
+    }
+</select>

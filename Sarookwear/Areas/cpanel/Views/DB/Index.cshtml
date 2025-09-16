@@ -1,0 +1,81 @@
+﻿
+@{
+    ViewBag.Title = "BackUpDB";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3>
+            <i class="fal fa-book"></i>
+           پایگاه داده
+        </h3>
+
+    </div>
+    <div class="col-md-4">
+       
+    </div>
+</div>
+<section class="page-box" id="page-container">
+    <a href="javascript:;" class="btn btn-success btn-add" id="back"><i class="fal fa-download"></i> شروع پشتیبان گیری</a>
+    <a href="javascript:;" class="btn btn-info btn-save" id="btnExcel" onclick="GetFile()"><i class="fal fa-upload"></i> بازگرداندن</a>
+    <form action="/cpanel/DB/RestoreDB" method="post" enctype="multipart/form-data" id="excelFile">
+        <input type="file" name="excelFile" id="IoFile" value="" style="display:none;" />
+    </form>
+</section>
+
+@section scripts{
+    <script>
+        $('#back').click(function () {
+            $.ajax({
+                url: '/cpanel/DB/BackUp',
+                type: 'post',
+                beforeSend: function () {
+                    $(window.parent.document.body).find('#loading').fadeIn();
+                },
+                success: function (result) {
+                    eval(result.Script);
+                    $(window.parent.document.body).find('#loading').fadeOut();
+                }
+            });
+        })
+
+        function GetFile() {
+            document.getElementById("IoFile").click();
+        }
+
+        $('#IoFile').change(function () {
+            if ($(this).val() != null) {
+                $("#excelFile").submit();
+            }
+        })
+        $("#excelFile").submit(function (evt) {
+            evt.preventDefault();
+            var formData = new FormData($(this)[0]);
+            $.ajax({
+                url: '/cpanel/DB/RestoreDB',
+                type: 'POST',
+                data: formData,
+                async: false,
+                cache: false,
+                contentType: false,
+                enctype: 'multipart/form-data',
+                processData: false,
+                beforeSend: function () {
+                    $(document).find('#loading').fadeIn();
+                },
+                success: function (result) {
+                    eval(result.Script);
+                    $(document).find('#loading').fadeOut();
+                },
+                error: function () {
+                    $(document).find('#loading').fadeOut();
+                    $('#IoFile').val('');
+                }
+            });
+            return false;
+        });
+
+    </script>
+}
+

@@ -1,0 +1,71 @@
+﻿@model CartViewModel
+
+@{
+    ViewBag.Title = "سبد خرید";
+    Layout = "~/Areas/shop/Views/Shared/_sarookwear_Layout.cshtml";
+    var cartItem = Model.Carts;
+}
+
+<div class="container">
+    <h5 class="text-center mt-5 border-bottom pb-3 mb-3">سبد خرید شما در ساروک</h5>
+    <div class="row">
+        <div class="col-md-9">
+            @foreach (var item in Model.Carts)
+            {
+                <div class="m-auto mb-4 pb-4 d-flex">
+                    <div class="h-100 ml-3" style="cursor:pointer" onclick="document.location='/shop/product/@item.AliasName'">
+                        <img src="@item.Image" width="100" class="shadow-1" />
+                    </div>
+                    <div id="color-size" class="flex-grow-1 d-flex flex-column justify-content-between" style="padding-right:15px;height:130px">
+                        <div>
+                            <h5>@item.ProductName</h5>
+                            <div class="cart-attr">
+                                <div class="d-flex align-items-center">
+                                    <small class="rounded-pill border px-2">@item.ColorName</small>
+                                    <small class="rounded-pill border px-2 mr-1">@item.SizeName</small>
+                                </div>
+                            </div>
+                            @if (item.OldPrice.HasValue)
+                            {
+                        <div class="mt-3 text-danger text-decoration-line-through">@item.OldPrice.ToPrice() @R.CurrencyId</div>
+                            }
+                        <div class="mt-3">@item.Price.ToPrice() @R.CurrencyId</div>
+                            <div class="mt-3">
+                                تعداد : @item.Qty
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-md-3">
+
+            @if (Model.DiscountAmount.HasValue && Model.DiscountAmount.Value > 0)
+            {
+                <h5 class="mb-3 text-center">جمع کل تخفیف</h5>
+                <div class="text-danger m-3"><span class="per">@Model.DiscountAmount.ToPrice()</span> @R.CurrencyId</div>
+            }
+
+            <h6 class="text-center pt-2">هزینه ارسال</h6>
+            <div class="text-center border-bottom pb-2">@Model.ShipmentAmount.ToPrice() @R.CurrencyId</div>
+
+            <h6 class="text-center  pt-2">مبلغ خرید</h6>
+            <div class="text-center border-bottom pb-2">@Model.OrderAmount.ToPrice() @R.CurrencyId</div>
+
+            <h6 class="text-center pb-1 mt-4  pt-2">قابل پرداخت</h6>
+            <h5 class="text-center text-success">@Model.TotalAmount.ToPrice() @R.CurrencyId</h5>
+            <hr />
+
+            <div>آدرس گیرنده:@Model.User.Address</div>
+            <div> کد پستی:@Model.User.PostalCode</div>
+            <div>  موبایل:@Model.User.Mobile</div>
+
+            <hr />
+
+            <a href="javascript:;" onclick="pay('')" class="green-button d-block mt-3 w-100 mx-3 text-center">پرداخت آنلاین</a>
+
+        </div>
+    </div>
+
+</div>

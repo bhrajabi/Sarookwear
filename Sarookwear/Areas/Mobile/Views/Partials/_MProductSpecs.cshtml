@@ -1,0 +1,79 @@
+﻿@model tblProduct
+
+<style>
+    .attr-container {
+        display: flex;
+        width: 100%;
+        background: #efefef73;
+        transition: all .5s;
+        -webkit-transition: all .5s;
+    }
+
+        .attr-container > li {
+            margin-left: 30px;
+            position: relative;
+            padding: 10px;
+        }
+
+    li.attr-holder:hover > .attr-container {
+        background-color: #ebebeb;
+    }
+
+    .attr-container > li span.attr-class {
+        background: #ddd;
+        width: 15px;
+        height: 15px;
+        position: absolute;
+        top: 14px;
+        left: -11px;
+    }
+
+    li.attr-holder {
+        display: flex;
+        align-items: center;
+    }
+
+    span.attr-title {
+        min-width: 150px;
+        background: #eee;
+        padding: 10px;
+        margin: 5px;
+    }
+</style>
+<h6 class="my-3 mt-4">مشخصات</h6>
+@helper getSpec()
+{
+    var items = Model.ProductOptions.GroupBy(c => c.CategorySpecificationItem.CategorySpecification);
+    foreach (var item in items)
+    {
+        <div class="mb-3">
+            <span> @item.Key.Name </span>
+            <div>
+                <ul class="d-flex flex-wrap p-0">
+                    @foreach (var attr in item.Key.CategorySpecificationItems)
+                    {
+                        var xx = Model.ProductOptions.Where(c => c.CategorySpecificationItemsId == attr.Id);
+                        foreach (var p in xx)
+                        {
+                    <li class="me-2">
+
+                        @if (p.CategorySpecificationItem.CategorySpecification.Type == 3)
+                        {
+                            <span class="border d-block" style="background-color:@p.CategorySpecificationItem.Color;height:15px;width:15px;border-radius:100%"></span> 
+                         }
+                          else
+                          {
+                              @p.CategorySpecificationItem.Name
+                          }
+                    </li>
+                        }
+                     }   
+                </ul>
+            </div>
+        </div>
+    }
+}
+
+
+
+@getSpec()

@@ -1,0 +1,9 @@
+﻿@model IEnumerable<tblProduct>
+
+@Components.CHeader("جستجو")
+
+<div style="padding:10px;height:60px;position:relative">
+    <form action="/mobile/search">
+        <input class="form-control rounded-pill" name="key" placeholder="جستجو در ساروک..." />
+    </form>
+</div>

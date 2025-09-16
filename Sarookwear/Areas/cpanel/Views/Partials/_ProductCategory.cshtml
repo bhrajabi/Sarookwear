@@ -1,0 +1,18 @@
+﻿@model IEnumerable<tblProductCategory>
+
+
+@helper AddOption(int? parentId, string space)
+{
+foreach (var item in Model.Where(p => p.fpid == parentId).ToList())
+{
+        <option @if (ViewData["value"] != null && ViewData["value"].ToInt32() == item.fid) { <text> selected </text>  } value="@item.fid">@space @item.fname</option>
+        @Html.Raw(HttpUtility.HtmlDecode(AddOption(item.fid, space + item.fname + " » ").ToString()));
+    }
+}
+
+<div id="divGroupList">
+    <select id="@ViewData["id"]" name="@ViewData["name"]" class="form-control" onchange="@ViewData["func"]">
+        <option value="">گروه اصلی</option>
+        @AddOption(null, "")
+    </select>
+</div>

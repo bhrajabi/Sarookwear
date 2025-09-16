@@ -1,0 +1,51 @@
+﻿@model IEnumerable<tblProductDownload>
+@{
+    int rowNo = ViewData["Start"].ToInt32();
+}
+<table class="table table-bordered table-hover table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th class="sortable">
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                تصویر محصول
+            </th>
+            <th class="sortable">
+                فایل
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Published)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody class="table-body">
+        @foreach (var item in Model)
+            {
+            <tr class="center-items">
+                <td class="per identity" data-id="@item.Id">@(rowNo += 1)</td>
+                <td class="per">@Html.DisplayFor(modelItem => item.Id)</td>
+                <td >
+                    <a href="/shop/product/@item.Product.aliasName" target="_blank" class="d-flex" >
+                        <img src="@item.Product.thumbnileImage" width="32" />
+                        <span>@item.Product.name</span>
+                    </a>
+                    
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+                </td>
+                <td>
+                    <input type="checkbox" name="name" @if (item.Published) { <text> checked</text> } onchange="savePaublish(@item.Id,this)" />
+                </td>
+                <td>
+                    <a href="/cpanel/ProductDownload/Edit?id=@item.Id" class="text-warning"><i class="fal fa-edit"></i></a> |
+                    <a href="/cpanel/ProductDownload/Delete?id=@item.Id" class="text-danger" onclick="return confirm('آیا برای حذف این مورد اطمینان دارید؟')"><i class="fal fa-remove"></i></a> |
+                    <a href="@item.Link" target="_blank" class="text-success"><i class="fal fa-eye"></i></a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

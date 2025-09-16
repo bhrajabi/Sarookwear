@@ -1,0 +1,14 @@
+﻿@model CartViewModel
+
+@{
+    ViewBag.Title = "تست خرید";
+    Layout = "~/Areas/shop/Views/Shared/_sarookwear_Layout.cshtml";
+}
+
+
+<div class="container">
+    <div style="width:200px">
+        <input id="testPaymentKey" class="form-control" />
+        <a href="javascript:;" onclick="TestPay(document.getElementById('testPaymentKey').value)" class="green-button d-block mt-3 w-100 mx-3 text-center"> تست پرداخت</a>
+    </div>
+</div>

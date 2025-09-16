@@ -1,0 +1,10 @@
+﻿<div id="lock-screen" style="display:none">
+    <form action="/" method="post" id="frmunlock">
+        <input type="text" name="UserName" value="@User.Identity.Name.Split('@')[0]" class="form-control"   readonly/><br />
+        <input type="password" name="Password" id="Password" value="" class="form-control" placeholder="Password"  />
+        <input type="hidden" name="returnUrl" value="" />
+    </form>
+    <hr>
+    <small>شما به دلیل عدم استفاده طولانی از نرم افزار خارج شده اید.</small>
+    <a class="btn btn-default" id="btnLogin">ورود <i class="fal fa-sign-in"></i></a>
+</div>

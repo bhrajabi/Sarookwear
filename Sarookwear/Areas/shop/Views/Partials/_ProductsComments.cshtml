@@ -1,0 +1,43 @@
+﻿@model IEnumerable<ProductComment>
+
+@foreach (var item in Model)
+{
+    <li class="comment-item">
+        <div class="user-comments-header d-flex justify-content-between align-items-center">
+            <div>
+                <div>
+                    <i class="fa fa-user"></i> توسط @item.User.FirstName @item.User.LastName در تاریخ @item.Date.ToStringShamsiDate()
+                </div>
+                <div>
+                    <span>امتیاز به این محصول:<span class="per">@item.VotNumber.ToRound()</span></span>
+                </div>
+            </div>
+            <div>
+                <ul class="d-flex comments-like">
+                    <li><span>آیا این نظر برای شما مفید بود؟</span></li>
+                    <li class="comments-like-item">
+                        <a href="javascript:;" class="text-success comment-like" data-id="@item.Id" id="like-@item.Id">
+                            <i class="fal fa-thumbs-up"></i>
+                            <span class="per">
+                                @item.ProductCommentLikes.Sum(c=>c.LikeNumber)
+                            </span>
+                        </a>
+                    </li>
+                    <li class="comments-like-item">
+                        <a href="javascript:;" class="text-danger comment-dislike" data-id="@item.Id" id="dislike-@item.Id">
+                            <i class="fal fa-thumbs-down"></i>
+                            <span class="per">
+                                @item.ProductCommentLikes.Sum(c => c.DisLikeNumber)
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="user-comments-body">
+            <p>
+                @item.Comment
+            </p>
+        </div>
+    </li>
+}

@@ -1,0 +1,17 @@
+﻿<div class="form-horizontal d-flex">
+    <div class="col-md-2 t">
+        <select class="form-control" name="PriceAffect" onchange="LoadList()">
+            <option value="0">همه</option>
+            <option value="1">تاثیر قیمت</option>
+        </select>
+    </div>
+    <label class="control-label col-md-2">دسته بندی</label>
+    <div class="col-md-4">
+        <div class="input-container">
+            <a href="javascript:;" onclick="Popup('مشخصه ها', 'CategorySpecification', '_fpid', 'fpid');" class="btn btn-default">...</a>
+            <input type="text" id="_fpid" name="_fpid" class="form-control" readonly value="" />
+            <input type="hidden" name="fpid" id="fpid" value="" />
+        </div>
+    </div>
+    <div class="col-md-3"><a href="javascript:;" id="btnView" class="btn btn-info"><i class="fal fa-eye"></i> نمایش</a></div>
+</div>

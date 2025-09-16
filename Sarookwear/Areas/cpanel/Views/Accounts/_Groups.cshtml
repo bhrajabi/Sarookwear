@@ -1,0 +1,56 @@
+﻿@model IEnumerable<tblProductCategory>
+
+@{
+    int rowNo = ViewData["Start"].ToInt32();
+}
+<style>
+    .identityName span:after {
+        content: '/';
+        margin: 0 5px;
+    }
+
+    .identityName span:last-child:after {
+        display: none;
+    }
+
+    .identityName span:last-child {
+        color: #f44336;
+    }
+</style>
+<table class="table table-bordered table-hover table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th class="sortable">
+                @Html.DisplayNameFor(model => model.fid)
+            </th>
+            <th class="sortable">
+                @Html.DisplayNameFor(model => model.fname)
+            </th>
+           
+        </tr>
+    </thead>
+    <tbody class="table-body">
+        @foreach (var item in Model)
+        {
+
+            path.Clear();
+            var List = GetParent(item);
+            List.Reverse();
+
+            <tr class="center-items">
+                <td class="identity" data-id="@item.fid">
+                    <input type="checkbox" name="groups" value="@item.fid" />
+                </td>
+                <td class="per">@Html.DisplayFor(modelItem => item.fid)</td>
+                <td class="identityName" data-value="@item.fname">
+                    @foreach (var items in List)
+                    {
+                        <span>@items</span>
+                    }
+                </td>
+               
+            </tr>
+        }
+    </tbody>
+</table>

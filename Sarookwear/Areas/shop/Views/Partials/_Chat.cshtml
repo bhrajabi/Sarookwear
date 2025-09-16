@@ -1,0 +1,62 @@
+﻿@model IEnumerable<ChatLog>
+<style>
+    .main-chat {
+        height: calc(100% - 50px);
+        position: relative;
+    }
+
+        .main-chat > ul.chat-footer {
+            position: absolute;
+            bottom: 0;
+            padding: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+            .main-chat > ul.chat-footer > li:first-child {
+                flex: 0 1 90%;
+                max-width: 90%;
+            }
+
+    #sendmessage {
+        margin-right: 10px;
+    }
+
+    ul.chat-body {
+        overflow-y: scroll;
+        max-height: calc(100% - 100px);
+        padding: 0;
+        padding-bottom: 15px;
+    }
+
+        ul.chat-body li {
+            background: #abe5ff;
+            margin: 5px;
+            padding: 5px;
+            border-radius: 10px 0;
+            width: fit-content;
+            width: -moz-fit-content;
+        }
+
+            ul.chat-body li span {
+                font-size: .7em;
+                margin-right: 15px;
+                color: #979797;
+            }
+</style>
+
+<div class="main-chat">
+    <ul class="chat-body">
+        @Html.Partial("_UserChats", Model)
+    </ul>
+    <ul class="chat-footer">
+        <li>
+            <input type="text" class="form-control" name="name" id="chatMessage" value="" placeholder="پیام" />
+            <input type="hidden" name="RecipientId" value="892190d9-17d5-4fdc-905b-4af723f90498" />
+            <input type="hidden" name="SenderId" value="@GetUserId" />
+            <input type="hidden" name="GroupId" value="" />
+        </li>
+        <li><a href="javascript:;" class="green-button" id="sendmessage">ارسال</a></li>
+    </ul>
+</div>

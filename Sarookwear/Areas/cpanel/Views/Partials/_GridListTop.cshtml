@@ -1,0 +1,26 @@
+﻿<div class="row">
+    <div class="col-md-2">
+        <div class="input-group mb-3">
+            <div class="input-group-prepend">
+                <span class="input-group-text" id="basic-addon1"></span>
+            </div>
+            <input type="text" name="search_text" class="form-control search_text" placeholder="جستجو..." aria-label="Username" aria-describedby="basic-addon1">
+        </div>
+    </div>
+    <div class="col-md-9">
+        @if (ViewData["Filter"] != null)
+        {
+            @Html.Partial(ViewData["Filter"].ToString(), ViewData["FilterItems"])
+        }
+    </div>
+    <div class="col-md-1">
+        <select name="page_size" class="form-control pull-left page-size-holder ">
+            <option value="20" class="per">20</option>
+            <option value="40" class="per">40</option>
+            <option value="60" class="per">60</option>
+            <option value="100" class="per">100</option>
+            <option value="500" class="per">500</option>
+            <option value="1000" class="per">1000</option>
+        </select>
+    </div>
+</div>

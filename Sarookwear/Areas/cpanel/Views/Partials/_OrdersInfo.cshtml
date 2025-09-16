@@ -1,0 +1,141 @@
+﻿@model Order
+
+@{
+    int row = 1; var Rial = R.IsRial ? 10 : 1;
+    var amount = Model.OrderItems.Sum(x => x.Qty * x.OrginalProductCost);
+}
+
+<style>
+    dt, dd {
+        line-height: 2.1;
+    }
+</style>
+<div id="Step1">
+    <fieldset>
+        <legend>اطلاعات سفارش</legend>
+        <div class="row">
+            <div class="col-md-6">
+                <dl>
+                    <dt>شماره پیگیری</dt>
+                    <dd>@Model.RefID</dd>
+                    <dt>کاربر سفارش دهنده</dt>
+                    <dd>@Model.User.FirstName @Model.User.LastName</dd>
+                    <dt>شماره ملی</dt>
+                    <dd>@Model.User.IdNumber</dd>
+                    <dt>استان</dt>
+                    <dd>@Model.User.Proviance</dd>
+                    <dt>شهر</dt>
+                    <dd>@Model.User.City</dd>
+                    <dt>آدرس</dt>
+                    <dd>@Model.User.Address</dd>
+                    <dt>کد پستی</dt>
+                    <dd>@Model.User.PostalCode</dd>
+                    <dt>شماره موبایل</dt>
+                    <dd>@Model.User.Mobile</dd>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                @*<div class="text-left"><a href="/cpanel/order/print?id=@Model.Id" target="_blank" class="fa-2x text-light"><i class="fa fa-print"></i> چاپ بر حسب تومان</a></div>*@
+                <div class="text-left"><a href="/cpanel/order/print?id=@Model.Id&r=true" target="_blank" class="fa-2x text-light"><i class="fa fa-print"></i> چاپ </a></div>
+                <dl>
+                    <dt>مبلغ سفارش</dt>
+                    <dd class="text-success fa-2x">
+                        @{
+                            var OrderAmount = Model.OrderAmount;
+                            <span>@OrderAmount.ToPrice() @R.CurrencyId</span>
+                        }
+                    </dd>
+                    <dt>مبلغ تخفیف</dt>
+                    <dd class="text-danger">
+                        @{
+                            var orderDiscountAmount = Model.OrderDiscountAmount;
+                            <span>@orderDiscountAmount.ToPrice() @R.CurrencyId</span>
+                        }
+                    </dd>
+                    <dt>مالیات و عوارض</dt>
+                    <dd>9%</dd>
+                    <dt>تاریخ سفارش</dt>
+                    <dd>@Model.Crd.ToStringShamsiDate() @Model.Crd.ToString("hh:mm")</dd>
+                    <dt>نحوه ارسال</dt>
+                    <dd>
+
+                        @if (amount > R.FreeShippingValue * Rial)
+                        {
+                            <span>ارسال رایگان</span>
+                        }
+                        else
+                        {
+                            <span>ارسال از طریق @Model.ShippingMethod.Title و هزینه</span>
+                            var shippingMethodPrice = Model.ShippingMethod.Price * Rial;
+                            <span> @shippingMethodPrice.ToPrice()  @R.CurrencyId</span>
+                        }
+
+                    </dd>
+                    <dt>وضعیت سفارش</dt>
+                    <dd>
+                        <select class="form-control" onchange="changeStatus(this)" data-id="@Model.Id">
+                            <option value="0">--</option>
+                            @foreach (var item in GetOrderStatus().Where(c => c.Id > 1))
+                            {
+                                <option value="@item.Id" @if (item.Id == Model.OrderStatus_Id) { <text> selected </text> }>@item.Name</option>
+                            }
+                        </select>
+                        <div id="post-trackid" style="display:none">
+                            <input type="text" name="name" value="" class="form-control" />
+                            <a href="javascript:;" class="btn btn-success" onclick="sendPostTrackId(this)" data-id="@Model.Id">ارسال</a>
+                        </div>
+                    </dd>
+                </dl>
+
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>
+            اقلام سفارش
+        </legend>
+        <table class="table basket shippingTable table-bordered text-center">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>کد</th>
+                    <th>تصویر کالا</th>
+                    <th>نام کالا</th>
+                    <th>تعداد</th>
+                    <th>قیمت واحد</th>
+                    <th>جمع</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderItems)
+                {
+                    var p = item.Product.ColorSizeStocks.Where(x => x.ColorId == item.ColorId && x.SizeId == item.SizeId).FirstOrDefault();
+                    var price = item.Qty * item.OrginalProductCost;
+                    var totalInRow = price;
+                    var orginalProductCost = item.OrginalProductCost;
+                    <tr>
+                        <td>@row</td>
+                        <td>@item.Id</td>
+                        <td>
+                            <a href="/shop/product/@item.Product.aliasName" target="_blank"><img src="https://sarookwear.com/@p.Image" alt="@item.Product.name" width="48" /></a>
+                        </td>
+                        <td class="text-right">
+                            @item.Product.name
+                            <p><span class="badge badge-primary">@p.Color.Name / @p.Size.Name</span></p>
+                        </td>
+                        <td>@item.Qty</td>
+                        <td>@orginalProductCost.ToPrice() @R.CurrencyId</td>
+                        <td>
+                            @totalInRow.ToPrice() @R.CurrencyId
+
+                        </td>
+
+                    </tr>
+                    row++;
+                }
+            </tbody>
+        </table>
+    </fieldset>
+
+</div>

@@ -1,0 +1,68 @@
+﻿@model Discount
+
+@{
+    ViewBag.Title = "تخفیف | ";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+
+}
+    <div class="new pad">
+        <div class="hed">
+            <h2>
+                تخفیف جدید
+            </h2>
+        </div>
+
+        <section class="page-box">
+
+            @using (Html.BeginForm("Create", "Discount", FormMethod.Post, new { enctype = "multipart/form-data", id = "myUploadForm" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10 tleft botton-top">
+                        <input type="submit" value="ثبت اطلاعات" class="btn btn-success" id="btnReg" />
+                        <a href="/cpanel/Discount" class="btn btn-danger">انصراف</a>
+                    </div>
+                    <br />
+                </div>
+
+                <div class="form-horizontal">
+
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Title, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-3">
+                            @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control", } })
+                            @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Percent, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-1">
+                            @Html.TextBoxFor(model => model.Percent, new { @class = "form-control percent" })
+                            @Html.ValidationMessageFor(model => model.Percent, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Image, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-3">
+                            <div class="input-container">
+                                <a href="javascript:;" onclick="OPM('Image', 'FileManager', 'مدیریت فایل');" class="btn btn-default">...</a>
+                                <input type="text" id="Image" name="Image" class="form-control" readonly value="@Model.Image" />
+                                <img src="@Model.Image" width="300" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Published, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.Published, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Published, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+            }
+        </section>
+    </div>
+

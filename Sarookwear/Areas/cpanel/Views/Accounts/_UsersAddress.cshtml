@@ -1,0 +1,31 @@
+﻿@model AddUserViewModel
+@{
+    var i = ViewData["row"].ToInt32();
+    string StateProvince = "UsersInfos_" + i + "__StateProvinceId";
+    string City = "UsersInfos_" + i + "__CityId";
+}
+<tr>
+    <td>
+        <input type="text" id="StateProvince_@i" name="name" value="" class="form-control" readonly ondblclick="Popup('استان ها', '//StateProvinces', 'StateProvince_@i', '@StateProvince');" />
+        @Html.HiddenFor(model => model.UsersInfos[i].StateProvinceId)
+    </td>
+    <td>
+        <input type="text" id="City_@i" name="name" value="" class="form-control" readonly ondblclick="Popup('شهرستان ها', '//City', 'City_@i', '@City');" />
+        @Html.HiddenFor(model => model.UsersInfos[i].CityId)
+    </td>
+    <td>
+        @Html.TextBoxFor(model => model.UsersInfos[i].PostalCode, new { @class = "form-control" })
+    </td>
+    <td>
+        @Html.TextAreaFor(model => model.UsersInfos[i].Address, new { @class = "form-control" })
+    </td>
+    <td>
+        <select id="UsersInfos_[@i]__isDefault" name="UsersInfos[@i].isDefault" class="form-control">
+            <option value="False">خیر</option>
+            <option value="True">بله</option>
+        </select>
+    </td>
+    <td>
+        <a href="javascript:;" id="delete-address" class="text-danger"><i class="fal fa-remove"></i></a>
+    </td>
+</tr>

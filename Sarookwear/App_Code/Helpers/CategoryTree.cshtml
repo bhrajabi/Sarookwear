@@ -1,0 +1,113 @@
+﻿@using System.Security.Policy
+@using Sarookwear.Models.DBModels
+
+@helper GetCatChildren(tblProductCategory category, tblProductCategory mainCat, bool expanded, string lang)
+{
+if (category.Childrens.Any())
+{
+        <ul>
+            @foreach (var cat in category.Childrens.Where(c => c.published).OrderBy(c => c.sortedId))
+            {
+                <li>
+                    @*@if (cat.Childrens.Any())
+                    {
+                        <button type="button" >
+                            <i class="fal fa-chevron-up"></i>
+                        </button>
+                    }
+                    else
+                    {
+                        <span class="op-0">
+                            <i class="fal fa-chevron-up"></i>
+                        </span>
+                    }*@
+
+                    @if (mainCat.fid == cat.fid)
+                    {
+                        <span class="text-red">@cat.fname</span>
+
+                    }
+                    else
+                    {
+                        if (cat.Products.Where(c=>c.published).Any())
+                        {
+                        <div class="checkbox">
+                            <label>
+                                <input type="checkbox" name="cat_item" value="@cat.fid" />
+                                <span class="cr"><i class="cr-icon fal fa-check"></i></span>
+                                <a href="/@lang/products/@cat.aliasname">
+                                    <span>@cat.fname</span>
+                                </a>
+                            </label>
+                        </div>
+                       
+                            <small class="per">(@cat.Products.Where(c => c.published).Count())</small>
+                        }
+                        else
+                        {
+                            <a href="/@lang/products/@cat.aliasname" class="sub-menu-title">
+                                <span>@cat.fname</span>
+                            </a>
+                        }
+                    }
+
+                    @{
+                        expanded = false;
+                    }
+                    @GetCatChildren(cat, mainCat, expanded, lang)
+                </li>
+                        }
+        </ul>
+                        }
+}
+@helper ShowParents(List<tblProductCategory> parents, tblProductCategory mainCat, string lang)
+{
+var p = parents.FirstOrDefault();
+if (p != null)
+{
+        <li>
+            @*@if (p.Childrens.Any())
+            {
+                <button type="button">
+                    <i class="fal fa-chevron-up"></i>
+                </button>
+            }
+            else
+            {
+                <span class="op-0">
+                    <i class="fal fa-chevron-up"></i>
+                </span>
+            }*@
+            <a href="/@lang/products/@p.aliasname" class="@if(p.fid == mainCat.fid){<text>current</text>}"> @p.fname </a>
+            @if (p.fid == mainCat.fid)
+            {
+                @GetCatChildren(p, mainCat, true, lang)
+            }
+            @{
+                parents.Remove(p);
+            }
+            <ul>
+                @ShowParents(parents, mainCat, lang)
+            </ul>
+
+
+        </li>
+                }
+}
+
+@helper GetCatParentsAndChildren(tblProductCategory category, List<tblProductCategory> parents, tblProductCategory mainCat, string lang)
+{
+if (category.fpid == null)
+{
+    parents.Add(category);
+    parents.Reverse();
+        <ul>
+            @ShowParents(parents, mainCat, lang)
+        </ul>
+}
+else
+{
+    parents.Add(category);
+        @GetCatParentsAndChildren(category.Parent, parents, mainCat, lang)
+}
+}

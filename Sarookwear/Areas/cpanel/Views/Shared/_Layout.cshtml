@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ver @_App.Version ساروک</title>
+    @*<link rel="icon" type="image/png" href="~/Content/Images/favicon-16x16.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="~/Content/Images/favicon-16x16.png" sizes="16x16" />*@
+    @Styles.Render("~/Styles/")
+    @RenderSection("styles", false)
+    @if (Request.Browser.Type.Contains("InternetExplorer"))
+    {
+        <style>
+            #wrapper {
+                display: block;
+            }
+
+            .sidebar-nav .navbar-collapse {
+                height: calc(100vh - 65px);
+            }
+        </style>
+    }
+</head>
+<body id="main-body" class="rtl bg-dark">
+    <div id="loading" style="display:none">
+        <div>
+           <span class="spinner-border"></span>
+            <span>لطفاً منتظر بمانید...</span>
+        </div>
+    </div>
+    <div id="wrapper">
+        @Html.Partial("_navbar")
+
+        <div id="page-wrapper">
+            
+            @RenderBody()
+        </div>
+        @Html.Partial("_Popup")
+        @Html.Partial("_DetailePopUp")
+        @Html.Partial("_LockScreen")
+        @Html.Partial("_FileManager")
+    </div>
+    @Scripts.Render("~/bundles/")
+    @Scripts.Render("~/jqueryval/")
+
+
+    @Html.CKEditorHeaderScripts()
+    @RenderSection("scripts", required: false)
+
+    <script>
+        var Id = '';
+        $(window.parent.document.body).on('click', '#side-menu a,a.tab-tag', function () {
+            var url = $(this).attr('href');
+            if (url != '#') {
+                var tabs = $(".tabs").tabs();
+                Id = 'Item-' + $('.tabs ul').children().length;
+                var li = '<li id="li-' + Id + '"><a href="#' + Id + '">' + $(this).text() + '</a><span class="ui-icon ui-icon-close" role="presentation">Remove Tab</span></li>';
+                tabs.find(".ui-tabs-nav").append(li);
+
+                tabs.append('<div class="iframe-waiting" id="iframe-waiting-' + Id + '"><div class="iframe-waiting-holder bg-dark"><span class="spinner-border"></span><span> لطفاً منتظر بمانید... </span><div></div>');
+
+                tabs.append('<div id="' + Id + '"><iframe onload="frameload()" id="frame-' + Id + '" src="' + url + '" frameborder="0" style="display:none; overflow:hidden;height:calc(100vh - 116px);width:100%" height="100%" width="100%"></iframe></div>');
+
+                tabs.tabs("refresh");
+
+                var Index = $('.tabs ul:last-child');
+
+                tabs.tabs({ active: $('#li-' + Id).attr('tabindex') });
+
+                tabs.on("click", "span.ui-icon-close", function () {
+                    var panelId = $(this).closest("li").remove().attr("aria-controls");
+                    $("#" + panelId).remove();
+
+                    tabs.tabs("refresh");
+                });
+            }
+            return false;
+
+        })
+
+        function SetLanguage() {
+            var value = $('.set-lang').val();
+            $.ajax({
+                url: '/cpanel/Base/SetLanguage',
+                type: 'post',
+                data: { Id: value },
+                success: function (result) {
+                    document.location.href = "/cpanel";
+                }
+            });
+        }
+
+        function frameload() {
+            $('#iframe-waiting-' + Id).remove();
+            $('#frame-' + Id).fadeIn();
+
+        };
+
+        $(window).bind('beforeunload', function () {
+            return 'آیا برای بستن صفحه مطمئن هستید؟';
+        });
+
+        $(function () {
+            $('#show-dashboard').click();
+        })
+
+        function userAray(a) {
+            if ($(a).val() === "0") {
+                document.getElementById('logoutForm').submit();
+            }
+        }
+    </script>
+</body>
+</html>

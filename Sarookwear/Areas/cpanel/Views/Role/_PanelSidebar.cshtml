@@ -1,0 +1,19 @@
+﻿@model UserClaims
+
+@helper AddOption(int? parentId, string space)
+{
+    foreach (var item in Model.PanelSidebar.Where(p => p.ParentId == parentId).ToList())
+    {
+   
+    <li>
+        <span>@space  <input type="checkbox" name="Permission" value="@item.Id" @if (Model.UserClaim != null && Model.UserClaim.SingleOrDefault(c => c.ClaimType.Equals("Permission") && c.ClaimValue==item.Id.ToString()) != null){<text>checked</text>} /> <i class="fa fa-caret-left"></i> @item.Name</span>
+    </li>
+       
+        @Html.Raw(HttpUtility.HtmlDecode(AddOption(item.Id, space+ "&nbsp;&nbsp;&nbsp;&nbsp&nbsp;&nbsp;&nbsp;&nbsp").ToString()));
+    }
+ }
+
+<ul>
+    @AddOption(null, "")
+</ul>
+

@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Order>
+@{ 
+    int row = 1;
+}
+@if (Model.Any())
+{
+<table class="table basket shippingTable table-bordered text-center">
+   <thead>
+       <tr>
+           <th>#</th>
+           <th>شماره پیگیری</th>
+           <th>تاریخ سفارش</th>
+           <th>مبلغ سفارش</th>
+           <th>وضعیت سفارش</th>
+           <th></th>
+           <th></th>
+       </tr>
+   </thead>
+    <tbody>
+        @foreach (var item in Model.OrderByDescending(c=>c.Crd))
+        {
+        <tr>
+            <td class="per">@row</td>
+            <td class="">@item.RefID</td>
+            <td class="per">@item.Crd.ToStringShamsiDate()</td>
+            <td class="per">@item.OrderAmount.ToPrice() تومان</td>
+            <td>@item.OrderStatus.Name</td>
+            <td><a href="javascript:;" class="text-info view-order" data-id="@item.Id"><i class="fa fa-eye"></i></a></td>
+            <td><a href="/shop/cart/print?id=@item.Id&r=true" class="text-success print-order" target="_blank" ><i class="fa fa-print"></i></a></td>
+        </tr>
+
+            row++;
+        }
+    </tbody>
+</table>
+}
+else
+{
+    <h5 class="notfound">اطلاعاتی در سیستم موجود نیست</h5>
+}

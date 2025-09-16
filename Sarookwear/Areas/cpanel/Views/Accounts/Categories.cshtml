@@ -1,0 +1,77 @@
+﻿@model AccountCategories
+@{
+    ViewBag.Title = "Categories";
+    Layout = "~/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3>دسته بندی های کاربران
+            <small><a href="/Accounts">لیست کاربران</a></small>
+        </h3>
+    </div>
+    <div class="col-md-4">
+        <a href="javascript:;" class="btn btn-primary btn-add" onclick="submit()"><i class="fal fa-plus-square"></i> ذخیره</a>
+    </div>
+</div>
+<section class="page-box" id="page-container">
+    <fieldset>
+        <legend>دسته بندی ها</legend>
+        <form action="/Accounts/Categories" method="post" id="form">
+            <div class="pading-box">
+                <input type="checkbox" name="all_permissions" value="" id="all_permissions" class="permission" /><b> تمام دسته بندی ها</b>
+                @if (ViewData["SavePermission"] != null)
+                {
+                    <h3>@ViewData["SavePermission"].ToString()</h3>
+                }
+            </div>
+            <input type="hidden" name="User_Id" id="User_Id" value="@Model.User.Id" />
+            <ul>
+                @AddOption(null, "")
+            </ul>
+        </form>
+
+    </fieldset>
+</section>
+
+@helper AddOption(int? parentId, string space)
+{
+foreach (var item in Model.CatgeoryList.Where(p => p.ParentId == parentId).ToList())
+{
+    if (Model.User.Categories != null && Model.User.Categories.Any(c => c.Id == item.Id))
+    {
+            <li><input type="checkbox" name="category_item" value="@item.Id" class="checkbox-button" checked /> <b>@space @item.Name</b> </li>
+    }
+    else
+    {
+            <li><input type="checkbox" name="category_item" value="@item.Id" class="checkbox-button" /> <b>@space @item.Name</b> </li>
+    }
+
+        @Html.Raw(HttpUtility.HtmlDecode(AddOption(item.Id, space + item.Name + " » ").ToString()));
+    }
+}
+
+@section scripts{
+    <script>
+        function submit() {
+            console.log('OK');
+            $.ajax({
+                url: '/Accounts/Categories',
+                type: 'post',
+                data: $('#form').serialize(),
+                success: function (result) {
+                    eval(result.Script);
+                }
+            });
+
+        }
+        $('#all_permissions').change(function () {
+            if ($(this).is(":checked")) {
+                $('input[type="checkbox"]').prop("checked", true)
+            }
+            else {
+                $('input[type="checkbox"]').prop("checked", false)
+            }
+        })
+    </script>
+}

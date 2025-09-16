@@ -1,0 +1,18 @@
+﻿@model  IEnumerable<tblProduct>
+
+@foreach (var item in Model)
+{
+    <li class="col-md-2 product-item-container w3-animate-zoom" title="@item.name">
+        <div class="product-item in-spec" id="item-id-@item.id">
+            <a href="/shop/product/@item.aliasName" class="w-100" target="_self">
+                <figure id="p-@item.id" class="p-@item.id">
+                    <img src="@item.mediumImage" alt="@item.aliasName" width="220" />
+                    <figcaption>
+                        <p class="m-0 p-0">@item.name</p>
+                        @Html.Partial("_Rate", item, new ViewDataDictionary { { "class", "text-center" } })
+                    </figcaption>
+                </figure>
+            </a>
+        </div>
+    </li>
+}

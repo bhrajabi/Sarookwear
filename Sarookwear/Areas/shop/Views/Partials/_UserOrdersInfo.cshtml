@@ -1,0 +1,74 @@
+﻿@model Order
+@{
+    int row = 1;
+}
+<div class="table-responsive">
+    <table class="table basket shippingTable table-bordered text-center">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>کد شناسه کالا</th>
+                <th>تصویر کالا</th>
+                <th>نام کالا</th>
+                <th>تعداد</th>
+                <th>قیمت واحد</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderItems)
+            {
+            <tr>
+                <td class="per">@row</td>
+                <td>@item.Product.id</td>
+                <td><img src="@item.Product.thumbnileImage" alt="@item.Product.name" width="128" /></td>
+                <td>
+                    @item.Product.name
+                    <p><span class="badge badge-primary">@item.CategorySpecificationItem.Name</span></p>
+                </td>
+                <td>@item.Qty</td>
+                <td>@item.OrginalProductCost.ToPrice() تومان</td>
+                <td>
+                    @if (item.Rejects.Any())
+                    {
+                        <p class="text-danger">درخواست مرجوعی ثبت شده است</p>
+                        <span>تاریخ مرجوع: @item.Rejects.SingleOrDefault().Date.ToShamsi()</span>
+                    }
+                    else if (item.Order.IsComplated)
+                    {
+
+                    }
+                    @{
+                        var dt = DateTime.Now.Date.Subtract(item.Order.Crd.Date);
+                        if (dt.Days < 7)
+                        {
+                         <a href="javascript:;" onclick="ShowRejectInfo(this)" data-id="@item.Id" class="red-button">مرجوع کالا</a>
+                        }
+                    }
+                    
+
+                    @if (item.Product.tblProductCategory.ServiceOk)
+                    {
+
+                        if (item.OrderItemsOkServices.Any())
+                        {
+                       
+                            <span class="bg-success p-2 text-light">درخواست نصاب ثبت شده است</span>
+                       
+                    }
+                    else
+                    {
+                      
+                            <a href="javascript:;" data-id="@item.Order.Id" data-ItemId="@item.Id" onclick="ShowServiceInfo(this)" class="blue-button">نصب و راه اندازی</a>
+                       
+                    }
+
+                }
+                    </td>
+                </tr>
+
+                row++;
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    @{
+        ViewBag.Title = _App.Version + " ساروک";
+    }
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Styles/")
+    @RenderSection("styles", false)
+   
+</head>
+<body class="rtl bg-dark">
+    <div class="body-content ">
+        <div id="page-no-wrapper">
+            @RenderBody()
+        </div>
+        @Html.Partial("_Popup")
+        @Html.Partial("_FileManager")
+
+        <div id="PopupModal" class="dialog" title="" style="display:none;">
+
+        </div>
+
+    </div>
+    @Scripts.Render("~/bundles/")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Html.CKEditorHeaderScripts()
+    @RenderSection("scripts", false)
+</body>
+</html>

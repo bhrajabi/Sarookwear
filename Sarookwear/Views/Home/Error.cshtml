@@ -1,0 +1,18 @@
+﻿@model System.Web.Mvc.HandleErrorInfo
+@{
+    Layout = null;
+    var log = new Sarookwear.Areas.Mobile.Services.UserLogService();
+    log.WriteSysLog(Model.ControllerName + "/" + Model.ActionName, Model.Exception.Message);
+
+}
+
+<link href="~/Areas/shop/Content/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="container">
+    <div class="new pad" style="text-align:center;display:flex;flex-direction:column;align-items:center">
+        <h4 class="text-danger" style="text-align:center;padding:50px;">متاسفانه در حال حاضر خطایی رخ داده است</h4>
+        <img src="~/Media/public/500.jpg" width="500" />
+        <a href="/" class="mt-4">بازگشت به فروشگاه</a>
+    </div>
+</div>
+

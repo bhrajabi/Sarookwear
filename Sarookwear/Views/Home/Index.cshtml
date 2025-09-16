@@ -1,0 +1,35 @@
+﻿@{
+    Layout = "~/Areas/shop/Views/Shared/_sarookwear_Layout.cshtml";
+}
+<div>
+    <ul class="smain-slider">
+        @foreach (var item in SlideShows)
+        {
+            <li class="sar fadeInLeftBig" sar-delay="0s">
+                <img src="@item.Path" />
+            </li>
+        }
+    </ul>
+    <section class="mb-5">
+        <div class="s-top-mainmenu">
+            <div class="container">
+                <div class="s-top-mainmenu-container">
+                    <div class="mb-3">
+                        <a href="/">
+                            <img class="sar fadeInDown" src="~/Media/logo.png" width="100" sar-delay=".3s" />
+                        </a>
+                    </div>
+                    
+                    @Html.Partial("_MainMenu")
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container">
+        <section class="mt-5">
+            @Html.Partial("_sCategory", new ViewDataDictionary { { "ParentID", 1 } })
+        </section>
+    </div>
+</div>
+
+

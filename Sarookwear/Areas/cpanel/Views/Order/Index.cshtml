@@ -1,0 +1,97 @@
+﻿@model PagingList
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3><i class="fal fa-book"></i> سفارشات </h3>
+    </div>
+    <div class="col-md-4">
+        @*<a href="/cpanel/CategorySpecificationItems/Create" class="btn btn-primary btn-add"><i class="fal fa-plus-square"></i> جدید</a>*@
+    </div>
+</div>
+<section class="page-box" id="page-container">
+    @Html.Partial("_GridList", Model, new ViewDataDictionary {
+            { "Partial", "_List" },
+            { "FilterPartial", "_ListFilter" },
+            { "TotalAmount",ViewData["TotalAmount"]},
+            { "OrderDiscountAmount",ViewData["OrderDiscountAmount"]},
+            { "Model", Model.Entity as IEnumerable<Order> }})
+</section>
+
+@section scripts{
+    <script>
+
+        function sendPostTrackId(a) {
+            var id = $(a).attr('data-id');
+            $.ajax({
+                url: '/cpanel/order/sendPostTrackId',
+                type: 'post',
+                data: { id: id, postTrackId: $(a).parent().find('input').val() },
+                beforeSend: function () {
+                    $(window.parent.document.body).find('#loading').fadeIn();
+                },
+                success: function (r) {
+                    $(window.parent.document.body).find('#loading').fadeOut();
+                    eval(r.Script);
+                }
+            });
+        }
+
+        $(function () {
+            _gridListUrl = "Order";
+        })
+        $(document).on('click', '#btnView', function () {
+            _gridListUrl = "Order";
+            LoadList();
+
+        })
+        $(document).on('click', '.view-order', function () {
+
+            var id = $(this).attr('data-id');
+            $.ajax({
+                url: '/cpanel/order/viewOrder',
+                type: 'post',
+                data: { id: id },
+                beforeSend: function () {
+                    $(window.parent.document.body).find('#loading').fadeIn();
+                },
+                success: function (r) {
+                    $('body').append('<div id="view-order-items"></div>');
+                    $(window.parent.document.body).find('#loading').fadeOut();
+
+                    $('#view-order-items').html(r.Html);
+                    $('#view-order-items').dialog({ modal: true, height: 800, width: 1300 });
+                    $('.ui-dialog-titlebar-close').html('×');
+                    $('.ui-dialog-title').html("جزئیات سفارش");
+
+                }
+            });
+        })
+
+        function changeStatus(a) {
+            var status = $(a).val();
+            if (status == 5) {
+                $('#post-trackid').show();
+            }
+
+            var id = $(a).attr('data-id');
+            $.ajax({
+                url: '/cpanel/order/changeStatus',
+                type: 'post',
+                data: { id: id, statusId: status },
+                beforeSend: function () {
+                    $(window.parent.document.body).find('#loading').fadeIn();
+                },
+                success: function (r) {
+                    $(window.parent.document.body).find('#loading').fadeOut();
+                    eval(r.Script);
+                }
+            });
+        }
+
+    </script>
+}

@@ -1,0 +1,38 @@
+﻿<div class="modal fade" id="SignIn" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document" style="max-width:400px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title head sar fadeInUp" sar-delay=".2s" id="exampleModalLabel">ورود به سایت</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="frm-login" action="/Account/Login" method="post" class="w-100 d-flex align-items-center flex-column">
+
+                    <label class="sar fadeInLeft" sar-delay=".3s" >نام کاربری</label>
+                    <input type="email" name="UserName" value="" class="form-control" dir="ltr" placeholder="ایمیل یا شماره موبایل" />
+
+                    <label class="sar fadeInRight" sar-delay=".3s">کلمه عبور</label>
+                    <input type="password" name="Password" value="" class="form-control sar fadeInLeft" sar-delay=".6s" dir="ltr" placeholder="کلمه عبور خود را وارد کنید" />
+                    <input type="hidden" name="ReturnUrl" value="@Request.Url.AbsoluteUri" />
+
+                    <div class="form-group d-flex justify-content-between w-100 mt-3">
+                        <div>
+                            <input type="checkbox" name="RememberMe" value="" dir="ltr" />
+                            <label class="text-info"><small>بخاطر سپردن</small></label>
+                        </div>
+                        <div>
+                            <a href="/shop/account/forget" class="text-danger"><small>فراموشی رمز؟</small></a>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <a href="javascript:;" class="red-button " onclick="document.location.href='/shop/Account/register'">ثبت نام</a>
+                <a href="javascript:;"  class="green-button" id="btn-login">ورود به سایت</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,73 @@
+﻿@model Sarookwear.ViewModels.LoginViewModel
+
+
+@{
+    ViewBag.Title = "پروژه های ساروک | واحد پروژه ساروک | انجام پروژه ";
+    ViewBag.keywords = "واحد پروژه, انجام پروژه, پروژه ای شرکت ساروک ,پروژه های اعلام خریق ,پروژه های آیفون تصویری ,پروژه های ساختمانی ,سیستم های مداربسته, پروژه دزدگیر,پروژه های درب اتوماتیک";
+    ViewBag.description = "شرکت سيماران با داشتن بيش از ربع قرن تجربه در طراحي و توليد سيستمهاي الکترونيکي و مخابراتي به عنوان يکي از شرکتهاي پيشرو در زمينه صنايع الکترونيک در ايران به حساب مي آيد";
+    ViewBag.Image = "/Media/nasabpic.png";
+
+    ViewBag.Title = "ورود به سایت";
+    Layout = "~/Areas/shop/Views/Shared/_sarookwear_LayoutLogin.cshtml";
+
+}
+
+@{
+
+    string[] filePaths = Directory.GetFiles(Server.MapPath("~/Content/Images/public/bg"));
+    Random r = new Random();
+    int i = r.Next(0, filePaths.Count() - 1);
+    string ext = Path.GetExtension(filePaths[i]);
+    if (ext == ".jpg" || ext == ".Jpg" || ext == ".png" || ext == ".JPG")
+    {
+        string file = "../../Content/Images/public/bg/" + Path.GetFileName(filePaths[i]);
+        <style>
+             body {
+                    background-image: url('@file') !important;
+                      background-size:cover;
+                }
+        </style>
+    }
+}
+
+
+
+<div class="w-container">
+    <div style="max-width:400px;" class="box shadow-sm m-auto pb-3">
+        <div class="top-logo mt-5 mr-4 text-center">
+            <a href="/shop" title="فروشگاه اینترنتی ساروک">
+                <img src="/Media/logo.svg" alt="فروشگاه اینترنتی ساروک" width="150" />
+            </a>
+        </div>
+
+
+        <h4 class="text-center p-4">ورود به سایت</h4>
+        <div style="margin:auto;width:350px" id="moLogin">
+            <div class="box  p-3 mt-3">
+                <form id="frm-login" action="/Account/Login" method="post" class="w-100 d-flex align-items-center flex-column">
+                    <label>نام کاربری</label>
+                    <input type="email" name="UserName" value="" class="form-control" dir="ltr" placeholder="ایمیل یا شماره موبایل" />
+
+                    <label>کلمه عبور</label>
+                    <input type="password" name="Password" value="" class="form-control" dir="ltr" placeholder="کلمه عبور خود را وارد کنید" />
+                    <input type="hidden" name="ReturnUrl" value="@Request.QueryString["ReturnUrl"]" />
+
+                    <div class="form-group d-flex justify-content-between w-100 mt-3">
+                        <div>
+                            <input type="checkbox" name="RememberMe" value="" dir="ltr" />
+                            <label class="text-info"><small>بخاطر سپردن</small></label>
+                        </div>
+                        <div>
+                            <a href="/shop/account/forget" class="text-danger"><small>فراموشی رمز؟</small></a>
+                        </div>
+
+                    </div>
+                </form>
+                <div>
+                    <a href="javascript:;" class="red-button" onclick="document.location.href='/shop/Account/register'">ثبت نام</a>
+                    <a href="javascript:;" class="green-button" id="btn-login">ورود به سایت</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

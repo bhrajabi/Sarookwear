@@ -1,0 +1,45 @@
+﻿@model IEnumerable<Sarookwear.Areas.Mobile.OrderView>
+
+@{
+    ViewBag.Title = "اطلاعات سفارش";
+    int row = 1;
+}
+
+@Components.CHeader(ViewBag.Title, "", false, false)
+
+<div class="mt-2">
+    @foreach (var order in Model.OrderByDescending(x => x.Crd))
+    {
+        <div class="border p-3" style="background-color:#f8f8f8">
+            <div><span class="text-muted">شماره پیگیری:</span> @order.RefrenceNumber</div>
+            <div class="small my-2"><span class="text-muted">تاریخ سفارش :</span> @order.Crd.ToShamsi() </div>
+            <div class="text-end">@order.TotalAmount.ToPrice() ریال</div> 
+            <div class="text-end text-danger text-decoration-line-through">@order.OrderDiscountAmount.ToPrice() ریال</div>
+        </div>
+        <div class="border mb-2 border-top-0 p-3">
+            <h6 class="py-2 border-bottom text-primary">اقلام سفارش</h6>
+            @foreach (var item in order.Items)
+            {
+                var color = Attrib(item.ColorId.Value);
+                var size = Attrib(item.SizeId.Value);
+
+                <div class="d-flex mb-3 gap-2 p-2">
+                    <img src="@item.Product.thumbnileImage" width="35" />
+                    <div class="small w-100">
+                        @item.Product.name
+
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex gap-2">
+                                @Components.ColorSpan(color.Color)
+                                <span>@size.Name</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 flex-column">
+                                <span>@item.OrginalProductCost.ToPrice() ریال</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

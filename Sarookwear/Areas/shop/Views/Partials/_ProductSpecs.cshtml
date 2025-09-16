@@ -1,0 +1,92 @@
+﻿@model tblProduct
+
+@*@{ var specs = Model.tblProductCategory.CategorySpecs.Where(c => c.Published).OrderBy(c => c.DisplayOrder);
+
+        foreach (var items in specs)
+        {
+    <li>
+        <p><i class="fa fa-caret-left"></i> @items.Name</p>
+
+        @if (items.CategorySpecificationItems.Any())
+        {
+            items.Childrens.Add(items);
+        }
+
+        @foreach (var spec in items.Childrens.Where(c => c.Published && !c.Childrens.Any()).OrderBy(c => c.DisplayOrder))
+        {
+    <p>
+        @spec.Name
+    </p> var p = Model.ProductOptions.GroupBy(c => c.CategorySpecificationItem);
+
+    <ul>
+        @foreach (var item in p)
+        {
+    <li>@item.Key.Name</li>}
+    </ul>}
+
+    </li> } }*@
+<style>
+    .attr-container {
+        display: flex;
+        width: 100%;
+        background: #efefef73;
+        transition:all .5s;
+        -webkit-transition:all .5s;
+    }
+
+        .attr-container > li {
+            margin-left: 30px;
+            position: relative;
+            padding: 10px;
+        }
+
+    li.attr-holder:hover > .attr-container {
+        background-color: #ebebeb;
+    }
+
+    .attr-container > li span.attr-class {
+        background: #ddd;
+        width: 15px;
+        height: 15px;
+        position: absolute;
+        top: 14px;
+        left: -11px;
+    }
+
+    li.attr-holder {
+        display: flex;
+        align-items: center;
+    }
+
+    span.attr-title {
+        min-width: 150px;
+        background: #eee;
+        padding: 10px;
+        margin: 5px;
+    }
+</style>
+@helper getSpec()
+{var items = Model.ProductOptions.GroupBy(c => c.CategorySpecificationItem.CategorySpecification);
+    foreach (var item in items)
+    {
+<li class="attr-holder">
+    <span class="attr-title"> @item.Key.Name </span>
+    <ul class="attr-container">
+        @foreach (var attr in item.Key.CategorySpecificationItems)
+        {
+            var xx = Model.ProductOptions.Where(c => c.CategorySpecificationItemsId == attr.Id);
+            foreach (var p in xx)
+            {
+<li>
+    @p.CategorySpecificationItem.Name
+    @if (p.CategorySpecificationItem.CategorySpecification.Type == 3)
+    {
+<span class="attr-class" style="background-color:@p.CategorySpecificationItem.Color"></span>}
+</li>}
+                    }
+    </ul>
+</li>}
+}
+<ul>
+    @getSpec()
+</ul>

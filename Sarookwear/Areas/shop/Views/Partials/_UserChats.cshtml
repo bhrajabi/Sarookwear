@@ -1,0 +1,6 @@
+﻿@model IEnumerable<ChatLog>
+
+@foreach (var item in Model)
+{
+    <li>@item.Message <span>@item.Crd.ToString("hh:mm")</span></li>
+}

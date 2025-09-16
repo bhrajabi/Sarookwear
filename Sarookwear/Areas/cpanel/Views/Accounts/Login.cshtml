@@ -1,0 +1,72 @@
+﻿@using System.IO;
+
+@model Sarookwear.Models.ViewModels.LoginViewModel
+
+@{
+    ViewBag.Title = "ورود";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+
+    string[] filePaths = Directory.GetFiles(Server.MapPath("~/Content/Images/public/bg"));
+        Random r = new Random();
+        int i = r.Next(0, filePaths.Count() - 1);
+        string ext = Path.GetExtension(filePaths[i]);
+        if (ext == ".jpg" || ext == ".Jpg" || ext == ".png" || ext == ".JPG")
+        {
+            string file = "../../Content/Images/public/bg/" + Path.GetFileName(filePaths[i]);
+            <style>
+             body {
+                    background-image: url('@file');
+                      background-size:cover;
+                }
+            </style>
+        }
+}
+
+@if (Request.Browser.Type.Contains("InternetExplorer"))
+{
+    <style>
+      
+        #loginForm {
+            margin-top: 300px;
+            padding:15px;
+        }
+    </style>
+}
+
+<div class="row" id="login">
+    <div class="col-md-3 login">
+        <section id="loginForm">
+            <h4>داشبورد مدیریتی <small style="color: #ff9800;"><i>Ver: @_App.Version</i></small></h4>
+
+            @using (Html.BeginForm("Login", "Accounts", new { ReturnUrl = "cpanel" }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Email, new { @class = "col-md-4 control-label" })
+                    <div class="col-md-12">
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", dir = "ltr" })
+                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Password, new { @class = "col-md-4 control-label" })
+                    <div class="col-md-12">
+                        @Html.PasswordFor(m => m.Password, new { @class = "form-control", dir = "ltr" })
+                        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-12 col-md-offset-4 ">
+                        <input type="submit" value="ورود" class="btn btn-light" />
+                        @*<a href="/Accounts/forgot" class="pull-left" style="color:#fff;padding-left:15px;"> فراموشی رمز؟ </a>*@
+                    </div>
+                </div>
+            }
+        </section>
+    </div>
+</div>
+
+<p id="sokhan"></p>
+

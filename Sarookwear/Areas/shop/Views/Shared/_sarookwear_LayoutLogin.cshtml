@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <title>@ViewBag.Title تولیدی پوشاک ساروک</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <meta http-equiv="content-language" content="fa" />
+    <meta name="language" content="fa" />
+    <meta name="document-type" content="Public" />
+    <meta name="document-rating" content="General" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="resource-type" content="document" />
+    <meta property="place:location:latitude" content="35.715472" />
+    <meta property="place:location:longitude" content="51.418457" />
+    <meta property="business:contact_data:street_address" content="خیابان شریعتی - پایینتر از بهار شیراز - روبروی میثاق 5 - بن بست دوج - پلاک2 - تولیدی ساروک" />
+    <meta property="business:contact_data:locality" content="ایران" />
+    <meta property="business:contact_data:country_name" content="تهران" />
+    <meta property="business:contact_data:phone_number" content="0098-21-88838400" />
+    <meta property="business:contact_data:website" content="https://sarookwear.com" />
+    <meta property="business:contact_data:postal_code" content="15875-5995" />
+    <meta property="business:contact_data:email" content="info@sarookwear.com" />
+    <link href="https://sarookwear.com" rel="canonical" />
+    <meta name="keywords" content="@ViewBag.keywords">
+    <meta name="description" content="@ViewBag.description">
+    <meta name='copyright' content='تولیدی پوشاک ساروک'>
+    <meta name="author" content="Behnam Rajabi,bhrajabi@gmail.com,+989100912770" />
+    <meta name="robots" content="index, follow" />
+    <meta name='distribution' content='Global'>
+    <meta property="og:type" content="@ViewBag.type" />
+    <meta property="og:image" content="http://@Request.Url.Host@ViewBag.Image" />
+    <meta property="og:image:width" content="200" />
+    <meta property="og:image:height" content="200" />
+    <meta property="og:description" content="@ViewBag.description" />
+    <meta property="og:url" content="@Request.Url.AbsoluteUri" />
+    <meta property="og:site_name" content="تولیدی پوشاک ساروک" />
+    <meta property="og:product:availability" content="OOS" />
+    <meta property="og:title" content="@ViewBag.Title تولیدی پوشاک ساروک" />
+    <meta property="og:video" content="https://sarookwear.com/@ViewBag.Path">
+
+
+    <link href="~/Areas/shop/Content/css/style.css?id=11" rel="stylesheet" />
+    <link href="~/Areas/shop/Content/css/bootstrap.min.css?id=2" rel="stylesheet" />
+    <link href="~/Areas/shop/Content/css/flexslider.css" rel="stylesheet" />
+    <link href="~/Areas/shop/Content/css/fontawesome-pro.min.css" rel="stylesheet" />
+    <link href="~/Areas/shop/Content/css/menub.css" rel="stylesheet" />
+    <link href="~/Areas/shop/Content/css/bSlider.css?id=2" rel="stylesheet" />
+    <link href="~/Areas/shop/Content/slick/slick.css" rel="stylesheet" />
+    <link href="~/Areas/shop/Content/light-gallery/lightslider.min.css?id=2" rel="stylesheet" />
+    <link href="~/Areas/shop/Content/plugin/starRating/src/css/star-rating-svg.css" rel="stylesheet" />
+    <link href="~/Areas/shop/Content/plugin/toaster/toastr.min.css" rel="stylesheet" />
+    <link href="~/Content/assets/css/icofont.min.css" rel="stylesheet" />
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="msapplication-starturl" content="/shop">
+    <meta name="theme-color" content="#fff">
+    @RenderSection("styles", required: false)
+    <link rel="manifest" href="~/manifest.json">
+
+</head>
+<body class="rtl" style="display:none;">
+
+    <div class="w-container-fluid">
+        @RenderBody()
+    </div>
+
+
+    <script src="~/Areas/shop/Content/js/jquery-3.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"></script>
+    <script src="https://cdn.rtlcss.com/bootstrap/v4.2.1/js/bootstrap.min.js"></script>
+    <script src="~/Areas/shop/Content/js/Stracture.js"></script>
+    <script src="~/Areas/shop/Content/js/jquery.flexslider.js"></script>
+    <script src="~/Areas/shop/Content/js/jquery-ui.js"></script>
+    <script src="~/Areas/shop/Content/js/public.js"></script>
+    <script src="~/Areas/shop/Content/js/bslider.js"></script>
+    <script src="~/Areas/shop/Content/light-gallery/lightslider.js"></script>
+    <script src="~/Areas/shop/Content/plugin/starRating/src/jquery.star-rating-svg.js"></script>
+    <script src="~/Scripts/persianDatepicker.js"></script>
+    <script src="~/Areas/shop/Content/plugin/toaster/toastr.min.js"></script>
+    <script src="~/Areas/shop/Content/js/bootstrap-input-spinner.js"></script>
+    <link href="manifest.webmanifest" rel="manifest" />
+
+    @RenderSection("scripts", required: false)
+    <script src="~/index.js?id=3"></script>
+   
+    <script>
+        $(function () {
+            $('body').fadeIn(1000);
+        })
+
+    </script>
+</body>
+</html>

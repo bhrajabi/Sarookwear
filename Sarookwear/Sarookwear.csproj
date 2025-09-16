@@ -1,0 +1,2739 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{59729E0D-115F-461F-9814-07F20058489B}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Sarookwear</RootNamespace>
+    <AssemblyName>Sarookwear</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <TypeScriptToolsVersion>1.8</TypeScriptToolsVersion>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <FilesToIncludeForPublish>OnlyFilesToRunTheApp</FilesToIncludeForPublish>
+    <Prefer32Bit>false</Prefer32Bit>
+    <LangVersion>7.0</LangVersion>
+    <UseVSHostingProcess>true</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <LangVersion>7.0</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime">
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="CaptchaMvc, Version=2.5.0.0, Culture=neutral, PublicKeyToken=fe46ad421dd3b0e6, processorArchitecture=MSIL">
+      <HintPath>..\packages\CaptchaMvc.Mvc5.1.5.0\lib\net45-full\CaptchaMvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevTrends.MvcDonutCaching">
+      <HintPath>..\packages\MvcDonutCaching.1.3.0\lib\net40\DevTrends.MvcDonutCaching.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="GraphicsMagick.NET-AnyCPU">
+      <HintPath>..\packages\GraphicsMagick.NET-Q8-AnyCPU.1.3.26.1\lib\net40-client\GraphicsMagick.NET-AnyCPU.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="IPE.SmsIrClient, Version=1.0.0.1, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\IPE.SmsIr.NetFramework.1.0.2\lib\net451\IPE.SmsIrClient.dll</HintPath>
+    </Reference>
+    <Reference Include="Magick.NET-Q16-AnyCPU">
+      <HintPath>..\packages\Magick.NET-Q16-AnyCPU.7.14.0\lib\net40\Magick.NET-Q16-AnyCPU.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.3\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.3\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.3\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Features, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Features.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Features.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Build.Framework" />
+    <Reference Include="Microsoft.CSharp">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=8.0.0.1, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.8.0.1\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=8.0.0.1, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.8.0.1\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Primitives.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.2\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.2.2\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=4.1.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.4.1.1\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.3.0.1\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.3.0.1\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\CommonServiceLocator.1.3\lib\portable-net4+sl5+netcore45+wpa81+wp8\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="MVCVideo">
+      <HintPath>..\packages\MVC4.Video.2.0.0\lib\net40\MVCVideo.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="RazorGenerator.Mvc">
+      <HintPath>..\packages\RazorGenerator.Mvc.2.4.9\lib\net40\RazorGenerator.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="SmsIrRestful, Version=1.1.3.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\SmsIrRestful.1.1.3\lib\SmsIrRestful.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Base, Version=2020.2.3.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Behnam\Desktop\Dependencies\Dependencies\Stimulsoft.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Controls, Version=2020.2.3.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Behnam\Desktop\Dependencies\Dependencies\Stimulsoft.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Controls.Win, Version=2020.2.3.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Behnam\Desktop\Dependencies\Dependencies\Stimulsoft.Controls.Win.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report, Version=2020.2.3.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Behnam\Desktop\Dependencies\Dependencies\Stimulsoft.Report.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report.Design, Version=2020.2.3.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Behnam\Desktop\Dependencies\Dependencies\Stimulsoft.Report.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report.Mvc, Version=2020.2.3.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Behnam\Desktop\Dependencies\Dependencies\Stimulsoft.Report.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report.Web, Version=2020.2.3.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Behnam\Desktop\Dependencies\Dependencies\Stimulsoft.Report.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report.Win, Version=2020.2.3.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Behnam\Desktop\Dependencies\Dependencies\Stimulsoft.Report.Win.dll</HintPath>
+    </Reference>
+    <Reference Include="System">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Linq">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Caching">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.ServiceModel">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.4.5.0\lib\netstandard2.0\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.ApplicationServices">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.DynamicData">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Entity">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.Helpers.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.3\lib\net45\System.Web.Http.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.3\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.3.0\lib\net45\System.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Abstractions">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.3.0\lib\net45\System.Web.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Routing">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Configuration">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Services">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.EnterpriseServices">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebActivatorEx">
+      <HintPath>..\packages\WebActivatorEx.2.2.0\lib\net40\WebActivatorEx.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="WebGrease, Version=1.6.5135.21930, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="zxing">
+      <HintPath>..\..\simaran\MVCapp\MVCapp\bin\zxing.dll</HintPath>
+    </Reference>
+    <Reference Include="zxing.presentation">
+      <HintPath>..\..\simaran\MVCapp\MVCapp\bin\zxing.presentation.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="App_Start\InMemoryCache.cs" />
+    <Compile Include="App_Start\RazorGeneratorMvcStart.cs" />
+    <Compile Include="App_Start\ResourceWebViewPage.cs" />
+    <Compile Include="App_Start\RootRouteConstraint.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Areas\BPersianDate\BPersianDateAreaRegistration.cs" />
+    <Compile Include="Areas\BPersianDate\Controllers\BDateController.cs" />
+    <Compile Include="Areas\Captcha\CaptchaAreaRegistration.cs" />
+    <Compile Include="Areas\Captcha\Controllers\CaptchaController.cs" />
+    <Compile Include="Areas\Captcha\Interfaces\ICaptchaService.cs" />
+    <Compile Include="Areas\Captcha\Services\CaptchaService.cs" />
+    <Compile Include="Areas\cpanel\ChatSupportController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\AccountsController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\BaseController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\AdminController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\CategorySpecificationItemsController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\TestController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\SettingController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\ShippingController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\OrderStatusController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\DBController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\DiscountController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\FileManagerController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\GroupsController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\CategorySpecificationController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\OrderController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\ProductCommentController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\ProductDownloadController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\RoleController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\ProductsController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\SlideShowsController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\SMSController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\SysLogsController.cs" />
+    <Compile Include="Areas\cpanel\Controllers\UserLogsController.cs" />
+    <Compile Include="Areas\cpanel\cpanelAreaRegistration.cs" />
+    <Compile Include="Areas\cpanel\Models\ViewModel\AccountViewModel.cs" />
+    <Compile Include="Areas\cpanel\Models\ViewModel\DateViewModel.cs" />
+    <Compile Include="Areas\cpanel\Models\ViewModel\ExcelImport.cs" />
+    <Compile Include="Areas\cpanel\Models\ViewModel\Paging.cs" />
+    <Compile Include="Areas\cpanel\Models\ViewModel\PermissionsViewModel.cs" />
+    <Compile Include="Areas\cpanel\Models\ViewModel\ProductsSpecificationsViewModel.cs" />
+    <Compile Include="Areas\cpanel\Models\ViewModel\ProductViewModel.cs" />
+    <Compile Include="Areas\FManager\Controllers\FileManagerController.cs" />
+    <Compile Include="Areas\FManager\Models\Picture.cs" />
+    <Compile Include="Areas\FManager\Models\ViewModels\Directory.cs" />
+    <Compile Include="Areas\FManager\PAreaRegistration.cs" />
+    <Compile Include="Areas\FManager\Utility\CheckExtention.cs" />
+    <Compile Include="Areas\Mobile\Controllers\MAccountController.cs" />
+    <Compile Include="Areas\Mobile\Controllers\MBaseController.cs" />
+    <Compile Include="Areas\Mobile\Controllers\MCartController.cs" />
+    <Compile Include="Areas\Mobile\Controllers\MHomeController.cs" />
+    <Compile Include="Areas\Mobile\Controllers\MProductController.cs" />
+    <Compile Include="Areas\Mobile\DTO\UserDTO.cs" />
+    <Compile Include="Areas\Mobile\DTO\OrderDTO.cs" />
+    <Compile Include="Areas\Mobile\DTO\VerifyCodeRequestDTO.cs" />
+    <Compile Include="Areas\Mobile\DTO\VerifyCodeDTO.cs" />
+    <Compile Include="Areas\Mobile\DTO\RegisterDTO.cs" />
+    <Compile Include="Areas\Mobile\DTO\LoginDTO.cs" />
+    <Compile Include="Areas\Mobile\Interfaces\IOrderService.cs" />
+    <Compile Include="Areas\Mobile\Interfaces\IProductCategoryService.cs" />
+    <Compile Include="Areas\Mobile\Interfaces\IProductService.cs" />
+    <Compile Include="Areas\Mobile\Interfaces\IProductCommentService.cs" />
+    <Compile Include="Areas\Mobile\Interfaces\ICategorySpecService.cs" />
+    <Compile Include="Areas\Mobile\Interfaces\IShippingService.cs" />
+    <Compile Include="Areas\Mobile\Interfaces\ISettingService.cs" />
+    <Compile Include="Areas\Mobile\Interfaces\ICartService.cs" />
+    <Compile Include="Areas\Mobile\Interfaces\ISmsService.cs" />
+    <Compile Include="Areas\Mobile\Interfaces\IUserLogService.cs" />
+    <Compile Include="Areas\Mobile\Interfaces\IUserService.cs" />
+    <Compile Include="Areas\Mobile\Routes\MobileAreaRegistration.cs" />
+    <Compile Include="Areas\Mobile\Messages.cs" />
+    <Compile Include="Areas\Mobile\Services\OrderService.cs" />
+    <Compile Include="Areas\Mobile\Services\ProductCategoryService.cs" />
+    <Compile Include="Areas\Mobile\Services\ProductCommentService.cs" />
+    <Compile Include="Areas\Mobile\Services\CategorySpecService.cs" />
+    <Compile Include="Areas\Mobile\Services\ShippingService.cs" />
+    <Compile Include="Areas\Mobile\Services\SettingService .cs" />
+    <Compile Include="Areas\Mobile\Services\CartService.cs" />
+    <Compile Include="Areas\Mobile\Services\SmsService.cs" />
+    <Compile Include="Areas\Mobile\Services\SubmitPaymentResult.cs" />
+    <Compile Include="Areas\Mobile\Services\UserLogService.cs" />
+    <Compile Include="Areas\Mobile\Services\UserService.cs" />
+    <Compile Include="Areas\Mobile\Services\ProductService.cs" />
+    <Compile Include="Areas\Mobile\ViewModels\BmpResponse.cs" />
+    <Compile Include="Areas\Mobile\ViewModels\OrderView.cs" />
+    <Compile Include="Areas\Mobile\ViewModels\UserView.cs" />
+    <Compile Include="Areas\shop\Controllers\AccountController.cs" />
+    <Compile Include="Areas\shop\Controllers\BaseController.cs" />
+    <Compile Include="Areas\shop\Controllers\mainController.cs" />
+    <Compile Include="Areas\shop\Controllers\tempController.cs" />
+    <Compile Include="Areas\shop\shopAreaRegistration.cs" />
+    <Compile Include="Areas\_App.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Areas\shop\Controllers\cartController.cs" />
+    <Compile Include="Areas\shop\Controllers\productController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\Alert.cs" />
+    <Compile Include="Helpers\Attributes\LocalizationAttribute.cs" />
+    <Compile Include="Helpers\Attributes\SeoUrl.cs" />
+    <Compile Include="Helpers\Filters\AjaxOnlyAttribute.cs" />
+    <Compile Include="Helpers\Filters\ClaimsAuthorize.cs" />
+    <Compile Include="Helpers\Filters\LogAttribute.cs" />
+    <Compile Include="Helpers\HtmlHelpers\CKEditorHelpers.cs" />
+    <Compile Include="Helpers\HtmlHelpers\ImageHelper.cs" />
+    <Compile Include="Helpers\HtmlHelpers\PartialScriptsRender.cs" />
+    <Compile Include="Helpers\HtmlHelpers\UploadHelper.cs" />
+    <Compile Include="Helpers\LanguageHelper.cs" />
+    <Compile Include="Helpers\ProductRateHelper.cs" />
+    <Compile Include="Helpers\QRHelper.cs" />
+    <Compile Include="Helpers\SMS.cs" />
+    <Compile Include="Helpers\Utilities\Bred.cs" />
+    <Compile Include="Helpers\Utilities\Common.cs" />
+    <Compile Include="Helpers\Utilities\MailSender.cs" />
+    <Compile Include="Helpers\Utilities\MessageBox.cs" />
+    <Compile Include="Helpers\Utilities\TreeView.cs" />
+    <Compile Include="Helpers\Utilities\DateValidation.cs" />
+    <Compile Include="Helpers\Utilities\Utilty.cs" />
+    <Compile Include="Helpers\Utilities\ViewHelper.cs" />
+    <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="Models\DBModels\ApplicationUser.cs" />
+    <Compile Include="Models\DBModels\Cart.cs" />
+    <Compile Include="Models\DBModels\CartProductMapping.cs" />
+    <Compile Include="Models\DBModels\SysLog.cs" />
+    <Compile Include="Models\DBModels\UserInfoAddress.cs" />
+    <Compile Include="Models\DBModels\UserLog.cs" />
+    <Compile Include="Models\DBModels\SlideShow.cs" />
+    <Compile Include="Models\DBModels\City.cs" />
+    <Compile Include="Models\DBModels\Order.cs" />
+    <Compile Include="Models\DBModels\OrderItems.cs" />
+    <Compile Include="Models\DBModels\OrderStatus.cs" />
+    <Compile Include="Models\DBModels\ProductComment.cs" />
+    <Compile Include="Models\DBModels\ProductBell.cs" />
+    <Compile Include="Models\DBModels\ProductFavorite.cs" />
+    <Compile Include="Models\DBModels\SMSOutbox.cs" />
+    <Compile Include="Models\DBModels\StateProvince.cs" />
+    <Compile Include="Models\DBModels\Support\MessageInfo.cs" />
+    <Compile Include="Models\DBModels\Support\ChatConversation.cs" />
+    <Compile Include="Models\DBModels\Support\ChatUser.cs" />
+    <Compile Include="Models\DBModels\Support\UserInfo.cs" />
+    <Compile Include="Models\DBModels\TblUser.cs" />
+    <Compile Include="Models\DBModels\CategorySpec.cs" />
+    <Compile Include="Models\DBModels\DB.cs" />
+    <Compile Include="Models\DBModels\Discount.cs" />
+    <Compile Include="Models\DBModels\SMSPanel.cs" />
+    <Compile Include="Models\DBModels\sysdiagram.cs" />
+    <Compile Include="Models\DBModels\tblCompany.cs" />
+    <Compile Include="Models\DBModels\tblProduct.cs" />
+    <Compile Include="Models\DBModels\tblProductCategory.cs" />
+    <Compile Include="Models\DBModels\tblProductColor.cs" />
+    <Compile Include="Models\DBModels\tblProductDownload.cs" />
+    <Compile Include="Models\DBModels\tblProductLabel.cs" />
+    <Compile Include="Models\DBModels\tblProductModel.cs" />
+    <Compile Include="Models\DBModels\tblProductMoreImage.cs" />
+    <Compile Include="Models\DBModels\tblSetting.cs" />
+    <Compile Include="Models\DBModels\tblShippingMethod.cs" />
+    <Compile Include="Helpers\Utilities\exClass.cs" />
+    <Compile Include="Models\DBModels\PanelSidebar.cs" />
+    <Compile Include="Models\DBModels\UserPayment.cs" />
+    <Compile Include="Models\RssResult.cs" />
+    <Compile Include="Models\ViewModels\AccountViewModels.cs" />
+    <Compile Include="Models\ViewModels\Captcha.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service References\BPM\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\SMS\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\Zarinpal\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Startup.cs" />
+    <Compile Include="ViewModels\AccountViewModels.cs" />
+    <Compile Include="ViewModels\Admin\groupViewModel.cs" />
+    <Compile Include="ViewModels\Admin\Upload.cs" />
+    <Compile Include="ViewModels\DatePicker.cs" />
+    <Compile Include="ViewModels\Home\CartViewModel.cs" />
+    <Compile Include="ViewModels\Home\CompareViewModel.cs" />
+    <Compile Include="ViewModels\Home\FavoriteViewModel.cs" />
+    <Compile Include="ViewModels\Home\ShareViewModel.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="45.html" />
+    <Content Include="Areas\BPersianDate\Content\style.css" />
+    <Content Include="Areas\cpanel\Content\css\fonts\font-awesome\font-awesome.min.css" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-brands-400.eot" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-brands-400.svg" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-brands-400.ttf" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-brands-400.woff" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-brands-400.woff2" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-light-300.eot" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-light-300.svg" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-light-300.ttf" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-light-300.woff" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-light-300.woff2" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-regular-400.eot" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-regular-400.svg" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-regular-400.ttf" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-regular-400.woff" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-regular-400.woff2" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-solid-900.eot" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-solid-900.svg" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-solid-900.ttf" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-solid-900.woff" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-pro-5.1.1\fa-solid-900.woff2" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-webfont-v=4.2.0.svg" />
+    <Content Include="Areas\cpanel\Content\css\fonts\icofont.svg" />
+    <Content Include="Areas\cpanel\Content\css\rtl\bootstrap-tagsinput.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\bootstrap.min.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\bootstrap.rtl.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\color.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\colors.min.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\custom - Copy.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\custom.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\font-awesome.min.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\fontawesome-pro.min.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\icofont.min.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\jquery-ui.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\jquery.bootstrap-touchspin.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\media.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\multiselect.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\persian-datepicker.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\public.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\sb-admin-2.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\ssi-modal.css" />
+    <Content Include="Areas\cpanel\Content\css\rtl\StyleSheet1.css" />
+    <Content Include="Areas\cpanel\Content\ext\after-effects.png" />
+    <Content Include="Areas\cpanel\Content\ext\ai.png" />
+    <Content Include="Areas\cpanel\Content\ext\audition.png" />
+    <Content Include="Areas\cpanel\Content\ext\avi.png" />
+    <Content Include="Areas\cpanel\Content\ext\bridge.png" />
+    <Content Include="Areas\cpanel\Content\ext\cs.png" />
+    <Content Include="Areas\cpanel\Content\ext\css.png" />
+    <Content Include="Areas\cpanel\Content\ext\csv.png" />
+    <Content Include="Areas\cpanel\Content\ext\dbf.png" />
+    <Content Include="Areas\cpanel\Content\ext\doc.png" />
+    <Content Include="Areas\cpanel\Content\ext\dreamweaver.png" />
+    <Content Include="Areas\cpanel\Content\ext\dwg.png" />
+    <Content Include="Areas\cpanel\Content\ext\exe.png" />
+    <Content Include="Areas\cpanel\Content\ext\File.png" />
+    <Content Include="Areas\cpanel\Content\ext\fireworks.png" />
+    <Content Include="Areas\cpanel\Content\ext\fla.png" />
+    <Content Include="Areas\cpanel\Content\ext\flash.png" />
+    <Content Include="Areas\cpanel\Content\ext\Folder.png" />
+    <Content Include="Areas\cpanel\Content\ext\html.png" />
+    <Content Include="Areas\cpanel\Content\ext\illustrator.png" />
+    <Content Include="Areas\cpanel\Content\ext\indesign.png" />
+    <Content Include="Areas\cpanel\Content\ext\iso.png" />
+    <Content Include="Areas\cpanel\Content\ext\javascript.png" />
+    <Content Include="Areas\cpanel\Content\ext\jpg.png" />
+    <Content Include="Areas\cpanel\Content\ext\js.png" />
+    <Content Include="Areas\cpanel\Content\ext\json-file.png" />
+    <Content Include="Areas\cpanel\Content\ext\loading.gif" />
+    <Content Include="Areas\cpanel\Content\ext\mp3.png" />
+    <Content Include="Areas\cpanel\Content\ext\mp4.png" />
+    <Content Include="Areas\cpanel\Content\ext\pdf.png" />
+    <Content Include="Areas\cpanel\Content\ext\photoshop.png" />
+    <Content Include="Areas\cpanel\Content\ext\png.png" />
+    <Content Include="Areas\cpanel\Content\ext\ppt.png" />
+    <Content Include="Areas\cpanel\Content\ext\prelude.png" />
+    <Content Include="Areas\cpanel\Content\ext\premiere.png" />
+    <Content Include="Areas\cpanel\Content\ext\psd.png" />
+    <Content Include="Areas\cpanel\Content\ext\rtf.png" />
+    <Content Include="Areas\cpanel\Content\ext\search.png" />
+    <Content Include="Areas\cpanel\Content\ext\svg.png" />
+    <Content Include="Areas\cpanel\Content\ext\txt.png" />
+    <Content Include="Areas\cpanel\Content\ext\xls.png" />
+    <Content Include="Areas\cpanel\Content\ext\xml.png" />
+    <Content Include="Areas\cpanel\Content\ext\zip-1.png" />
+    <Content Include="Areas\cpanel\Content\ext\zip.png" />
+    <Content Include="Areas\cpanel\Content\Images\public\en.png" />
+    <Content Include="Areas\cpanel\Content\Images\public\header.png" />
+    <Content Include="Areas\cpanel\Content\Images\public\ir.png" />
+    <Content Include="Areas\cpanel\Content\Images\public\loading.gif" />
+    <Content Include="Areas\cpanel\Content\js\admin-paging.js" />
+    <Content Include="Areas\cpanel\Content\js\admin.common.js" />
+    <Content Include="Areas\cpanel\Content\js\bootstrap-touchspain\jquery.bootstrap-touchspin.js" />
+    <Content Include="Areas\cpanel\Content\js\bootstrap.min.js" />
+    <Content Include="Areas\cpanel\Content\js\bootstrap\bootstrap.min.js" />
+    <Content Include="Areas\cpanel\Content\js\bootstrap\dataTables.bootstrap.min.js" />
+    <Content Include="Areas\cpanel\Content\js\bundle.js" />
+    <Content Include="Areas\cpanel\Content\js\canvasjs.min.js" />
+    <Content Include="Areas\cpanel\Content\js\Chart.min.js" />
+    <Content Include="Areas\cpanel\Content\js\chart\Chart.min.js" />
+    <Content Include="Areas\cpanel\Content\js\utils.js" />
+    <Content Include="Areas\Mobile\Content\css\bootstrap.rtl.min.css" />
+    <Content Include="Areas\Mobile\Content\css\style.css" />
+    <Content Include="Areas\Mobile\Content\img\cats-close.png" />
+    <Content Include="Areas\Mobile\Content\img\cart.png" />
+    <Content Include="Areas\Mobile\Content\img\cats-open.png" />
+    <Content Include="Areas\Mobile\Content\img\edit-banner-23-27-49.jpg" />
+    <Content Include="Areas\Mobile\Content\img\icon.png" />
+    <Content Include="Areas\Mobile\Content\js\api\cart-api.js" />
+    <Content Include="Areas\Mobile\Content\js\api\captcha-api.js" />
+    <Content Include="Areas\Mobile\Content\js\api\account-api.js" />
+    <Content Include="Areas\Mobile\Content\js\api\api.js" />
+    <Content Include="Areas\Mobile\Content\js\bootstrap.min.js" />
+    <Content Include="Areas\Mobile\Content\js\main.js" />
+    <Content Include="Areas\Mobile\Content\js\notify.js" />
+    <Content Include="Areas\shop\Content\css\animate.css" />
+    <Content Include="Areas\shop\Content\css\mdb.min.css" />
+    <Content Include="Areas\shop\Content\css\w3.css" />
+    <Content Include="Areas\shop\Content\fonts\icofont.svg" />
+    <Content Include="Areas\shop\Content\fonts\ionicons.svg" />
+    <Content Include="Areas\shop\Content\images\11.jpg" />
+    <Content Include="Areas\shop\Content\images\bg.png" />
+    <Content Include="Areas\shop\Content\js\bootstrap.min.js" />
+    <Content Include="Areas\shop\Content\js\mdb.min.js" />
+    <Content Include="Areas\shop\Content\js\popper.min.js" />
+    <Content Include="Areas\shop\Content\slick\lazy-load-slick.css" />
+    <Content Include="Areas\shop\Content\css\icofont.min.css" />
+    <Content Include="bin\Sarookwear.dll" />
+    <Content Include="Content\assets\css\icofont.min.css" />
+    <Content Include="Content\fonts\icofont.svg" />
+    <Content Include="Content\site.css" />
+    <Content Include="DLL\Stimulsoft.Base.dll" />
+    <Content Include="DLL\Stimulsoft.Controls.dll" />
+    <Content Include="DLL\Stimulsoft.Controls.Win.dll" />
+    <Content Include="DLL\Stimulsoft.Report.Design.dll" />
+    <Content Include="DLL\Stimulsoft.Report.dll" />
+    <Content Include="DLL\Stimulsoft.Report.Mvc.dll" />
+    <Content Include="DLL\Stimulsoft.Report.Web.dll" />
+    <Content Include="DLL\Stimulsoft.Report.Win.dll" />
+    <Content Include="fonts\flexslider-icon.svg" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-brands-400.svg" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-light-300.svg" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-regular-400.svg" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-solid-900.svg" />
+    <Content Include="fonts\fontawesome-webfont.svg" />
+    <Content Include="fonts\ionicons.svg" />
+    <Content Include="fonts\IranianSans-reg.svg" />
+    <Content Include="fonts\Samim.svg" />
+    <Content Include="HtmlPage1.html" />
+    <Content Include="icons\icon144x144.png" />
+    <Content Include="Media\Categories\1-21-12-40.jpg" />
+    <Content Include="Media\Categories\2-21-12-40.jpg" />
+    <Content Include="Media\Categories\2.jpg" />
+    <Content Include="Media\Categories\3-21-12-40.jpg" />
+    <Content Include="Media\Categories\3.jpg" />
+    <Content Include="Media\Categories\3pack-collection_2160x-22-01-13.jpg" />
+    <Content Include="Media\Categories\4-21-12-40.jpg" />
+    <Content Include="Media\Categories\ladiestest-21-30-49.png" />
+    <Content Include="Media\e.jpg" />
+    <Content Include="Media\loadingAnimation.gif" />
+    <Content Include="Media\logo.png" />
+    <Content Include="Media\logo.svg" />
+    <Content Include="Media\products\05c74348-ff52-4beb-a172-9b46cd4c45ac.jpg" />
+    <Content Include="Media\products\0fb951dc9fe36ab2e1073ac01a3a1e75-21-19-23.jpg" />
+    <Content Include="Media\products\1-21-30-52.jpg" />
+    <Content Include="Media\products\228e0b4f-83c4-4a4a-90ad-92b5dd7a056b.jpg" />
+    <Content Include="Media\products\27406312-7971-4311-91ea-fe6eabc8caab.jpg" />
+    <Content Include="Media\products\294bbcec-f92c-4794-bb8e-c68e507a45b1.jpg" />
+    <Content Include="Media\products\5a63a4a1-8869-41be-bc6b-5ce7de7d0a7e.jpg" />
+    <Content Include="Media\products\61780e44-a1df-45eb-bdb4-08cf85b3b6b8.jpg" />
+    <Content Include="Media\products\6b39bf14-df4a-468b-9ef4-248642ef9423.jpg" />
+    <Content Include="Media\products\6e9e7f97-5205-4a21-b91b-a969a4f4ab14.jpg" />
+    <Content Include="Media\products\6f351c8b-1bf8-40e5-b59d-07a41c3e3a43.png" />
+    <Content Include="Media\products\7b83739e-cb78-4554-a2af-f98341710811.png" />
+    <Content Include="Media\products\81068db0-e2a3-4e3d-a347-c62e95971452.jpg" />
+    <Content Include="Media\products\93791420-5c33-4937-985e-bc4ef12e3dff.jpg" />
+    <Content Include="Media\products\95d13ddb-5124-4f9e-bb64-43ff7f243cfe.jpg" />
+    <Content Include="Media\products\bd17c895-d5e9-44eb-9f4e-82c6db010c5e.jpg" />
+    <Content Include="Media\products\bd6797e7-055e-4af9-982b-8bac88708c7a.jpg" />
+    <Content Include="Media\products\c3472827-9fda-4b98-9320-2260533ebb36.jpg" />
+    <Content Include="Media\products\c8cc3f21-eadf-4d81-af96-c81a70412b15.jpg" />
+    <Content Include="Media\products\c938f369-bfd4-4041-a1af-cad5f8d31f60.jpg" />
+    <Content Include="Media\products\cd23f5a2-bb82-4ae7-81bc-52bf2b7128f9.jpg" />
+    <Content Include="Media\products\e58781c2-c5a4-4507-917a-49a0c3e0faa8.jpg" />
+    <Content Include="Media\products\e9af061f-c1c3-49a1-b2a2-4f3633da5120.jpg" />
+    <Content Include="Media\products\e9f73d35-904e-4fa3-830f-1f2b17aea69f.jpg" />
+    <Content Include="Media\products\f58052e3-38d9-4be3-8c16-6f11e6a0e4da.jpg" />
+    <Content Include="Media\products\fe009ab6-2fa4-4be2-a3d8-8de2827cd227.jpg" />
+    <Content Include="Media\products\gj28efdviulpbrdb-21-19-20.jpg" />
+    <Content Include="Media\products\medium\05c74348-ff52-4beb-a172-9b46cd4c45ac.jpg" />
+    <Content Include="Media\products\medium\228e0b4f-83c4-4a4a-90ad-92b5dd7a056b.jpg" />
+    <Content Include="Media\products\medium\27406312-7971-4311-91ea-fe6eabc8caab.jpg" />
+    <Content Include="Media\products\medium\294bbcec-f92c-4794-bb8e-c68e507a45b1.jpg" />
+    <Content Include="Media\products\medium\5a63a4a1-8869-41be-bc6b-5ce7de7d0a7e.jpg" />
+    <Content Include="Media\products\medium\61780e44-a1df-45eb-bdb4-08cf85b3b6b8.jpg" />
+    <Content Include="Media\products\medium\6b39bf14-df4a-468b-9ef4-248642ef9423.jpg" />
+    <Content Include="Media\products\medium\6e9e7f97-5205-4a21-b91b-a969a4f4ab14.jpg" />
+    <Content Include="Media\products\medium\6f351c8b-1bf8-40e5-b59d-07a41c3e3a43.png" />
+    <Content Include="Media\products\medium\7b83739e-cb78-4554-a2af-f98341710811.png" />
+    <Content Include="Media\products\medium\81068db0-e2a3-4e3d-a347-c62e95971452.jpg" />
+    <Content Include="Media\products\medium\93791420-5c33-4937-985e-bc4ef12e3dff.jpg" />
+    <Content Include="Media\products\medium\95d13ddb-5124-4f9e-bb64-43ff7f243cfe.jpg" />
+    <Content Include="Media\products\medium\bd17c895-d5e9-44eb-9f4e-82c6db010c5e.jpg" />
+    <Content Include="Media\products\medium\bd6797e7-055e-4af9-982b-8bac88708c7a.jpg" />
+    <Content Include="Media\products\medium\c3472827-9fda-4b98-9320-2260533ebb36.jpg" />
+    <Content Include="Media\products\medium\c8cc3f21-eadf-4d81-af96-c81a70412b15.jpg" />
+    <Content Include="Media\products\medium\c938f369-bfd4-4041-a1af-cad5f8d31f60.jpg" />
+    <Content Include="Media\products\medium\cd23f5a2-bb82-4ae7-81bc-52bf2b7128f9.jpg" />
+    <Content Include="Media\products\medium\e58781c2-c5a4-4507-917a-49a0c3e0faa8.jpg" />
+    <Content Include="Media\products\medium\e9af061f-c1c3-49a1-b2a2-4f3633da5120.jpg" />
+    <Content Include="Media\products\medium\e9f73d35-904e-4fa3-830f-1f2b17aea69f.jpg" />
+    <Content Include="Media\products\medium\f58052e3-38d9-4be3-8c16-6f11e6a0e4da.jpg" />
+    <Content Include="Media\products\medium\fe009ab6-2fa4-4be2-a3d8-8de2827cd227.jpg" />
+    <Content Include="Media\products\saya-suite-womens-pants-code-1295-6-21-19-15.jpg" />
+    <Content Include="Media\products\Thumbnil\05c74348-ff52-4beb-a172-9b46cd4c45ac.jpg" />
+    <Content Include="Media\products\Thumbnil\228e0b4f-83c4-4a4a-90ad-92b5dd7a056b.jpg" />
+    <Content Include="Media\products\Thumbnil\27406312-7971-4311-91ea-fe6eabc8caab.jpg" />
+    <Content Include="Media\products\Thumbnil\294bbcec-f92c-4794-bb8e-c68e507a45b1.jpg" />
+    <Content Include="Media\products\Thumbnil\5a63a4a1-8869-41be-bc6b-5ce7de7d0a7e.jpg" />
+    <Content Include="Media\products\Thumbnil\61780e44-a1df-45eb-bdb4-08cf85b3b6b8.jpg" />
+    <Content Include="Media\products\Thumbnil\6b39bf14-df4a-468b-9ef4-248642ef9423.jpg" />
+    <Content Include="Media\products\Thumbnil\6e9e7f97-5205-4a21-b91b-a969a4f4ab14.jpg" />
+    <Content Include="Media\products\Thumbnil\6f351c8b-1bf8-40e5-b59d-07a41c3e3a43.png" />
+    <Content Include="Media\products\Thumbnil\7b83739e-cb78-4554-a2af-f98341710811.png" />
+    <Content Include="Media\products\Thumbnil\81068db0-e2a3-4e3d-a347-c62e95971452.jpg" />
+    <Content Include="Media\products\Thumbnil\93791420-5c33-4937-985e-bc4ef12e3dff.jpg" />
+    <Content Include="Media\products\Thumbnil\95d13ddb-5124-4f9e-bb64-43ff7f243cfe.jpg" />
+    <Content Include="Media\products\Thumbnil\bd17c895-d5e9-44eb-9f4e-82c6db010c5e.jpg" />
+    <Content Include="Media\products\Thumbnil\bd6797e7-055e-4af9-982b-8bac88708c7a.jpg" />
+    <Content Include="Media\products\Thumbnil\c3472827-9fda-4b98-9320-2260533ebb36.jpg" />
+    <Content Include="Media\products\Thumbnil\c8cc3f21-eadf-4d81-af96-c81a70412b15.jpg" />
+    <Content Include="Media\products\Thumbnil\c938f369-bfd4-4041-a1af-cad5f8d31f60.jpg" />
+    <Content Include="Media\products\Thumbnil\cd23f5a2-bb82-4ae7-81bc-52bf2b7128f9.jpg" />
+    <Content Include="Media\products\Thumbnil\e58781c2-c5a4-4507-917a-49a0c3e0faa8.jpg" />
+    <Content Include="Media\products\Thumbnil\e9af061f-c1c3-49a1-b2a2-4f3633da5120.jpg" />
+    <Content Include="Media\products\Thumbnil\e9f73d35-904e-4fa3-830f-1f2b17aea69f.jpg" />
+    <Content Include="Media\products\Thumbnil\f58052e3-38d9-4be3-8c16-6f11e6a0e4da.jpg" />
+    <Content Include="Media\products\Thumbnil\fe009ab6-2fa4-4be2-a3d8-8de2827cd227.jpg" />
+    <Content Include="Media\products\untitled-1-28-21-19-19.jpg" />
+    <Content Include="Media\public\404.jpg" />
+    <Content Include="Media\public\500.jpg" />
+    <Content Include="Media\public\bargh.jpg" />
+    <Content Include="Media\public\bg.jpg" />
+    <Content Include="Media\public\chat-bg.jpg" />
+    <Content Include="Media\public\chat-bg2.jpg" />
+    <Content Include="Media\public\colorful_greeting_card_for_ramadan_holiday_6821453\6.jpg" />
+    <Content Include="Media\public\colorful_greeting_card_for_ramadan_holiday_6821453\7.jpg" />
+    <Content Include="Media\public\colorful_greeting_card_for_ramadan_holiday_6821453\preview.jpg" />
+    <Content Include="Media\public\file.png" />
+    <Content Include="Media\public\images.png" />
+    <Content Include="Media\public\no.png" />
+    <Content Include="Media\public\yes.png" />
+    <Content Include="Scripts\bootstrap.rtl.min.js" />
+    <Content Include="Scripts\chatSupport.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\adapters\jquery.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\build-config.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\ckeditor.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\config.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\contents.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\af.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\ar.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\bg.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\bn.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\bs.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\ca.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\cs.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\cy.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\da.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\de.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\el.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\en-au.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\en-ca.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\en-gb.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\en.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\eo.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\es.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\et.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\eu.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\fa.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\fi.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\fo.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\fr-ca.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\fr.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\gl.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\gu.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\he.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\hi.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\hr.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\hu.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\id.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\is.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\it.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\ja.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\ka.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\km.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\ko.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\ku.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\lt.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\lv.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\mk.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\mn.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\ms.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\nb.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\nl.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\no.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\pl.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\pt-br.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\pt.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\ro.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\ru.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\si.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\sk.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\sl.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\sq.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\sr-latn.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\sr.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\sv.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\th.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\tr.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\tt.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\ug.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\uk.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\vi.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\zh-cn.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\lang\zh.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\a11yhelp.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\af.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\ar.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\bg.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\ca.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\cs.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\cy.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\da.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\de.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\el.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\en-gb.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\en.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\eo.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\es.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\et.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\eu.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\fa.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\fi.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\fo.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\fr-ca.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\fr.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\gl.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\gu.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\he.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\hi.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\hr.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\hu.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\id.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\it.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\ja.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\km.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\ko.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\ku.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\lt.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\lv.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\mk.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\mn.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\nb.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\nl.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\no.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\pl.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\pt-br.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\pt.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\ro.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\ru.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\si.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\sk.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\sl.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\sq.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\sr-latn.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\sr.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\sv.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\th.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\tr.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\tt.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\ug.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\uk.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\vi.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\zh-cn.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\zh.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\a11yhelp\dialogs\lang\_translationstatus.txt" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\about\dialogs\about.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\about\dialogs\hidpi\logo_ckeditor.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\about\dialogs\logo_ckeditor.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\clipboard\dialogs\paste.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\colordialog\dialogs\colordialog.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\custimage\dialogs\custimage.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\custimage\dialogs\dialogtest.html" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\custimage\dialogs\myblog.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\custimage\icons\custimage.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\custimage\icons\hidpi\image.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\custimage\images\noimage.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\custimage\plugin.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\dialog\dialogDefinition.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\div\dialogs\div.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\find\dialogs\find.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\flash\dialogs\flash.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\flash\images\placeholder.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\forms\dialogs\button.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\forms\dialogs\checkbox.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\forms\dialogs\form.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\forms\dialogs\hiddenfield.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\forms\dialogs\radio.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\forms\dialogs\select.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\forms\dialogs\textarea.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\forms\dialogs\textfield.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\forms\images\hiddenfield.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\icons.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\icons_hidpi.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\iframe\dialogs\iframe.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\iframe\images\placeholder.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\imagebrowser\browser\browser.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\imagebrowser\browser\browser.html" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\imagebrowser\browser\browser.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\imagebrowser\browser\jquery-1.9.1.min.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\imagebrowser\LICENSE.txt" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\imagebrowser\plugin.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\image\dialogs\image.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\image\images\noimage.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\link\dialogs\anchor.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\link\dialogs\link.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\link\images\anchor.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\link\images\hidpi\anchor.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\liststyle\dialogs\liststyle.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\magicline\images\hidpi\icon-rtl.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\magicline\images\hidpi\icon.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\magicline\images\icon-rtl.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\magicline\images\icon.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\pagebreak\images\pagebreak.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\pastefromword\filter\default.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\preview\preview.html" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\scayt\dialogs\options.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\scayt\dialogs\toolbar.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\showblocks\images\block_address.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\showblocks\images\block_blockquote.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\showblocks\images\block_div.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\showblocks\images\block_h1.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\showblocks\images\block_h2.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\showblocks\images\block_h3.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\showblocks\images\block_h4.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\showblocks\images\block_h5.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\showblocks\images\block_h6.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\showblocks\images\block_p.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\showblocks\images\block_pre.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\dialogs\smiley.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\angel_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\angel_smile.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\angry_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\angry_smile.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\broken_heart.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\broken_heart.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\confused_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\confused_smile.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\cry_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\cry_smile.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\devil_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\devil_smile.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\embaressed_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\embarrassed_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\embarrassed_smile.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\envelope.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\envelope.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\heart.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\heart.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\kiss.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\kiss.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\lightbulb.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\lightbulb.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\omg_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\omg_smile.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\regular_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\regular_smile.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\sad_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\sad_smile.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\shades_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\shades_smile.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\teeth_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\teeth_smile.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\thumbs_down.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\thumbs_down.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\thumbs_up.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\thumbs_up.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\tongue_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\tongue_smile.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\tounge_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\whatchutalkingabout_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\whatchutalkingabout_smile.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\wink_smile.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\smiley\images\wink_smile.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\af.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\ar.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\bg.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\ca.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\cs.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\cy.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\da.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\de.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\el.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\en-gb.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\en.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\eo.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\es.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\et.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\eu.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\fa.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\fi.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\fr-ca.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\fr.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\gl.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\he.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\hr.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\hu.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\id.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\it.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\ja.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\km.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\ko.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\ku.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\lt.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\lv.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\nb.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\nl.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\no.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\pl.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\pt-br.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\pt.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\ru.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\si.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\sk.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\sl.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\sq.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\sv.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\th.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\tr.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\tt.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\ug.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\uk.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\vi.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\zh-cn.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\zh.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\lang\_translationstatus.txt" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\specialchar\dialogs\specialchar.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\tabletools\dialogs\tableCell.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\table\dialogs\table.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\templates\dialogs\templates.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\templates\dialogs\templates.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\templates\templates\default.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\templates\templates\images\template1.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\templates\templates\images\template2.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\templates\templates\images\template3.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\wsc\dialogs\ciframe.html" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\wsc\dialogs\tmpFrameset.html" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\wsc\dialogs\wsc.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\wsc\dialogs\wsc.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\wsc\dialogs\wsc_ie.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\dialog.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\dialog_ie.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\dialog_ie7.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\dialog_ie8.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\dialog_iequirks.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\editor.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\editor_ie.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\editor_ie7.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\editor_ie8.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\editor_iequirks.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\icons.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\icons_hidpi.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\images\dialog_sides.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\images\dialog_sides.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\images\dialog_sides_rtl.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\images\mini.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\images\spinner.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\images\sprites.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\images\sprites_ie6.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\images\toolbar_start.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\skin.js" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\dialog.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\dialog_ie.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\dialog_ie7.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\dialog_ie8.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\dialog_iequirks.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\editor.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\editor_gecko.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\editor_ie.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\editor_ie7.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\editor_ie8.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\editor_iequirks.css" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\icons.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\icons_hidpi.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\images\arrow.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\images\close.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\images\hidpi\close.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\images\hidpi\lock-open.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\images\hidpi\lock.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\images\hidpi\refresh.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\images\lock-open.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\images\lock.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\images\refresh.png" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\images\spinner.gif" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\styles.js" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\css\colorpicker.css" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\css\layout.css" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\blank.gif" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\colorpicker_background.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\colorpicker_hex.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\colorpicker_hsb_b.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\colorpicker_hsb_h.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\colorpicker_hsb_s.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\colorpicker_indic.gif" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\colorpicker_overlay.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\colorpicker_rgb_b.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\colorpicker_rgb_g.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\colorpicker_rgb_r.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\colorpicker_select.gif" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\colorpicker_submit.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\custom_background.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\custom_hex.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\custom_hsb_b.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\custom_hsb_h.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\custom_hsb_s.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\custom_indic.gif" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\custom_rgb_b.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\custom_rgb_g.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\custom_rgb_r.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\custom_submit.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\select.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\select2.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\slider.png" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\index.html" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\js\colorpicker.js" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\js\eye.js" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\js\jquery.js" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\js\layout.js" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\js\utils.js" />
+    <Content Include="Areas\cpanel\Content\js\excelExportJs.js" />
+    <Content Include="Areas\cpanel\Content\js\flot\excanvas.min.js" />
+    <Content Include="Areas\cpanel\Content\js\flot\jquery.flot.js" />
+    <Content Include="Areas\cpanel\Content\js\flot\jquery.flot.pie.js" />
+    <Content Include="Areas\cpanel\Content\js\flot\jquery.flot.resize.js" />
+    <Content Include="Areas\cpanel\Content\js\flot\jquery.flot.time.js" />
+    <Content Include="Areas\cpanel\Content\js\flot\jquery.flot.tooltip.min.js" />
+    <Content Include="Areas\cpanel\Content\js\jquery-1.11.0.js" />
+    <Content Include="Areas\cpanel\Content\js\jquery-ui.js" />
+    <Content Include="Areas\cpanel\Content\js\jquery\jquery.dataTables.min.js" />
+    <Content Include="Areas\cpanel\Content\js\jquery\jquery.min.js" />
+    <Content Include="Areas\cpanel\Content\js\JsBarcode.all.min.js" />
+    <Content Include="Areas\cpanel\Content\js\metisMenu\metisMenu.min.js" />
+    <Content Include="Areas\cpanel\Content\js\morris\morris.min.js" />
+    <Content Include="Areas\cpanel\Content\js\multiselect.min.js" />
+    <Content Include="Areas\cpanel\Content\js\persian-date\jalali.js" />
+    <Content Include="Areas\cpanel\Content\js\persian-date\persian-date.js" />
+    <Content Include="Areas\cpanel\Content\js\persian-date\persian-datepicker.js" />
+    <Content Include="Areas\cpanel\Content\js\popupWindow.js" />
+    <Content Include="Areas\cpanel\Content\js\raphael\raphael.min.js" />
+    <Content Include="Areas\cpanel\Content\js\sb-admin-2.js" />
+    <Content Include="Areas\cpanel\Content\js\ssi-modal\js\ssi-modal.js" />
+    <Content Include="Areas\cpanel\Content\js\TagsInput\bootstrap-tagsinput.js" />
+    <Content Include="Areas\cpanel\Content\js\TagsInput\bootstrap-tagsinput.min.js" />
+    <Content Include="Areas\FManager\Content\css\font-awesome.min.css" />
+    <Content Include="Areas\FManager\Content\css\public.css" />
+    <Content Include="Areas\FManager\Content\ext\after-effects.png" />
+    <Content Include="Areas\FManager\Content\ext\ai.png" />
+    <Content Include="Areas\FManager\Content\ext\audition.png" />
+    <Content Include="Areas\FManager\Content\ext\avi.png" />
+    <Content Include="Areas\FManager\Content\ext\bridge.png" />
+    <Content Include="Areas\FManager\Content\ext\cs.png" />
+    <Content Include="Areas\FManager\Content\ext\css.png" />
+    <Content Include="Areas\FManager\Content\ext\csv.png" />
+    <Content Include="Areas\FManager\Content\ext\dbf.png" />
+    <Content Include="Areas\FManager\Content\ext\doc.png" />
+    <Content Include="Areas\FManager\Content\ext\dreamweaver.png" />
+    <Content Include="Areas\FManager\Content\ext\dwg.png" />
+    <Content Include="Areas\FManager\Content\ext\exe.png" />
+    <Content Include="Areas\FManager\Content\ext\File.png" />
+    <Content Include="Areas\FManager\Content\ext\fireworks.png" />
+    <Content Include="Areas\FManager\Content\ext\fla.png" />
+    <Content Include="Areas\FManager\Content\ext\flash.png" />
+    <Content Include="Areas\FManager\Content\ext\Folder.png" />
+    <Content Include="Areas\FManager\Content\ext\html.png" />
+    <Content Include="Areas\FManager\Content\ext\illustrator.png" />
+    <Content Include="Areas\FManager\Content\ext\indesign.png" />
+    <Content Include="Areas\FManager\Content\ext\iso.png" />
+    <Content Include="Areas\FManager\Content\ext\javascript.png" />
+    <Content Include="Areas\FManager\Content\ext\jpg.png" />
+    <Content Include="Areas\FManager\Content\ext\js.png" />
+    <Content Include="Areas\FManager\Content\ext\json-file.png" />
+    <Content Include="Areas\FManager\Content\ext\loading.gif" />
+    <Content Include="Areas\FManager\Content\ext\mp3.png" />
+    <Content Include="Areas\FManager\Content\ext\mp4.png" />
+    <Content Include="Areas\FManager\Content\ext\pdf.png" />
+    <Content Include="Areas\FManager\Content\ext\photoshop.png" />
+    <Content Include="Areas\FManager\Content\ext\png.png" />
+    <Content Include="Areas\FManager\Content\ext\ppt.png" />
+    <Content Include="Areas\FManager\Content\ext\prelude.png" />
+    <Content Include="Areas\FManager\Content\ext\premiere.png" />
+    <Content Include="Areas\FManager\Content\ext\psd.png" />
+    <Content Include="Areas\FManager\Content\ext\rtf.png" />
+    <Content Include="Areas\FManager\Content\ext\search.png" />
+    <Content Include="Areas\FManager\Content\ext\svg.png" />
+    <Content Include="Areas\FManager\Content\ext\txt.png" />
+    <Content Include="Areas\FManager\Content\ext\xls.png" />
+    <Content Include="Areas\FManager\Content\ext\xml.png" />
+    <Content Include="Areas\FManager\Content\ext\zip-1.png" />
+    <Content Include="Areas\FManager\Content\ext\zip.png" />
+    <Content Include="Areas\FManager\Content\fonts\fontawesome-webfont-v=4.2.0.svg" />
+    <Content Include="Areas\FManager\Content\fonts\fontawesome-webfont.svg" />
+    <Content Include="Areas\FManager\Content\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Areas\FManager\Content\js\bootstrap.min.js" />
+    <Content Include="Areas\FManager\Content\js\jquery-2.1.4.min.js" />
+    <Content Include="Areas\shop\Content\css\ion.rangeSlider.min.css" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-brands-400.svg" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-light-300.svg" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-regular-400.svg" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-solid-900.svg" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-webfont.svg" />
+    <Content Include="Areas\shop\Content\images\aparat.svg" />
+    <Content Include="Areas\shop\Content\images\SlideShow\cctv.jpg" />
+    <Content Include="Areas\shop\Content\images\SlideShow\darb.jpg" />
+    <Content Include="Areas\shop\Content\images\SlideShow\home.jpg" />
+    <Content Include="Areas\shop\Content\images\SlideShow\iphone.jpg" />
+    <Content Include="Areas\shop\Content\images\SlideShow\light.jpg" />
+    <Content Include="Areas\shop\Content\images\SlideShow\yalda.jpg" />
+    <Content Include="Areas\shop\Content\js\bootstrap-input-spinner.js" />
+    <Content Include="Areas\shop\Content\js\ion.rangeSlider.min.js" />
+    <Content Include="Areas\shop\Content\js\jquery.qrcode.min.js" />
+    <Content Include="Areas\shop\Content\js\qrcode.js" />
+    <Content Include="Areas\shop\Content\js\Stracture.js" />
+    <Content Include="Areas\shop\Content\noti\1.ogg" />
+    <Content Include="Areas\shop\Content\noti\notify.mp3" />
+    <Content Include="Areas\shop\Content\noti\notify.ogg" />
+    <Content Include="Areas\shop\Content\noti\notify.wav" />
+    <Content Include="Areas\shop\Content\plugin\starRating\src\css\star-rating-svg.css" />
+    <Content Include="Areas\shop\Content\plugin\starRating\src\jquery.star-rating-svg.js" />
+    <Content Include="Areas\shop\Content\plugin\toaster\toastr.min.css" />
+    <Content Include="Areas\shop\Content\plugin\toaster\toastr.min.js" />
+    <Content Include="Areas\shop\Content\css\bootstrap.css" />
+    <Content Include="Areas\shop\Content\css\bootstrap.min.css" />
+    <Content Include="Areas\shop\Content\css\bslide.css" />
+    <Content Include="Areas\shop\Content\css\bSlider.css" />
+    <Content Include="Areas\shop\Content\css\flexslider.css" />
+    <Content Include="Areas\shop\Content\css\font-awesome.min.css" />
+    <Content Include="Areas\shop\Content\css\fontawesome-pro.min.css" />
+    <Content Include="Areas\shop\Content\fonts\yekan-font\Yekan.svg" />
+    <Content Include="Areas\shop\Content\css\menub.css" />
+    <Content Include="Areas\shop\Content\css\pages_media\temp.css" />
+    <Content Include="Areas\shop\Content\css\pages_media\product.info.css" />
+    <Content Include="Areas\shop\Content\css\style.css" />
+    <Content Include="Areas\shop\Content\header.html" />
+    <Content Include="Areas\shop\Content\images\1000002520.jpg" />
+    <Content Include="Areas\shop\Content\images\1000002541.jpg" />
+    <Content Include="Areas\shop\Content\images\1000002545.jpg" />
+    <Content Include="Areas\shop\Content\images\1000002553.jpg" />
+    <Content Include="Areas\shop\Content\images\1000002557.jpg" />
+    <Content Include="Areas\shop\Content\images\100000256.jpg" />
+    <Content Include="Areas\shop\Content\images\1000002584.jpg" />
+    <Content Include="Areas\shop\Content\images\12555550.jpg" />
+    <Content Include="Areas\shop\Content\images\1636.png" />
+    <Content Include="Areas\shop\Content\images\1637.png" />
+    <Content Include="Areas\shop\Content\images\1638.png" />
+    <Content Include="Areas\shop\Content\images\1639.png" />
+    <Content Include="Areas\shop\Content\images\1640.png" />
+    <Content Include="Areas\shop\Content\images\1641.png" />
+    <Content Include="Areas\shop\Content\images\1643.png" />
+    <Content Include="Areas\shop\Content\images\1903438.jpg" />
+    <Content Include="Areas\shop\Content\images\2196691.jpg" />
+    <Content Include="Areas\shop\Content\images\2310961.jpg" />
+    <Content Include="Areas\shop\Content\images\3694075.jpg" />
+    <Content Include="Areas\shop\Content\images\6065.png" />
+    <Content Include="Areas\shop\Content\images\baner\home_appliences.jpg" />
+    <Content Include="Areas\shop\Content\images\baner\video_door_phone.jpg" />
+    <Content Include="Areas\shop\Content\images\facebook4.png" />
+    <Content Include="Areas\shop\Content\images\1641.jpg" />
+    <Content Include="Areas\shop\Content\images\hemayat-.jpg" />
+    <Content Include="Areas\shop\Content\images\home appliances-.jpg" />
+    <Content Include="Areas\shop\Content\images\logo.png" />
+    <Content Include="Areas\shop\Content\images\logo.svg" />
+    <Content Include="Areas\shop\Content\images\oppo-mobile-500x500.jpg" />
+    <Content Include="Areas\shop\Content\images\slide1.jpg" />
+    <Content Include="Areas\shop\Content\images\slide2.jpg" />
+    <Content Include="Areas\shop\Content\images\slide3.jpg" />
+    <Content Include="Areas\shop\Content\images\slide4.jpg" />
+    <Content Include="Areas\shop\Content\images\خانه هوشمند.jpg" />
+    <Content Include="Areas\shop\Content\images\درب اتوماتیک.jpg" />
+    <Content Include="Areas\shop\Content\images\دربازکن صوتی و تصویری.jpg" />
+    <Content Include="Areas\shop\Content\images\روشنایی.jpg" />
+    <Content Include="Areas\shop\Content\images\سیستم حفاظتی .jpg" />
+    <Content Include="Areas\shop\Content\images\قفل دیجیتال.jpg" />
+    <Content Include="Areas\shop\Content\images\لوازم خانگی.jpg" />
+    <Content Include="Areas\shop\Content\js\bslide.js" />
+    <Content Include="Areas\shop\Content\js\bslider.js" />
+    <Content Include="Areas\shop\Content\js\jquery-3.0.0.min.js" />
+    <Content Include="Areas\shop\Content\js\jquery-ui.js" />
+    <Content Include="Areas\shop\Content\js\jquery.flexslider.js" />
+    <Content Include="Areas\shop\Content\js\public.js" />
+    <Content Include="Areas\shop\Content\light-gallery\img\controls.png" />
+    <Content Include="Areas\shop\Content\light-gallery\lightslider.js" />
+    <Content Include="Areas\shop\Content\light-gallery\lightslider.min.css" />
+    <Content Include="Areas\shop\Content\slick\ajax-loader.gif" />
+    <Content Include="Areas\shop\Content\slick\download.jpg" />
+    <Content Include="Areas\shop\Content\slick\slick-theme.css" />
+    <Content Include="Areas\shop\Content\slick\slick.css" />
+    <Content Include="Areas\shop\Content\slick\slick.js" />
+    <Content Include="error.html" />
+    <Content Include="icons\icon48x48.png" />
+    <Content Include="icons\icon64x64.png" />
+    <Content Include="icons\icon72x72.png" />
+    <Content Include="icons\icon96x96.png" />
+    <Content Include="index.js" />
+    <Content Include="Migrations\City.sql" />
+    <Content Include="Migrations\StateProvince.sql" />
+    <Content Include="Scripts\admin.common.js" />
+    <Content Include="Scripts\AjaxForm\jquery.form.js" />
+    <Content Include="Scripts\AjaxForm\jquery.form.min.js" />
+    <Content Include="Scripts\AutoNumeric\autoNumeric.js" />
+    <Content Include="Scripts\AutoNumeric\autoNumeric.min.js" />
+    <Content Include="Scripts\AutoNumeric\jquery-price.js" />
+    <Content Include="Scripts\bootstrap-slider.js" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\Chart.js" />
+    <Content Include="Scripts\CkEditor\adapters\jquery.js" />
+    <Content Include="Scripts\CkEditor\build-config.js" />
+    <Content Include="Scripts\CkEditor\ckeditor.js" />
+    <Content Include="Scripts\CkEditor\config.js" />
+    <Content Include="Scripts\CkEditor\contents.css" />
+    <Content Include="Scripts\CkEditor\lang\af.js" />
+    <Content Include="Scripts\CkEditor\lang\ar.js" />
+    <Content Include="Scripts\CkEditor\lang\bg.js" />
+    <Content Include="Scripts\CkEditor\lang\bn.js" />
+    <Content Include="Scripts\CkEditor\lang\bs.js" />
+    <Content Include="Scripts\CkEditor\lang\ca.js" />
+    <Content Include="Scripts\CkEditor\lang\cs.js" />
+    <Content Include="Scripts\CkEditor\lang\cy.js" />
+    <Content Include="Scripts\CkEditor\lang\da.js" />
+    <Content Include="Scripts\CkEditor\lang\de.js" />
+    <Content Include="Scripts\CkEditor\lang\el.js" />
+    <Content Include="Scripts\CkEditor\lang\en-au.js" />
+    <Content Include="Scripts\CkEditor\lang\en-ca.js" />
+    <Content Include="Scripts\CkEditor\lang\en-gb.js" />
+    <Content Include="Scripts\CkEditor\lang\en.js" />
+    <Content Include="Scripts\CkEditor\lang\eo.js" />
+    <Content Include="Scripts\CkEditor\lang\es.js" />
+    <Content Include="Scripts\CkEditor\lang\et.js" />
+    <Content Include="Scripts\CkEditor\lang\eu.js" />
+    <Content Include="Scripts\CkEditor\lang\fa.js" />
+    <Content Include="Scripts\CkEditor\lang\fi.js" />
+    <Content Include="Scripts\CkEditor\lang\fo.js" />
+    <Content Include="Scripts\CkEditor\lang\fr-ca.js" />
+    <Content Include="Scripts\CkEditor\lang\fr.js" />
+    <Content Include="Scripts\CkEditor\lang\gl.js" />
+    <Content Include="Scripts\CkEditor\lang\gu.js" />
+    <Content Include="Scripts\CkEditor\lang\he.js" />
+    <Content Include="Scripts\CkEditor\lang\hi.js" />
+    <Content Include="Scripts\CkEditor\lang\hr.js" />
+    <Content Include="Scripts\CkEditor\lang\hu.js" />
+    <Content Include="Scripts\CkEditor\lang\id.js" />
+    <Content Include="Scripts\CkEditor\lang\is.js" />
+    <Content Include="Scripts\CkEditor\lang\it.js" />
+    <Content Include="Scripts\CkEditor\lang\ja.js" />
+    <Content Include="Scripts\CkEditor\lang\ka.js" />
+    <Content Include="Scripts\CkEditor\lang\km.js" />
+    <Content Include="Scripts\CkEditor\lang\ko.js" />
+    <Content Include="Scripts\CkEditor\lang\ku.js" />
+    <Content Include="Scripts\CkEditor\lang\lt.js" />
+    <Content Include="Scripts\CkEditor\lang\lv.js" />
+    <Content Include="Scripts\CkEditor\lang\mk.js" />
+    <Content Include="Scripts\CkEditor\lang\mn.js" />
+    <Content Include="Scripts\CkEditor\lang\ms.js" />
+    <Content Include="Scripts\CkEditor\lang\nb.js" />
+    <Content Include="Scripts\CkEditor\lang\nl.js" />
+    <Content Include="Scripts\CkEditor\lang\no.js" />
+    <Content Include="Scripts\CkEditor\lang\pl.js" />
+    <Content Include="Scripts\CkEditor\lang\pt-br.js" />
+    <Content Include="Scripts\CkEditor\lang\pt.js" />
+    <Content Include="Scripts\CkEditor\lang\ro.js" />
+    <Content Include="Scripts\CkEditor\lang\ru.js" />
+    <Content Include="Scripts\CkEditor\lang\si.js" />
+    <Content Include="Scripts\CkEditor\lang\sk.js" />
+    <Content Include="Scripts\CkEditor\lang\sl.js" />
+    <Content Include="Scripts\CkEditor\lang\sq.js" />
+    <Content Include="Scripts\CkEditor\lang\sr-latn.js" />
+    <Content Include="Scripts\CkEditor\lang\sr.js" />
+    <Content Include="Scripts\CkEditor\lang\sv.js" />
+    <Content Include="Scripts\CkEditor\lang\th.js" />
+    <Content Include="Scripts\CkEditor\lang\tr.js" />
+    <Content Include="Scripts\CkEditor\lang\tt.js" />
+    <Content Include="Scripts\CkEditor\lang\ug.js" />
+    <Content Include="Scripts\CkEditor\lang\uk.js" />
+    <Content Include="Scripts\CkEditor\lang\vi.js" />
+    <Content Include="Scripts\CkEditor\lang\zh-cn.js" />
+    <Content Include="Scripts\CkEditor\lang\zh.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\a11yhelp.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\af.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\ar.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\bg.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\ca.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\cs.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\cy.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\da.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\de.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\el.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\en-gb.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\en.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\eo.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\es.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\et.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\eu.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\fa.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\fi.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\fo.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\fr-ca.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\fr.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\gl.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\gu.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\he.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\hi.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\hr.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\hu.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\id.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\it.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\ja.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\km.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\ko.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\ku.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\lt.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\lv.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\mk.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\mn.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\nb.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\nl.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\no.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\pl.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\pt-br.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\pt.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\ro.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\ru.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\si.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\sk.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\sl.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\sq.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\sr-latn.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\sr.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\sv.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\th.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\tr.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\tt.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\ug.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\uk.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\vi.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\zh-cn.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\zh.js" />
+    <Content Include="Scripts\CkEditor\plugins\a11yhelp\dialogs\lang\_translationstatus.txt" />
+    <Content Include="Scripts\CkEditor\plugins\about\dialogs\about.js" />
+    <Content Include="Scripts\CkEditor\plugins\about\dialogs\hidpi\logo_ckeditor.png" />
+    <Content Include="Scripts\CkEditor\plugins\about\dialogs\logo_ckeditor.png" />
+    <Content Include="Scripts\CkEditor\plugins\clipboard\dialogs\paste.js" />
+    <Content Include="Scripts\CkEditor\plugins\colordialog\dialogs\colordialog.js" />
+    <Content Include="Scripts\CkEditor\plugins\custimage\dialogs\custimage.js" />
+    <Content Include="Scripts\CkEditor\plugins\custimage\dialogs\dialogtest.html" />
+    <Content Include="Scripts\CkEditor\plugins\custimage\dialogs\myblog.png" />
+    <Content Include="Scripts\CkEditor\plugins\custimage\icons\custimage.png" />
+    <Content Include="Scripts\CkEditor\plugins\custimage\icons\hidpi\image.png" />
+    <Content Include="Scripts\CkEditor\plugins\custimage\images\noimage.png" />
+    <Content Include="Scripts\CkEditor\plugins\custimage\plugin.js" />
+    <Content Include="Scripts\CkEditor\plugins\dialog\dialogDefinition.js" />
+    <Content Include="Scripts\CkEditor\plugins\div\dialogs\div.js" />
+    <Content Include="Scripts\CkEditor\plugins\find\dialogs\find.js" />
+    <Content Include="Scripts\CkEditor\plugins\flash\dialogs\flash.js" />
+    <Content Include="Scripts\CkEditor\plugins\flash\images\placeholder.png" />
+    <Content Include="Scripts\CkEditor\plugins\forms\dialogs\button.js" />
+    <Content Include="Scripts\CkEditor\plugins\forms\dialogs\checkbox.js" />
+    <Content Include="Scripts\CkEditor\plugins\forms\dialogs\form.js" />
+    <Content Include="Scripts\CkEditor\plugins\forms\dialogs\hiddenfield.js" />
+    <Content Include="Scripts\CkEditor\plugins\forms\dialogs\radio.js" />
+    <Content Include="Scripts\CkEditor\plugins\forms\dialogs\select.js" />
+    <Content Include="Scripts\CkEditor\plugins\forms\dialogs\textarea.js" />
+    <Content Include="Scripts\CkEditor\plugins\forms\dialogs\textfield.js" />
+    <Content Include="Scripts\CkEditor\plugins\forms\images\hiddenfield.gif" />
+    <Content Include="Scripts\CkEditor\plugins\icons.png" />
+    <Content Include="Scripts\CkEditor\plugins\icons_hidpi.png" />
+    <Content Include="Scripts\CkEditor\plugins\iframe\dialogs\iframe.js" />
+    <Content Include="Scripts\CkEditor\plugins\iframe\images\placeholder.png" />
+    <Content Include="Scripts\CkEditor\plugins\imagebrowser\browser\browser.css" />
+    <Content Include="Scripts\CkEditor\plugins\imagebrowser\browser\browser.html" />
+    <Content Include="Scripts\CkEditor\plugins\imagebrowser\browser\browser.js" />
+    <Content Include="Scripts\CkEditor\plugins\imagebrowser\browser\jquery-1.9.1.min.js" />
+    <Content Include="Scripts\CkEditor\plugins\imagebrowser\LICENSE.txt" />
+    <Content Include="Scripts\CkEditor\plugins\imagebrowser\plugin.js" />
+    <Content Include="Scripts\CkEditor\plugins\image\dialogs\image.js" />
+    <Content Include="Scripts\CkEditor\plugins\image\images\noimage.png" />
+    <Content Include="Scripts\CkEditor\plugins\link\dialogs\anchor.js" />
+    <Content Include="Scripts\CkEditor\plugins\link\dialogs\link.js" />
+    <Content Include="Scripts\CkEditor\plugins\link\images\anchor.png" />
+    <Content Include="Scripts\CkEditor\plugins\link\images\hidpi\anchor.png" />
+    <Content Include="Scripts\CkEditor\plugins\liststyle\dialogs\liststyle.js" />
+    <Content Include="Scripts\CkEditor\plugins\magicline\images\hidpi\icon-rtl.png" />
+    <Content Include="Scripts\CkEditor\plugins\magicline\images\hidpi\icon.png" />
+    <Content Include="Scripts\CkEditor\plugins\magicline\images\icon-rtl.png" />
+    <Content Include="Scripts\CkEditor\plugins\magicline\images\icon.png" />
+    <Content Include="Scripts\CkEditor\plugins\pagebreak\images\pagebreak.gif" />
+    <Content Include="Scripts\CkEditor\plugins\pastefromword\filter\default.js" />
+    <Content Include="Scripts\CkEditor\plugins\preview\preview.html" />
+    <Content Include="Scripts\CkEditor\plugins\scayt\dialogs\options.js" />
+    <Content Include="Scripts\CkEditor\plugins\scayt\dialogs\toolbar.css" />
+    <Content Include="Scripts\CkEditor\plugins\showblocks\images\block_address.png" />
+    <Content Include="Scripts\CkEditor\plugins\showblocks\images\block_blockquote.png" />
+    <Content Include="Scripts\CkEditor\plugins\showblocks\images\block_div.png" />
+    <Content Include="Scripts\CkEditor\plugins\showblocks\images\block_h1.png" />
+    <Content Include="Scripts\CkEditor\plugins\showblocks\images\block_h2.png" />
+    <Content Include="Scripts\CkEditor\plugins\showblocks\images\block_h3.png" />
+    <Content Include="Scripts\CkEditor\plugins\showblocks\images\block_h4.png" />
+    <Content Include="Scripts\CkEditor\plugins\showblocks\images\block_h5.png" />
+    <Content Include="Scripts\CkEditor\plugins\showblocks\images\block_h6.png" />
+    <Content Include="Scripts\CkEditor\plugins\showblocks\images\block_p.png" />
+    <Content Include="Scripts\CkEditor\plugins\showblocks\images\block_pre.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\dialogs\smiley.js" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\angel_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\angel_smile.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\angry_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\angry_smile.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\broken_heart.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\broken_heart.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\confused_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\confused_smile.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\cry_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\cry_smile.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\devil_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\devil_smile.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\embaressed_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\embarrassed_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\embarrassed_smile.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\envelope.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\envelope.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\heart.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\heart.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\kiss.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\kiss.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\lightbulb.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\lightbulb.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\omg_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\omg_smile.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\regular_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\regular_smile.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\sad_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\sad_smile.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\shades_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\shades_smile.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\teeth_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\teeth_smile.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\thumbs_down.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\thumbs_down.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\thumbs_up.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\thumbs_up.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\tongue_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\tongue_smile.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\tounge_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\whatchutalkingabout_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\whatchutalkingabout_smile.png" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\wink_smile.gif" />
+    <Content Include="Scripts\CkEditor\plugins\smiley\images\wink_smile.png" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\af.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\ar.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\bg.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\ca.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\cs.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\cy.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\da.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\de.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\el.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\en-gb.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\en.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\eo.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\es.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\et.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\eu.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\fa.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\fi.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\fr-ca.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\fr.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\gl.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\he.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\hr.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\hu.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\id.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\it.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\ja.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\km.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\ko.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\ku.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\lt.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\lv.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\nb.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\nl.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\no.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\pl.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\pt-br.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\pt.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\ru.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\si.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\sk.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\sl.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\sq.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\sv.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\th.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\tr.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\tt.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\ug.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\uk.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\vi.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\zh-cn.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\zh.js" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\lang\_translationstatus.txt" />
+    <Content Include="Scripts\CkEditor\plugins\specialchar\dialogs\specialchar.js" />
+    <Content Include="Scripts\CkEditor\plugins\tabletools\dialogs\tableCell.js" />
+    <Content Include="Scripts\CkEditor\plugins\table\dialogs\table.js" />
+    <Content Include="Scripts\CkEditor\plugins\templates\dialogs\templates.css" />
+    <Content Include="Scripts\CkEditor\plugins\templates\dialogs\templates.js" />
+    <Content Include="Scripts\CkEditor\plugins\templates\templates\default.js" />
+    <Content Include="Scripts\CkEditor\plugins\templates\templates\images\template1.gif" />
+    <Content Include="Scripts\CkEditor\plugins\templates\templates\images\template2.gif" />
+    <Content Include="Scripts\CkEditor\plugins\templates\templates\images\template3.gif" />
+    <Content Include="Scripts\CkEditor\plugins\wsc\dialogs\ciframe.html" />
+    <Content Include="Scripts\CkEditor\plugins\wsc\dialogs\tmpFrameset.html" />
+    <Content Include="Scripts\CkEditor\plugins\wsc\dialogs\wsc.css" />
+    <Content Include="Scripts\CkEditor\plugins\wsc\dialogs\wsc.js" />
+    <Content Include="Scripts\CkEditor\plugins\wsc\dialogs\wsc_ie.js" />
+    <Content Include="Scripts\CkEditor\skins\kama\dialog.css" />
+    <Content Include="Scripts\CkEditor\skins\kama\dialog_ie.css" />
+    <Content Include="Scripts\CkEditor\skins\kama\dialog_ie7.css" />
+    <Content Include="Scripts\CkEditor\skins\kama\dialog_ie8.css" />
+    <Content Include="Scripts\CkEditor\skins\kama\dialog_iequirks.css" />
+    <Content Include="Scripts\CkEditor\skins\kama\editor.css" />
+    <Content Include="Scripts\CkEditor\skins\kama\editor_ie.css" />
+    <Content Include="Scripts\CkEditor\skins\kama\editor_ie7.css" />
+    <Content Include="Scripts\CkEditor\skins\kama\editor_ie8.css" />
+    <Content Include="Scripts\CkEditor\skins\kama\editor_iequirks.css" />
+    <Content Include="Scripts\CkEditor\skins\kama\icons.png" />
+    <Content Include="Scripts\CkEditor\skins\kama\icons_hidpi.png" />
+    <Content Include="Scripts\CkEditor\skins\kama\images\dialog_sides.gif" />
+    <Content Include="Scripts\CkEditor\skins\kama\images\dialog_sides.png" />
+    <Content Include="Scripts\CkEditor\skins\kama\images\dialog_sides_rtl.png" />
+    <Content Include="Scripts\CkEditor\skins\kama\images\mini.gif" />
+    <Content Include="Scripts\CkEditor\skins\kama\images\spinner.gif" />
+    <Content Include="Scripts\CkEditor\skins\kama\images\sprites.png" />
+    <Content Include="Scripts\CkEditor\skins\kama\images\sprites_ie6.png" />
+    <Content Include="Scripts\CkEditor\skins\kama\images\toolbar_start.gif" />
+    <Content Include="Scripts\CkEditor\skins\kama\skin.js" />
+    <Content Include="Scripts\CkEditor\skins\moono\dialog.css" />
+    <Content Include="Scripts\CkEditor\skins\moono\dialog_ie.css" />
+    <Content Include="Scripts\CkEditor\skins\moono\dialog_ie7.css" />
+    <Content Include="Scripts\CkEditor\skins\moono\dialog_ie8.css" />
+    <Content Include="Scripts\CkEditor\skins\moono\dialog_iequirks.css" />
+    <Content Include="Scripts\CkEditor\skins\moono\editor.css" />
+    <Content Include="Scripts\CkEditor\skins\moono\editor_gecko.css" />
+    <Content Include="Scripts\CkEditor\skins\moono\editor_ie.css" />
+    <Content Include="Scripts\CkEditor\skins\moono\editor_ie7.css" />
+    <Content Include="Scripts\CkEditor\skins\moono\editor_ie8.css" />
+    <Content Include="Scripts\CkEditor\skins\moono\editor_iequirks.css" />
+    <Content Include="Scripts\CkEditor\skins\moono\icons.png" />
+    <Content Include="Scripts\CkEditor\skins\moono\icons_hidpi.png" />
+    <Content Include="Scripts\CkEditor\skins\moono\images\arrow.png" />
+    <Content Include="Scripts\CkEditor\skins\moono\images\close.png" />
+    <Content Include="Scripts\CkEditor\skins\moono\images\hidpi\close.png" />
+    <Content Include="Scripts\CkEditor\skins\moono\images\hidpi\lock-open.png" />
+    <Content Include="Scripts\CkEditor\skins\moono\images\hidpi\lock.png" />
+    <Content Include="Scripts\CkEditor\skins\moono\images\hidpi\refresh.png" />
+    <Content Include="Scripts\CkEditor\skins\moono\images\lock-open.png" />
+    <Content Include="Scripts\CkEditor\skins\moono\images\lock.png" />
+    <Content Include="Scripts\CkEditor\skins\moono\images\refresh.png" />
+    <Content Include="Scripts\CkEditor\skins\moono\images\spinner.gif" />
+    <Content Include="Scripts\CkEditor\styles.js" />
+    <Content Include="Scripts\basic.js" />
+    <Content Include="packages.config" />
+    <Content Include="Scripts\clipboard.min.js" />
+    <Content Include="Scripts\esm\popper-utils.js" />
+    <Content Include="Scripts\esm\popper-utils.min.js" />
+    <Content Include="Scripts\esm\popper.js" />
+    <Content Include="Scripts\esm\popper.min.js" />
+    <Content Include="Scripts\jquery-1.11.0.min.js" />
+    <Content Include="Scripts\jquery-1.11.3.min.js" />
+    <Content Include="Scripts\jquery-1.8.3.min.js" />
+    <Content Include="Scripts\jquery-3.1.0.min.js" />
+    <Content Include="Scripts\esm\popper.min.js.map" />
+    <Content Include="Scripts\esm\popper.js.map" />
+    <Content Include="Scripts\esm\popper-utils.min.js.map" />
+    <Content Include="Scripts\esm\popper-utils.js.map" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Areas\cpanel\Views\web.config" />
+    <Content Include="Areas\cpanel\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\cpanel\Views\Admin\Index.cshtml" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\imagebrowser\README.rst" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\scayt\LICENSE.md" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\scayt\README.md" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\wsc\LICENSE.md" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\plugins\wsc\README.md" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\kama\readme.md" />
+    <Content Include="Areas\cpanel\Content\js\ckeditor\skins\moono\readme.md" />
+    <Content Include="Areas\cpanel\Content\js\colorpicker\images\Thumbs.db" />
+    <Content Include="Areas\cpanel\Views\Shared\_navbar.cshtml" />
+    <Content Include="Areas\cpanel\Views\Shared\_Sidebar.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_DetailePopUp.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_LockScreen.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_Popup.cshtml" />
+    <Content Include="Areas\cpanel\Views\Groups\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\Groups\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_GridList.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_GridListTop.cshtml" />
+    <Content Include="Areas\cpanel\Views\Shared\_Paging.cshtml" />
+    <Content Include="Areas\cpanel\Views\Shared\_SinglePageLayout.cshtml" />
+    <Content Include="Areas\cpanel\Views\Groups\Create.cshtml" />
+    <Content Include="Areas\cpanel\Views\Groups\Edit.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_ProductCategory.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_companies.cshtml" />
+    <Content Include="Areas\cpanel\Views\Groups\_ListFilter.cshtml" />
+    <Content Include="Areas\cpanel\Views\Products\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\Products\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\Products\_ListFilter.cshtml" />
+    <Content Include="Areas\cpanel\Views\Products\Edit.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_CategorySpec.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_ProductModel.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_ProductType.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_ProductChanel.cshtml" />
+    <Content Include="Areas\cpanel\Views\Products\Create.cshtml" />
+    <Content Include="Areas\cpanel\Views\DB\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\CategorySpecification\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\CategorySpecification\_ListFilter.cshtml" />
+    <Content Include="Areas\cpanel\Views\CategorySpecification\Create.cshtml" />
+    <Content Include="Areas\cpanel\Views\CategorySpecification\Edit.cshtml" />
+    <Content Include="Areas\cpanel\Views\CategorySpecification\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\CategorySpecificationItems\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\CategorySpecificationItems\_ListFilter.cshtml" />
+    <Content Include="Areas\cpanel\Views\CategorySpecificationItems\Create.cshtml" />
+    <Content Include="Areas\cpanel\Views\CategorySpecificationItems\Edit.cshtml" />
+    <Content Include="Areas\cpanel\Views\CategorySpecificationItems\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\CategorySpecification\GroupSpecification.cshtml" />
+    <Content Include="Areas\cpanel\Views\CategorySpecification\_Groups.cshtml" />
+    <Content Include="Areas\cpanel\Views\Groups\Specs.cshtml" />
+    <Content Include="Areas\shop\Content\fonts\eot\IRANSansWeb.eot" />
+    <Content Include="Areas\shop\Content\fonts\eot\IRANSansWeb_Black.eot" />
+    <Content Include="Areas\shop\Content\fonts\eot\IRANSansWeb_Bold.eot" />
+    <Content Include="Areas\shop\Content\fonts\eot\IRANSansWeb_Light.eot" />
+    <Content Include="Areas\shop\Content\fonts\eot\IRANSansWeb_Medium.eot" />
+    <Content Include="Areas\shop\Content\fonts\eot\IRANSansWeb_UltraLight.eot" />
+    <Content Include="Areas\shop\Content\fonts\eot\iranyekanwebbold.eot" />
+    <Content Include="Areas\shop\Content\fonts\eot\iranyekanweblight.eot" />
+    <Content Include="Areas\shop\Content\fonts\eot\iranyekanwebregular.eot" />
+    <Content Include="Areas\shop\Content\fonts\eot\robotobold.eot" />
+    <Content Include="Areas\shop\Content\fonts\eot\robotolight.eot" />
+    <Content Include="Areas\shop\Content\fonts\eot\robotoregular.eot" />
+    <Content Include="Areas\shop\Content\fonts\ttf\IRANSansWeb.ttf" />
+    <Content Include="Areas\shop\Content\fonts\ttf\IRANSansWeb_Black.ttf" />
+    <Content Include="Areas\shop\Content\fonts\ttf\IRANSansWeb_Bold.ttf" />
+    <Content Include="Areas\shop\Content\fonts\ttf\IRANSansWeb_Light.ttf" />
+    <Content Include="Areas\shop\Content\fonts\ttf\IRANSansWeb_Medium.ttf" />
+    <Content Include="Areas\shop\Content\fonts\ttf\IRANSansWeb_UltraLight.ttf" />
+    <Content Include="Areas\shop\Content\fonts\ttf\iranyekanwebbold.ttf" />
+    <Content Include="Areas\shop\Content\fonts\ttf\iranyekanweblight.ttf" />
+    <Content Include="Areas\shop\Content\fonts\ttf\iranyekanwebregular.ttf" />
+    <Content Include="Areas\shop\Content\fonts\ttf\robotobold.ttf" />
+    <Content Include="Areas\shop\Content\fonts\ttf\robotolight.ttf" />
+    <Content Include="Areas\shop\Content\fonts\ttf\robotoregular.ttf" />
+    <Content Include="Areas\shop\Content\fonts\woff2\IRANSansWeb.woff2" />
+    <Content Include="Areas\shop\Content\fonts\woff2\IRANSansWeb_Black.woff2" />
+    <Content Include="Areas\shop\Content\fonts\woff2\IRANSansWeb_Bold.woff2" />
+    <Content Include="Areas\shop\Content\fonts\woff2\IRANSansWeb_Light.woff2" />
+    <Content Include="Areas\shop\Content\fonts\woff2\IRANSansWeb_Medium.woff2" />
+    <Content Include="Areas\shop\Content\fonts\woff2\IRANSansWeb_UltraLight.woff2" />
+    <Content Include="Areas\shop\Content\fonts\woff2\iranyekanwebbold.woff2" />
+    <Content Include="Areas\shop\Content\fonts\woff2\iranyekanweblight.woff2" />
+    <Content Include="Areas\shop\Content\fonts\woff2\iranyekanwebregular.woff2" />
+    <Content Include="Areas\shop\Content\fonts\woff2\robotobold.woff2" />
+    <Content Include="Areas\shop\Content\fonts\woff2\robotolight.woff2" />
+    <Content Include="Areas\shop\Content\fonts\woff2\robotoregular.woff2" />
+    <Content Include="Areas\shop\Content\fonts\woff\IRANSansWeb.woff" />
+    <Content Include="Areas\shop\Content\fonts\woff\IRANSansWeb_Black.woff" />
+    <Content Include="Areas\shop\Content\fonts\woff\IRANSansWeb_Bold.woff" />
+    <Content Include="Areas\shop\Content\fonts\woff\IRANSansWeb_Light.woff" />
+    <Content Include="Areas\shop\Content\fonts\woff\IRANSansWeb_Medium.woff" />
+    <Content Include="Areas\shop\Content\fonts\woff\IRANSansWeb_UltraLight.woff" />
+    <Content Include="Areas\shop\Content\fonts\woff\iranyekanwebbold.woff" />
+    <Content Include="Areas\shop\Content\fonts\woff\iranyekanweblight.woff" />
+    <Content Include="Areas\shop\Content\fonts\woff\iranyekanwebregular.woff" />
+    <Content Include="Areas\shop\Content\fonts\woff\robotobold.woff" />
+    <Content Include="Areas\shop\Content\fonts\woff\robotolight.woff" />
+    <Content Include="Areas\shop\Content\fonts\woff\robotoregular.woff" />
+    <Content Include="Areas\cpanel\Views\CategorySpecification\_Specs.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_GridList - Copy.cshtml" />
+    <Content Include="Areas\shop\Content\slick\fonts\slick.woff" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-webfont-v=4.2.0.eot" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-webfont-v=4.2.0.ttf" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-webfont-v=4.2.0.woff" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-webfont.eot" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-webfont.woff" />
+    <Content Include="Areas\cpanel\Content\css\fonts\fontawesome-webfont.woff2" />
+    <Content Include="Areas\cpanel\Views\popup\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\popup\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\popup\Create.cshtml" />
+    <Content Include="Areas\cpanel\Views\popup\Edit.cshtml" />
+    <Content Include="Areas\cpanel\Views\Admin\FileManager.cshtml" />
+    <Content Include="Areas\BPersianDate\Views\BDate\Index.cshtml" />
+    <Content Include="Areas\BPersianDate\Views\Partials\_BDate.cshtml" />
+    <Content Include="Areas\BPersianDate\Views\Partials\_BDateTop.cshtml" />
+    <Content Include="Areas\BPersianDate\Views\Partials\_BMonth.cshtml" />
+    <Content Include="Areas\BPersianDate\Views\Partials\_BYear.cshtml" />
+    <Content Include="Areas\BPersianDate\Views\web.config" />
+    <Content Include="Areas\BPersianDate\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\cpanel\Views\Discount\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\Discount\Create.cshtml" />
+    <Content Include="Areas\cpanel\Views\Discount\Edit.cshtml" />
+    <Content Include="Areas\cpanel\Views\Discount\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\CategorySpecification\_ViewGroupSpec.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_DiscountP.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_DatePicker.cshtml" />
+    <Content Include="Areas\cpanel\Views\Role\Create.cshtml" />
+    <Content Include="Areas\cpanel\Views\Role\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\Role\Permissions.cshtml" />
+    <Content Include="Areas\cpanel\Views\Role\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\Role\_PanelSidebar.cshtml" />
+    <Content Include="Areas\cpanel\Views\Role\_userGroups.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\Categories.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\ChangePassword.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\Create.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\Edit.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\Login.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\UserRoles.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\_Categories.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\_ListFilter.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\_UsersAddress.cshtml" />
+    <Content Include="Areas\shop\Views\web.config" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-brands-400.eot" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-brands-400.ttf" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-brands-400.woff" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-brands-400.woff2" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-light-300.eot" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-light-300.ttf" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-light-300.woff" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-light-300.woff2" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-regular-400.eot" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-regular-400.ttf" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-regular-400.woff" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-regular-400.woff2" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-solid-900.eot" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-solid-900.ttf" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-solid-900.woff" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-pro-5.1.1\fa-solid-900.woff2" />
+    <Content Include="Areas\shop\Views\Partials\_ProductsComments.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_AddComment.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_Rate.cshtml" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-webfont.eot" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-webfont.woff" />
+    <Content Include="Areas\shop\Content\fonts\fontawesome-webfont.woff2" />
+    <Content Include="Areas\shop\Content\fonts\FontAwesome.otf" />
+    <Content Include="Areas\shop\Views\Account\ActiveAccount.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_DatePicker.cshtml" />
+    <Content Include="Areas\shop\Views\Account\forget.cshtml" />
+    <Content Include="Areas\shop\Views\Account\reset.cshtml" />
+    <Content Include="Areas\shop\Views\Account\changePass.cshtml" />
+    <Content Include="manifest-mobile.json" />
+    <Content Include="Areas\shop\Views\main\_MainPage.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_SlidesProductsHomePage.cshtml" />
+    <Content Include="Areas\shop\Views\product\Search.cshtml" />
+    <Content Include="Areas\shop\Views\cart\SubmitPayment.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_UserOrders.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_UserOrdersInfo.cshtml" />
+    <Content Include="Areas\cpanel\Views\Order\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\Order\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_OrdersInfo.cshtml" />
+    <Content Include="Areas\cpanel\Views\Order\_ListFilter.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_FileManager.cshtml" />
+    <Content Include="App_Code\Helpers\CategoryTree.cshtml" />
+    <Content Include="Areas\cpanel\Views\ProductDownload\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\ProductDownload\Create.cshtml" />
+    <Content Include="Areas\cpanel\Views\ProductDownload\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\ProductDownload\Edit.cshtml" />
+    <Content Include="Areas\cpanel\Views\ProductComment\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\ProductComment\Edit.cshtml" />
+    <Content Include="Areas\cpanel\Views\ProductComment\Index.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_UserFavorite.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_Share.cshtml" />
+    <Content Include="Areas\cpanel\Views\Projects\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\Projects\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\Projects\Edit.cshtml" />
+    <Content Include="Areas\cpanel\Views\FileManager\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\Shared\_LayoutFileManager.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_FormHolder.cshtml" />
+    <Content Include="Areas\cpanel\Views\Admin\dashboard.cshtml" />
+    <Content Include="Areas\cpanel\Views\OrderStatus\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\OrderStatus\Create.cshtml" />
+    <Content Include="Areas\cpanel\Views\OrderStatus\Edit.cshtml" />
+    <Content Include="Areas\cpanel\Views\OrderStatus\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\Order\Print.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_Chat.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_UserChats.cshtml" />
+    <Content Include="Areas\shop\Views\main\Support.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\forgot.cshtml" />
+    <Content Include="Areas\shop\Views\Shared\_sarookwear_LayoutLogin.cshtml" />
+    <Content Include="Areas\shop\Views\main\Index.cshtml" />
+    <Content Include="Areas\cpanel\Content\css\fonts\icofont.eot" />
+    <Content Include="Areas\cpanel\Content\css\fonts\icofont.ttf" />
+    <Content Include="Areas\cpanel\Content\css\fonts\icofont.woff" />
+    <Content Include="Areas\cpanel\Content\css\fonts\icofont.woff2" />
+    <Content Include="Areas\cpanel\Views\Partials\_LastComments.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\-UsersGroup.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\_Users.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\_Groups.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\_ViewUserGroups.cshtml" />
+    <Content Include="Areas\cpanel\Views\Accounts\UsersGroup.cshtml" />
+    <Content Include="Areas\cpanel\Views\Role\_permissions.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_ProductImages.cshtml" />
+    <Content Include="Areas\cpanel\Views\Shipping\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\Shipping\Create.cshtml" />
+    <Content Include="Areas\cpanel\Views\Shipping\Edit.cshtml" />
+    <Content Include="Areas\cpanel\Views\Shipping\Index.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_sCategory.cshtml" />
+    <Content Include="Areas\shop\Content\fonts\ionicons.eot" />
+    <Content Include="Areas\shop\Content\fonts\ionicons.ttf" />
+    <Content Include="Areas\shop\Content\fonts\ionicons.woff" />
+    <Content Include="Areas\shop\Views\Partials\_MainSearch.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_ProductVaraible.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_ProductSize.cshtml" />
+    <Content Include="Areas\cpanel\Views\CategorySpecification\Dependence.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_ColorSizeStock.cshtml" />
+    <Content Include="Areas\cpanel\Views\Partials\_ColorSizeTable.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_ProductSizes.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_MainContactInfo.cshtml" />
+    <Content Include="Areas\shop\Content\fonts\icofont.eot" />
+    <Content Include="Areas\shop\Content\fonts\icofont.ttf" />
+    <Content Include="Areas\shop\Content\fonts\icofont.woff" />
+    <Content Include="Areas\shop\Content\fonts\icofont.woff2" />
+    <Content Include="Areas\cpanel\Views\SMS\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\SMS\SMS\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\SMS\SMS\Outbox.cshtml" />
+    <Content Include="Areas\cpanel\Views\SMS\SMS\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\cpanel\Views\SlideShows\Create.cshtml" />
+    <Content Include="Areas\cpanel\Views\SlideShows\Edit.cshtml" />
+    <Content Include="Areas\cpanel\Views\SlideShows\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\SlideShows\_List.cshtml" />
+    <Content Include="Areas\Mobile\Views\web.config" />
+    <Content Include="Areas\Mobile\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\Mobile\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\Mobile\Views\MHome\Index.cshtml" />
+    <Content Include="Areas\Mobile\Views\Partials\_Header.cshtml" />
+    <Content Include="Areas\Mobile\Content\fonts\Vazirmatn-Black.woff2" />
+    <Content Include="Areas\Mobile\Content\fonts\Vazirmatn-Bold.woff2" />
+    <Content Include="Areas\Mobile\Content\fonts\Vazirmatn-ExtraBold.woff2" />
+    <Content Include="Areas\Mobile\Content\fonts\Vazirmatn-ExtraLight.woff2" />
+    <Content Include="Areas\Mobile\Content\fonts\Vazirmatn-Light.woff2" />
+    <Content Include="Areas\Mobile\Content\fonts\Vazirmatn-Medium.woff2" />
+    <Content Include="Areas\Mobile\Content\fonts\Vazirmatn-Regular.woff2" />
+    <Content Include="Areas\Mobile\Content\fonts\Vazirmatn-SemiBold.woff2" />
+    <Content Include="Areas\Mobile\Content\fonts\Vazirmatn-Thin.woff2" />
+    <Content Include="Areas\Mobile\Content\fonts\Vazirmatn[wght].woff2" />
+    <Content Include="Areas\Mobile\Views\Partials\_MobileMainMenu.cshtml" />
+    <Content Include="Areas\Mobile\Views\MProduct\Products.cshtml" />
+    <Content Include="Areas\Mobile\Views\MAccount\UserProfile.cshtml" />
+    <Content Include="Areas\Mobile\Views\MProduct\Categories.cshtml" />
+    <Content Include="Areas\Mobile\Content\fonts\AllisonScript-Regular.woff2" />
+    <Content Include="Areas\Mobile\Views\Partials\_Footer.cshtml" />
+    <Content Include="Areas\Mobile\Views\MCart\Index.cshtml" />
+    <Content Include="Areas\Mobile\Views\MProduct\Product.cshtml" />
+    <Content Include="Areas\Mobile\Views\Partials\_AddToCart.cshtml" />
+    <Content Include="Areas\Mobile\Views\Partials\_DiscountP.cshtml" />
+    <Content Include="Areas\Mobile\Views\Partials\_MProductVaraible.cshtml" />
+    <Content Include="Areas\Mobile\Views\Partials\_MProductSizes.cshtml" />
+    <Content Include="Areas\Mobile\Views\Partials\_MProductSpecs.cshtml" />
+    <Content Include="App_Code\Helpers\Utilities\Icons.cshtml" />
+    <Content Include="App_Code\Helpers\Components.cshtml" />
+    <Content Include="Areas\Captcha\Views\web.config" />
+    <Content Include="Areas\Mobile\Views\MAccount\UserOrders.cshtml" />
+    <Content Include="Areas\Mobile\Views\MAccount\UserInfo.cshtml" />
+    <Content Include="Areas\Mobile\Views\MCart\ShowCart.cshtml" />
+    <Content Include="Areas\Mobile\Views\MAccount\Tikets.cshtml" />
+    <Content Include="Areas\Mobile\Views\MProduct\Search.cshtml" />
+    <Content Include="Areas\Mobile\Views\Partials\_MProducts.cshtml" />
+    <Content Include="Areas\Mobile\Views\MProduct\SearchResult.cshtml" />
+    <Content Include="Areas\cpanel\Views\Setting\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\Setting\Update.cshtml" />
+    <Content Include="Areas\cpanel\Views\Setting\_List.cshtml" />
+    <Content Include="Areas\cpanel\Views\Setting\Pricing.cshtml" />
+    <Content Include="Areas\shop\Views\cart\Index.cshtml" />
+    <Content Include="Areas\Mobile\Views\MCart\SubmitPayment.cshtml" />
+    <Content Include="Areas\cpanel\Content\Reports\PiFactor.mrt" />
+    <Content Include="Areas\shop\Views\cart\TestPayment.cshtml" />
+    <Content Include="Areas\shop\Views\cart\TestPaymentResult.cshtml" />
+    <Content Include="Areas\cpanel\Views\SysLogs\Details.cshtml" />
+    <Content Include="Areas\cpanel\Views\SysLogs\Index.cshtml" />
+    <Content Include="Areas\cpanel\Views\UserLogs\Details.cshtml" />
+    <Content Include="Areas\cpanel\Views\UserLogs\Index.cshtml" />
+    <None Include="bundleconfig.json" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\CHANGELOG.md" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits-Without-Latin\Shabnam-Bold-FD-WOL.eot" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits-Without-Latin\Shabnam-Bold-FD-WOL.ttf" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits-Without-Latin\Shabnam-Bold-FD-WOL.woff" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits-Without-Latin\Shabnam-Bold-FD-WOL.woff2" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits-Without-Latin\Shabnam-FD-WOL.eot" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits-Without-Latin\Shabnam-FD-WOL.ttf" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits-Without-Latin\Shabnam-FD-WOL.woff" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits-Without-Latin\Shabnam-FD-WOL.woff2" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits-Without-Latin\Shabnam-Light-FD-WOL.eot" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits-Without-Latin\Shabnam-Light-FD-WOL.ttf" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits-Without-Latin\Shabnam-Light-FD-WOL.woff" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits-Without-Latin\Shabnam-Light-FD-WOL.woff2" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits\Shabnam-Bold-FD.eot" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits\Shabnam-Bold-FD.ttf" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits\Shabnam-Bold-FD.woff" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits\Shabnam-Bold-FD.woff2" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits\Shabnam-FD.eot" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits\Shabnam-FD.ttf" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits\Shabnam-FD.woff" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits\Shabnam-FD.woff2" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits\Shabnam-Light-FD.eot" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits\Shabnam-Light-FD.ttf" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits\Shabnam-Light-FD.woff" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Farsi-Digits\Shabnam-Light-FD.woff2" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\LICENSE" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\README.md" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Shabnam-Bold.eot" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Shabnam-Bold.ttf" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Shabnam-Bold.woff" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Shabnam-Bold.woff2" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Shabnam-Light.eot" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Shabnam-Light.ttf" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Shabnam-Light.woff" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Shabnam-Light.woff2" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Shabnam.eot" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Shabnam.ttf" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Shabnam.woff" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Shabnam.woff2" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Without-Latin\Shabnam-Bold-WOL.eot" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Without-Latin\Shabnam-Bold-WOL.ttf" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Without-Latin\Shabnam-Bold-WOL.woff" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Without-Latin\Shabnam-Bold-WOL.woff2" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Without-Latin\Shabnam-Light-WOL.eot" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Without-Latin\Shabnam-Light-WOL.ttf" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Without-Latin\Shabnam-Light-WOL.woff" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Without-Latin\Shabnam-Light-WOL.woff2" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Without-Latin\Shabnam-WOL.eot" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Without-Latin\Shabnam-WOL.ttf" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Without-Latin\Shabnam-WOL.woff" />
+    <Content Include="Areas\shop\Content\fonts\shabnam-font-v2.4.0\Without-Latin\Shabnam-WOL.woff2" />
+    <Content Include="Areas\shop\Content\fonts\yekan-font\yekan-regular.eot" />
+    <Content Include="Areas\shop\Content\fonts\yekan-font\yekan-regular.ttf" />
+    <Content Include="Areas\shop\Content\fonts\yekan-font\yekan-regular.woff" />
+    <Content Include="Areas\shop\Content\fonts\yekan-font\Yekan.eot" />
+    <Content Include="Areas\shop\Content\fonts\yekan-font\Yekan.ttf" />
+    <Content Include="Areas\shop\Content\fonts\yekan-font\Yekan.woff" />
+    <Content Include="Content\fonts\AllisonScript-Regular.woff" />
+    <Content Include="Content\fonts\AllisonScript-Regular.woff2" />
+    <Content Include="Content\fonts\FontsFree-Net-allison-scriptregular.ttf" />
+    <Content Include="Media\public\colorful_greeting_card_for_ramadan_holiday_6821453\6.ai" />
+    <Content Include="Media\public\Thumbs.db" />
+    <Content Include="Content\fonts\icofont.eot" />
+    <Content Include="Content\fonts\icofont.ttf" />
+    <Content Include="Content\fonts\icofont.woff" />
+    <Content Include="Content\fonts\icofont.woff2" />
+    <Content Include="fonts\eot\IRANSansWeb.eot" />
+    <Content Include="fonts\eot\IRANSansWeb_Black.eot" />
+    <Content Include="fonts\eot\IRANSansWeb_Bold.eot" />
+    <Content Include="fonts\eot\IRANSansWeb_Light.eot" />
+    <Content Include="fonts\eot\IRANSansWeb_Medium.eot" />
+    <Content Include="fonts\eot\IRANSansWeb_UltraLight.eot" />
+    <Content Include="fonts\eot\iranyekanwebbold.eot" />
+    <Content Include="fonts\eot\iranyekanweblight.eot" />
+    <Content Include="fonts\eot\iranyekanwebregular.eot" />
+    <Content Include="fonts\eot\robotobold.eot" />
+    <Content Include="fonts\eot\robotolight.eot" />
+    <Content Include="fonts\eot\robotoregular.eot" />
+    <Content Include="fonts\flexslider-icon.eot" />
+    <Content Include="fonts\flexslider-icon.ttf" />
+    <Content Include="fonts\flexslider-icon.woff" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-brands-400.eot" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-brands-400.ttf" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-brands-400.woff" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-brands-400.woff2" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-light-300.eot" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-light-300.ttf" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-light-300.woff" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-light-300.woff2" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-regular-400.eot" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-regular-400.ttf" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-regular-400.woff" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-regular-400.woff2" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-solid-900.eot" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-solid-900.ttf" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-solid-900.woff" />
+    <Content Include="fonts\fontawesome-pro-5.1.1\fa-solid-900.woff2" />
+    <Content Include="fonts\fontawesome-webfont.eot" />
+    <Content Include="fonts\fontawesome-webfont.ttf" />
+    <Content Include="fonts\fontawesome-webfont.woff" />
+    <Content Include="fonts\fontawesome-webfont.woff2" />
+    <Content Include="fonts\FontAwesome.otf" />
+    <Content Include="fonts\ionicons.eot" />
+    <Content Include="fonts\ionicons.ttf" />
+    <Content Include="fonts\ionicons.woff" />
+    <Content Include="fonts\IranianSans-reg.eot" />
+    <Content Include="fonts\IranianSans-reg.ttf" />
+    <Content Include="fonts\IranianSans-reg.woff" />
+    <Content Include="fonts\IRANSansWeb_Light.woff" />
+    <Content Include="fonts\ISans.woff" />
+    <Content Include="fonts\Samim.eot" />
+    <Content Include="fonts\Samim.ttf" />
+    <Content Include="fonts\Samim.woff" />
+    <Content Include="fonts\ttf\IRANSansWeb.ttf" />
+    <Content Include="fonts\ttf\IRANSansWeb_Black.ttf" />
+    <Content Include="fonts\ttf\IRANSansWeb_Bold.ttf" />
+    <Content Include="fonts\ttf\IRANSansWeb_Light.ttf" />
+    <Content Include="fonts\ttf\IRANSansWeb_Medium.ttf" />
+    <Content Include="fonts\ttf\IRANSansWeb_UltraLight.ttf" />
+    <Content Include="fonts\ttf\iranyekanwebbold.ttf" />
+    <Content Include="fonts\ttf\iranyekanweblight.ttf" />
+    <Content Include="fonts\ttf\iranyekanwebregular.ttf" />
+    <Content Include="fonts\ttf\robotobold.ttf" />
+    <Content Include="fonts\ttf\robotolight.ttf" />
+    <Content Include="fonts\ttf\robotoregular.ttf" />
+    <Content Include="fonts\woff2\IRANSansWeb.woff2" />
+    <Content Include="fonts\woff2\IRANSansWeb_Black.woff2" />
+    <Content Include="fonts\woff2\IRANSansWeb_Bold.woff2" />
+    <Content Include="fonts\woff2\IRANSansWeb_Light.woff2" />
+    <Content Include="fonts\woff2\IRANSansWeb_Medium.woff2" />
+    <Content Include="fonts\woff2\IRANSansWeb_UltraLight.woff2" />
+    <Content Include="fonts\woff2\iranyekanwebbold.woff2" />
+    <Content Include="fonts\woff2\iranyekanweblight.woff2" />
+    <Content Include="fonts\woff2\iranyekanwebregular.woff2" />
+    <Content Include="fonts\woff2\robotobold.woff2" />
+    <Content Include="fonts\woff2\robotolight.woff2" />
+    <Content Include="fonts\woff2\robotoregular.woff2" />
+    <Content Include="fonts\woff\IRANSansWeb.woff" />
+    <Content Include="fonts\woff\IRANSansWeb_Black.woff" />
+    <Content Include="fonts\woff\IRANSansWeb_Bold.woff" />
+    <Content Include="fonts\woff\IRANSansWeb_Light.woff" />
+    <Content Include="fonts\woff\IRANSansWeb_Medium.woff" />
+    <Content Include="fonts\woff\IRANSansWeb_UltraLight.woff" />
+    <Content Include="fonts\woff\iranyekanwebbold.woff" />
+    <Content Include="fonts\woff\iranyekanweblight.woff" />
+    <Content Include="fonts\woff\iranyekanwebregular.woff" />
+    <Content Include="fonts\woff\robotobold.woff" />
+    <Content Include="fonts\woff\robotolight.woff" />
+    <Content Include="fonts\woff\robotoregular.woff" />
+    <Content Include="libman.json" />
+    <Content Include="manifest.json" />
+    <None Include="Properties\PublishProfiles\FTPProfile.pubxml" />
+    <None Include="Scripts\jquery-3.4.1.intellisense.js" />
+    <Content Include="Scripts\jquery-3.4.1.js" />
+    <Content Include="Scripts\jquery-3.4.1.min.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.js" />
+    <Content Include="Scripts\loadImg.js" />
+    <Content Include="Scripts\main.min.js">
+      <DependentUpon>main.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\menu.js" />
+    <Content Include="Scripts\popper-utils.js" />
+    <Content Include="Scripts\popper-utils.min.js" />
+    <Content Include="Scripts\popper.js" />
+    <Content Include="Scripts\popper.min.js" />
+    <Content Include="Scripts\tether.js" />
+    <Content Include="Scripts\tether.min.js" />
+    <Content Include="Scripts\tinymce\jquery.tinymce.min.js" />
+    <Content Include="Scripts\tinymce\license.txt" />
+    <Content Include="Scripts\tinymce\plugins\advlist\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\advlist\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\anchor\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\anchor\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\autolink\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\autolink\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\autoresize\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\autoresize\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\autosave\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\autosave\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\bbcode\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\bbcode\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\charmap\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\charmap\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\codesample\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\codesample\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\code\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\code\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\colorpicker\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\colorpicker\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\compat3x\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\compat3x\tiny_mce_popup.js" />
+    <Content Include="Scripts\tinymce\plugins\compat3x\utils\editable_selects.js" />
+    <Content Include="Scripts\tinymce\plugins\compat3x\utils\form_utils.js" />
+    <Content Include="Scripts\tinymce\plugins\compat3x\utils\mctabs.js" />
+    <Content Include="Scripts\tinymce\plugins\compat3x\utils\validate.js" />
+    <Content Include="Scripts\tinymce\plugins\contextmenu\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\contextmenu\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\directionality\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\directionality\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\emoticons\js\emojis.js" />
+    <Content Include="Scripts\tinymce\plugins\emoticons\js\emojis.min.js" />
+    <Content Include="Scripts\tinymce\plugins\emoticons\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\emoticons\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\example\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\example_dependency\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\fullpage\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\fullpage\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\fullscreen\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\fullscreen\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\help\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\help\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\hr\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\hr\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\imagetools\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\imagetools\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\image\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\image\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\importcss\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\importcss\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\insertdatetime\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\insertdatetime\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\layer\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\legacyoutput\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\legacyoutput\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\link\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\link\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\lists\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\lists\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\media\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\media\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\nonbreaking\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\nonbreaking\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\noneditable\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\noneditable\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\pagebreak\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\pagebreak\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\paste\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\paste\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\preview\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\preview\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\print\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\print\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\quickbars\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\quickbars\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\responsivefilemanager\img\insertfile.gif" />
+    <Content Include="Scripts\tinymce\plugins\responsivefilemanager\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\save\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\save\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\searchreplace\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\searchreplace\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\spellchecker\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\spellchecker\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\tabfocus\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\tabfocus\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\table\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\table\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\template\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\template\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\textcolor\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\textcolor\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\textpattern\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\textpattern\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\toc\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\toc\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\visualblocks\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\visualblocks\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\visualchars\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\visualchars\plugin.min.js" />
+    <Content Include="Scripts\tinymce\plugins\wordcount\plugin.js" />
+    <Content Include="Scripts\tinymce\plugins\wordcount\plugin.min.js" />
+    <Content Include="Scripts\tinymce\skins\content\default\content.css" />
+    <Content Include="Scripts\tinymce\skins\content\default\content.min.css" />
+    <Content Include="Scripts\tinymce\skins\content\document\content.css" />
+    <Content Include="Scripts\tinymce\skins\content\document\content.min.css" />
+    <Content Include="Scripts\tinymce\skins\content\writer\content.css" />
+    <Content Include="Scripts\tinymce\skins\content\writer\content.min.css" />
+    <Content Include="Scripts\tinymce\skins\lightgray\content.inline.min.css" />
+    <Content Include="Scripts\tinymce\skins\lightgray\content.min.css" />
+    <Content Include="Scripts\tinymce\skins\lightgray\fonts\tinymce-small.svg" />
+    <Content Include="Scripts\tinymce\skins\lightgray\fonts\tinymce.svg" />
+    <Content Include="Scripts\tinymce\skins\lightgray\skin.ie7.min.css" />
+    <Content Include="Scripts\tinymce\skins\lightgray\skin.min.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide-dark\content.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide-dark\content.inline.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide-dark\content.inline.min.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide-dark\content.min.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide-dark\content.mobile.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide-dark\content.mobile.min.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide-dark\skin.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide-dark\skin.min.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide-dark\skin.mobile.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide-dark\skin.mobile.min.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide\content.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide\content.inline.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide\content.inline.min.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide\content.min.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide\content.mobile.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide\content.mobile.min.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide\skin.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide\skin.min.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide\skin.mobile.css" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide\skin.mobile.min.css" />
+    <Content Include="Scripts\tinymce\themes\mobile\theme.js" />
+    <Content Include="Scripts\tinymce\themes\mobile\theme.min.js" />
+    <Content Include="Scripts\tinymce\themes\modern\theme.js" />
+    <Content Include="Scripts\tinymce\themes\modern\theme.min.js" />
+    <Content Include="Scripts\tinymce\themes\silver\theme.js" />
+    <Content Include="Scripts\tinymce\themes\silver\theme.min.js" />
+    <Content Include="Scripts\tinymce\tinymce.js" />
+    <Content Include="Scripts\tinymce\tinymce.min.js" />
+    <Content Include="Scripts\umd\popper-utils.js" />
+    <Content Include="Scripts\umd\popper-utils.min.js" />
+    <Content Include="Scripts\umd\popper.js" />
+    <Content Include="Scripts\umd\popper.min.js" />
+    <Content Include="Areas\FManager\Content\fonts\fontawesome-webfont-.eot" />
+    <Content Include="Areas\FManager\Content\fonts\fontawesome-webfont-v=4.2.0.eot" />
+    <Content Include="Areas\FManager\Content\fonts\fontawesome-webfont-v=4.2.0.ttf" />
+    <Content Include="Areas\FManager\Content\fonts\fontawesome-webfont-v=4.2.0.woff" />
+    <Content Include="Areas\FManager\Content\fonts\fontawesome-webfont.eot" />
+    <Content Include="Areas\FManager\Content\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Areas\FManager\Content\fonts\fontawesome-webfont.woff" />
+    <Content Include="Areas\FManager\Content\fonts\fontawesome-webfont.woff2" />
+    <Content Include="Areas\FManager\Content\fonts\FontAwesome.otf" />
+    <Content Include="Areas\FManager\Content\fonts\glyphicons-halflings-regular-.eot" />
+    <Content Include="Areas\FManager\Content\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Areas\FManager\Content\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Areas\FManager\Content\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Areas\FManager\Content\fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="Areas\FManager\Views\FileManager\Index.cshtml" />
+    <Content Include="Areas\FManager\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\FManager\Views\web.config" />
+    <Content Include="Areas\FManager\Views\_ViewStart.cshtml" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.4.1.min.map" />
+    <Content Include="Scripts\umd\popper.min.js.map" />
+    <Content Include="Scripts\umd\popper.js.map" />
+    <Content Include="Scripts\umd\popper-utils.min.js.map" />
+    <Content Include="Scripts\umd\popper-utils.js.map" />
+    <Content Include="Scripts\README.md" />
+    <Content Include="Scripts\popper.min.js.map" />
+    <Content Include="Scripts\popper.js.map" />
+    <Content Include="Scripts\popper-utils.min.js.map" />
+    <Content Include="Scripts\popper-utils.js.map" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide\tinymce-mobile.woff" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide\fonts\tinymce-mobile.woff" />
+    <Content Include="Scripts\tinymce\skins\ui\oxide-dark\tinymce-mobile.woff" />
+    <Content Include="Scripts\tinymce\langs\readme.md" />
+    <None Include="Service References\BPM\IPaymentGateway.wsdl" />
+    <None Include="Service References\BPM\PaymentGatewayImplService.wsdl" />
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpChargePayRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpCumulativeDynamicPayRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpDynamicPayRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpInquiryRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpPayRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpPosRefundRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpRefundInquiryRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpRefundRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpRefundRequestV2Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpRefundToPANRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpRefundToPANRequestV2Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpRefundVerifyRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpReversalRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpSaleReferenceIdRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpSettleRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.bpVerifyRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\BPM\Sarookwear.BPM.sohResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\SMS\configuration91.svcinfo" />
+    <None Include="Service References\SMS\configuration.svcinfo" />
+    <None Include="Service References\SMS\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\BPM\configuration91.svcinfo" />
+    <None Include="Service References\BPM\configuration.svcinfo" />
+    <None Include="Service References\BPM\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Service References\SMS\Sarookwear.SMS.ExtractTelecomBlacklistNumbersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SMS\Sarookwear.SMS.GetBatchDeliveryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SMS\Sarookwear.SMS.GetDeliveryLikeToLikeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SMS\Sarookwear.SMS.MessageInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SMS\Sarookwear.SMS.SendBatchSmsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SMS\Sarookwear.SMS.SendSmsLikeToLikeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SMS\Sarookwear.SMS.SendSMSResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\SMS\SendService.wsdl" />
+    <None Include="Service References\SMS\SendService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SMS\SendService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SMS\SendService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SMS\SendService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SMS\SendService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SMS\SendService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Zarinpal\configuration91.svcinfo" />
+    <None Include="Service References\Zarinpal\configuration.svcinfo" />
+    <None Include="Service References\SMS\SendService.disco" />
+    <None Include="Service References\Zarinpal\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="smsir-package-icon.ico" />
+    <Content Include="sw.js" />
+    <Content Include="Scripts\CkEditor\CHANGES.md" />
+    <Content Include="Scripts\CkEditor\LICENSE.md" />
+    <Content Include="Scripts\CkEditor\plugins\scayt\LICENSE.md" />
+    <Content Include="Scripts\CkEditor\plugins\scayt\README.md" />
+    <Content Include="Scripts\CkEditor\plugins\wsc\LICENSE.md" />
+    <Content Include="Scripts\CkEditor\plugins\wsc\README.md" />
+    <Content Include="Scripts\CkEditor\README.md" />
+    <Content Include="Scripts\CkEditor\skins\moono\readme.md" />
+    <None Include="Properties\PublishProfiles\simaran.com.pubxml" />
+    <None Include="Properties\PublishProfiles\simaran.pubxml" />
+    <None Include="Properties\PublishProfiles\sm.pubxml" />
+    <Content Include="Scripts\CkEditor\skins\kama\readme.md" />
+    <Content Include="Scripts\CkEditor\plugins\imagebrowser\README.rst" />
+    <Content Include="Scripts\jquery-1.7.1.js" />
+    <Content Include="Scripts\bootstrap-paginator.js" />
+    <Content Include="Scripts\bootstrap-switch.js" />
+    <Content Include="Scripts\bootstrap-toggle.js" />
+    <Content Include="Scripts\bootstrap-toggle.min.js" />
+    <Content Include="Scripts\bootstrap2-toggle.js" />
+    <Content Include="Scripts\bootstrap2-toggle.min.js" />
+    <Content Include="Scripts\jcider.js" />
+    <Content Include="Scripts\jquery-ui.js" />
+    <Content Include="Scripts\jquery.als-1.7.js" />
+    <Content Include="Scripts\jquery.als-1.7.min.js" />
+    <Content Include="Scripts\jquery.dynatable.js" />
+    <Content Include="Scripts\jquery.elevateZoom-3.0.8.min.js" />
+    <Content Include="Scripts\jquery.elevatezoom.js" />
+    <Content Include="Scripts\jquery.jscroll.js" />
+    <Content Include="Scripts\jquery.pager-1.0.2.js" />
+    <Content Include="Scripts\jquery.range.js" />
+    <Content Include="Scripts\jquery.rateyo.js" />
+    <Content Include="Scripts\jquery.raty.js" />
+    <Content Include="Scripts\jquery.scrollbox.js" />
+    <Content Include="Scripts\filter.js" />
+    <Content Include="Scripts\jquery-ui-1.10.2.custom.min.js" />
+    <Content Include="Scripts\jquery.tinysort.min.js" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Scripts\angular.js" />
+    <Content Include="Scripts\bootstrap-table.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\jssor.slider.mini.js" />
+    <Content Include="Scripts\lory.js" />
+    <Content Include="Scripts\main.js" />
+    <Content Include="Scripts\PersianDate\jalaali.js" />
+    <Content Include="Scripts\PersianDate\jquery.Bootstrap-PersianDateTimePicker.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\modernizr.js" />
+    <Content Include="Scripts\Noty\jquery.noty.js" />
+    <Content Include="Scripts\nouislider.js" />
+    <Content Include="Scripts\nouislider.min.js" />
+    <Content Include="Scripts\npm.js" />
+    <Content Include="Scripts\path.js" />
+    <Content Include="Scripts\persian.date.test.js" />
+    <Content Include="Scripts\persianDatepicker.js" />
+    <Content Include="Scripts\PersianDateTimePicker\jquery-ui-datetimepicker.min.css" />
+    <Content Include="Scripts\PersianDateTimePicker\jquery-ui-datetimepicker.min.js" />
+    <Content Include="Scripts\PersianDateTimePicker\pwt-date.js" />
+    <Content Include="Scripts\PersianDateTimePicker\pwt-datepicker.css" />
+    <Content Include="Scripts\PersianDateTimePicker\pwt-datepicker.js" />
+    <Content Include="Scripts\Product.js" />
+    <Content Include="Scripts\qunit-1.11.0.js" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="Scripts\Score.js" />
+    <Content Include="Scripts\TagsInput\bootstrap-tagsinput.css" />
+    <Content Include="Scripts\TagsInput\bootstrap-tagsinput.js" />
+    <Content Include="Scripts\TagsInput\bootstrap-tagsinput.min.js" />
+    <Content Include="Scripts\ui\jquery.ui.core.js" />
+    <Content Include="Scripts\ui\jquery.ui.dialog.js" />
+    <Content Include="Scripts\ui\jquery.ui.draggable.js" />
+    <Content Include="Scripts\ui\jquery.ui.mouse.js" />
+    <Content Include="Scripts\ui\jquery.ui.resizable.js" />
+    <Content Include="Scripts\ui\jquery.ui.widget.js" />
+    <Content Include="Scripts\video.js" />
+    <Content Include="Scripts\videojs-ie8.min.js" />
+    <Content Include="Scripts\_references.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\NotFound.cshtml" />
+    <Content Include="Views\Account\Register.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\UsersList.cshtml" />
+    <Content Include="Views\Account\ForgetPass.cshtml" />
+    <Content Include="Areas\shop\Views\Account\EditProfile.cshtml" />
+    <Content Include="Views\Account\DeleteUser.cshtml" />
+    <Content Include="Scripts\tinymce\skins\lightgray\fonts\tinymce-small.eot" />
+    <Content Include="Scripts\tinymce\skins\lightgray\fonts\tinymce-small.json" />
+    <Content Include="Scripts\tinymce\skins\lightgray\fonts\tinymce-small.ttf" />
+    <Content Include="Scripts\tinymce\skins\lightgray\fonts\tinymce-small.woff" />
+    <Content Include="Scripts\tinymce\skins\lightgray\fonts\tinymce.eot" />
+    <Content Include="Scripts\tinymce\skins\lightgray\fonts\tinymce.json" />
+    <Content Include="Scripts\tinymce\skins\lightgray\fonts\tinymce.ttf" />
+    <Content Include="Scripts\tinymce\skins\lightgray\fonts\tinymce.woff" />
+    <Content Include="Views\Account\ConfirmAccount.cshtml" />
+    <Content Include="Views\Home\Error.cshtml" />
+    <Content Include="Views\Account\_Login.cshtml" />
+    <Content Include="Areas\shop\Views\Account\VerifyPhone.cshtml" />
+    <Content Include="Areas\shop\Views\product\Index.cshtml" />
+    <Content Include="Areas\shop\Views\Shared\_sarookwear_Layout.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_shopHeader.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_shopFooter.cshtml" />
+    <Content Include="Areas\shop\Views\main\IndexNew.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_SlidesProducts.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_ProductCategoryPartial.cshtml" />
+    <Content Include="Areas\shop\Views\product\Category.cshtml" />
+    <Content Include="Areas\shop\Views\product\MainGroup.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_ListPaging.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_CategorySpecList.cshtml" />
+    <Content Include="Areas\shop\Views\product\Compare.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_Breadcrumbs.cshtml" />
+    <Content Include="Areas\shop\Views\product\Info.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_ProductSpecs.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_w-slide.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_SignIn.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_SignUp.cshtml" />
+    <Content Include="Areas\shop\Views\cart\Review.cshtml" />
+    <Content Include="Areas\shop\Views\Partials\_TopMenu.cshtml" />
+    <Content Include="Areas\shop\Views\Account\register.cshtml" />
+    <None Include="Service References\Zarinpal\PaymentGatewayImplementationService.wsdl" />
+    <Content Include="Views\Account\EditUser.cshtml" />
+    <Content Include="Views\Partials\_MainTop.cshtml" />
+    <Content Include="Views\Partials\_Products.cshtml" />
+    <Content Include="Views\Partials\_wfooter.cshtml" />
+    <Content Include="Views\Partials\_reCaptcha.cshtml" />
+    <Content Include="Views\Partials\_GoogleAnalytics.cshtml" />
+    <Content Include="Service References\Zarinpal\Sarookwear.Zarinpal.GetUnverifiedTransactionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Zarinpal\Sarookwear.Zarinpal.PaymentRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Zarinpal\Sarookwear.Zarinpal.PaymentRequestWithExtraResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Zarinpal\Sarookwear.Zarinpal.PaymentVerificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Zarinpal\Sarookwear.Zarinpal.PaymentVerificationWithExtraResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Zarinpal\Sarookwear.Zarinpal.RefreshAuthorityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Partials\_MainMenu.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Home\Error404.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Areas\BPersianDate\Models\" />
+    <Folder Include="Areas\Captcha\Data\" />
+    <Folder Include="Areas\Captcha\Views\Captcha\" />
+    <Folder Include="Areas\Captcha\Views\Shared\" />
+    <Folder Include="Areas\cpanel\Content\Files\Excel\" />
+    <Folder Include="Areas\cpanel\Content\js\ckeditor\plugins\fakeobjects\images\" />
+    <Folder Include="Areas\cpanel\Views\Base\" />
+    <Folder Include="Areas\Mobile\Data\" />
+    <Folder Include="Areas\Mobile\Views\MBase\" />
+    <Folder Include="Areas\shop\Models\" />
+    <Folder Include="Areas\shop\Views\Base\" />
+    <Folder Include="Media\Categories\AutomaticDoor\" />
+    <Folder Include="Media\Files\DB\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\BPM\" />
+    <WCFMetadataStorage Include="Service References\SMS\" />
+    <WCFMetadataStorage Include="Service References\Zarinpal\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <PropertyGroup />
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>59705</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:33303</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+          <servers defaultServer="">
+            <server name="SelfHostServer" exePath="" cmdArgs="" url="http://localhost:59705/" workingDir="" />
+          </servers>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+  </Target>
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

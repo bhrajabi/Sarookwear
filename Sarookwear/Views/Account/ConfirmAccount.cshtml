@@ -1,0 +1,39 @@
+﻿@model Sarookwear.Models.DBModels.ExternalLoginConfirmationViewModel
+
+@{
+    ViewBag.Title = "فعال سازی حساب کاربری";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+
+    <div class="new pad">
+        @if (ViewBag.Result == true)
+        {
+            <div id="alert" class="alert alert-success">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                <h5 class="message">
+                    خوش آمدید<br />
+                    فعال سازی حساب کاربری شما با موفقیت انجام شد
+                </h5>
+            </div>
+
+        }
+        @if (ViewBag.Result == false)
+        {
+            <div id="alert" class="alert alert-danger">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                <h5>
+                    <strong>فعال سازی ناموفق!</strong> @ViewBag.Message
+                </h5>
+            </div>
+        }
+    </div>
+</div>
+
+<script type="text/javascript">
+    setTimeout(
+    function () {
+        document.location.href = '/'
+    }, 4000);
+</script>

@@ -1,0 +1,349 @@
+﻿@model tblProductCategory
+@using Helpers
+
+@{
+    ViewBag.Title = Model.fname;
+    ViewBag.keywords = Model.metakey;
+    ViewBag.description = Model.metaDesc;
+    ViewBag.Image = Model.pic;
+    Layout = "~/Areas/shop/Views/Shared/_sarookwear_Layout.cshtml";
+}
+@section styles{
+    <link href="~/Areas/shop/Content/css/ion.rangeSlider.min.css" rel="stylesheet" />
+}
+<div>
+    @Html.Partial("_Breadcrumbs", Model)
+</div>
+<div class="container">
+    
+    <div class="row mt-2">
+        <div class="col-md-12">
+            <form action="/" method="post" id="frm-products">
+                <div class="page-column ">
+                    <input type="hidden" name="id" value="@Model.fid" />
+
+                    <div class="right d-none d-lg-block">
+                        <div class="page-column-right" id="pright">
+                            <div class="box" id="user-compare" style="display:none">
+                                <div class="box-header">
+                                    <span class="box-title-sp">لیست مقایسه</span>
+
+                                    <ul class="user-compare d-flex flex-wrap no-padding"></ul>
+                                    <div class="go-compare"><a href="javascript:;" onclick="gocompare()" class="start-compare bluebtn">مقایسه کن</a> <a href="#" class="compare-all-remove">انصراف</a></div>
+                                </div>
+                            </div>
+                            <div class="box" id="user-filters" style="display:none">
+                                <div class="box-header">
+                                    <span class="box-title-sp">فیلترها</span>
+
+                                    <ul class="user-filters d-flex flex-wrap no-padding"></ul>
+                                </div>
+                            </div>
+
+                            <div class="box">
+                                <div class="box-header">
+                                    <span class="box-title-sp">دسته بندی ها</span>
+
+                                    <div class="tree-view categories">
+                                        @CategoryTree.GetCatParentsAndChildren(Model, new List<tblProductCategory>(), Model, "shop")
+                                    </div>
+                                </div>
+                            </div>
+                            @*<div class="box mt-3">
+                                <div class="box-header">
+                                    <span class="box-title-sp">جستجو در نتیجه</span>
+
+                                    <div class="product-search">
+                                        <input type="text" name="search_text" class="product_search_text" value="" placeholder="جستجو..." />
+                                        <i class="fal fa-search"></i>
+                                    </div>
+                                </div>
+                            </div>*@
+
+                            @*@if (Model.Shopping)
+                            {
+                                <div class="box mt-3">
+                                    <div class="box-header">
+                                        <span class="box-title-sp">محدوده قیمت</span>
+
+                                        <input type="text" id="range" value="" name="range" dir="rtl" />
+                                        <input type="hidden" name="minPrice" value="0" />
+                                        <input type="hidden" name="maxPrice" value="0" />
+                                        <ul class="price-caption">
+                                            <li>
+                                                <small>حداکثر</small>
+                                                <span class="spMax per">@Model.MaxPrice.ToPrice()</span>
+                                                <small>تومان</small>
+                                            </li>
+                                            <li>
+                                                <small>حداقل</small>
+                                                <span class="spMin per">@Model.MinPrice.ToPrice()</span>
+                                                <small>تومان</small>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            }*@
+
+                            @Html.Partial("_CategorySpecList", Model.CategorySpecs.OrderBy(c => c.DisplayOrder))
+                        </div>
+                    </div>
+                    <div class="left">
+                        <div class="product-items">
+                            <div class="row no-gutters w-100 product-list-top">
+                                <div class="col-md-9">
+                                    <ul class="product-order no-padding">
+                                        <li><span><i class="fal fa-sort"></i></span></li>
+                                        <li><a href="javascript:;" data-id="1">جدیدترین</a></li>
+                                        <li><a href="javascript:;" data-id="2">کمترین قیمت</a></li>
+                                        <li class="active"><a href="javascript:;" data-id="3">بیشترین قیمت</a></li>
+                                        @*<li><a href="javascript:;" data-id="4">بیشترین امتیاز</a></li>
+                                            <li><a href="javascript:;" data-id="5">بیشترین بازدید</a></li>
+                                            <li><a href="javascript:;" data-id="6">بیشترین تخفیف</a></li>*@
+                                    </ul>
+                                    <ul class="min-filter p-0">
+                                        <li class="ml-1">
+                                            <button class="btn btn-default dropdown-toggle" style="background: #eee;font-size: .9em;" type="button" id="proSearch" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                <i class="icofont-abacus-alt"></i>  جستجوی پیشرفته
+                                            </button>
+                                            <div class="t-p-overlay">
+                                                <div class="p-3">
+                                                    <ul class="p-0 d-flex justify-content-between align-items-center">
+                                                        <li><b>@Model.fname</b></li>
+                                                        <li><a href="javascript:;" class="fa-2x close-t-p">×</a></li>
+                                                    </ul>
+                                                    <hr />
+                                                    <div id="filter-body"></div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="dropdown">
+                                                <button class="btn btn-default  dropdown-toggle" style="background: #eee;font-size: .9em;" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                    <i class="fa fa-sort"></i>  مرتب سازی
+                                                </button>
+                                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                    <a class="dropdown-item" data-id="1" href="javascript:;">جدیدترین</a>
+                                                    <a class="dropdown-item" data-id="2" href="javascript:;">کمترین قیمت</a>
+                                                    <a class="dropdown-item" data-id="3" href="javascript:;">بیشترین قیمت</a>
+                                                    <a class="dropdown-item" data-id="4" href="javascript:;">بیشترین امتیاز</a>
+                                                    <a class="dropdown-item" data-id="5" href="javascript:;">بیشترین بازدید</a>
+                                                    <a class="dropdown-item" data-id="6" href="javascript:;">بیشترین تخفیف</a>
+                                                </div>
+                                                <div class="dropdown-menu" aria-labelledby="proSearch">
+
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    <input type="hidden" id="product-sort" name="sort" value="" />
+                                </div>
+                                <div class="col-md-3 list-count">
+                                    <span class="per" id="list-count"></span>
+                                </div>
+                            </div>
+                            <div class="row no-gutters w-100 product-list">
+
+                            </div>
+                            <div class="row no-gutters  w-100 mt-3 text-center">
+                                <div class="paging w-100"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+@section scripts{
+    <script src="~/Areas/shop/Content/js/ion.rangeSlider.min.js"></script>
+    <script>
+        $(function () {
+            $('.close-t-p').click(function () {
+                $('.t-p-overlay').toggleClass('d-block');
+                $('.pright').toggleClass('d-none');
+
+            })
+            $('#proSearch').click(function () {
+                $('.t-p-overlay').toggleClass('d-block');
+
+                let filters=document.getElementById('pright');
+
+                $('#filter-body').html(filters);
+            })
+
+            $("#range").ionRangeSlider({
+                hide_min_max: true,
+                min: @Model.MinPrice,
+                max: @Model.MaxPrice,
+                from: @Model.MinPrice,
+                to:@Model.MaxPrice,
+                prettify_separator:",",
+                type: 'int',
+                step: 10000,
+                grid: false,
+                skin: "round",
+                rtl:true,
+                onFinish: function (data) {
+
+                    $('input[name="minPrice"]').val(data['from']);
+                    $('input[name="maxPrice"]').val(data['to']);
+
+
+                    LoadData();
+                },
+                onChange: function (data) {
+                    $('.spMin').html(digitformat(data['from']));
+                    $('.spMax').html(digitformat(data['to']));
+                    Localize();
+                }
+            });
+
+            LoadData();
+            $('.filter-box').slideUp();
+        })
+        $('#frm-products').submit(function (e) {
+            e.preventDefault();
+            return false;
+        });
+        //Search in List
+        $(document).on("keyup", ".product_search_text", function () {
+            if (event.keyCode === 13) {
+                event.preventDefault();
+                LoadData();
+            }
+        })
+        $(document).on('click', '.product-order li a,.dropdown-item', function () {
+            $('#product-sort').val($(this).attr('data-id'));
+            $(this).parent().parent().find('.active').removeClass('active');
+            $(this).parent().addClass('active');
+            LoadData();
+        })
+
+        //Change Page
+        $(document).on("click", "#frm-products .pagination li a", function () {
+            $('#pageNO').val($(this).attr('data-no'));
+            LoadData();
+        })
+
+        $(document).on('change', '.categories input[type="checkbox"]', function () {
+            LoadData();
+        })
+        $(document).on('change', '.filtering input[type="checkbox"]', function () {
+
+            if (!$(this).is(':checked') && $('.user-filters').find('#filter-item-' + $(this).val()) != undefined) {
+                $('#filter-item-' + $(this).val()).remove();
+                if ($('.user-filters').children().length == 0) {
+                    $('#user-filters').css('display', 'none ');
+                }
+            }
+            else {
+                $('.user-filters').append('<li id="filter-item-' + $(this).val() + '" > <a class="user-filters-remove" href="javascript:;" data-id="' + $(this).val() + '">×</a> <span>' + $(this).attr('data-name') + '</span></li>');
+                $('#user-filters').css('display', 'block');
+            }
+
+            LoadData();
+        })
+        $(document).on("click", ".user-filters-remove", function () {
+            var elem = $('#filter-item-input-' + $(this).attr('data-id'));
+            $(elem).prop('checked', false);
+
+            $(this).parent().remove();
+            if ($('.user-filters').children().length == 0) {
+                $('#user-filters').css('display', 'none');
+            }
+            LoadData();
+        })
+
+        $(document).on("click", ".filter-box-title", function () {
+            $(this).find('i').toggleClass("in");
+            $(this).parent().parent().find('.filtering').slideToggle();
+        });
+
+        function LoadData() {
+            $.ajax({
+                url: '/shop/Product/GetCategoryProducts',
+                type: 'POST',
+                beforeSend: function () {
+                    $('html, body').animate({
+                        scrollTop: $(".product-list-top").offset().top
+                    }, 1000, "easeInOutCirc");
+                    $('#waiting').fadeIn(100);
+                },
+                data: $('#frm-products').serialize(),
+                success: function (result) {
+                    $('.product-list').html(result.Html);
+                    $('.paging').html(result.Paging);
+                    $('#list-count').html(result.Count + ' کالا');
+                    $('#waiting').fadeOut(100);
+                    Localize();
+                }, error: function (err) {
+                    console.log(err.responseText);
+                }
+
+            });
+        }
+
+        var x_list_holder = [];
+        $(document).on('change', '.compare-product input[type="checkbox"]', function () {
+
+            var value = $(this).val();
+
+            var finded = x_list_holder.filter(function (x) {
+                return x === value
+            })[0];
+
+            if ($(this).is(':checked')) {
+
+                if (x_list_holder.length >= 4) {
+                    $(this).prop('checked', false);
+                    return;
+                }
+                if (finded == undefined) {
+                    x_list_holder.push(value);
+                    var p = $(document).find($('#p-' + value)).clone();
+                    var x = document.createElement("li");
+                    $(x).attr('id', 'compare-item-' + value);
+                    $(x).append(p[0])
+                    $('.user-compare').append(x);
+                    $('#user-compare').slideDown();
+                    $('#item-id-' + value).addClass('in-compare');
+                }
+            }
+            else {
+                x_list_holder.splice($.inArray(finded, x_list_holder), 1);
+                $('#compare-item-' + value).remove();
+                $('#item-id-' + value).removeClass('in-compare');
+                if (x_list_holder.length == 0) {
+                    $('.user-compare').empty();
+                    $('#user-compare').slideUp();
+                }
+            }
+
+            $('.start-compare').html(' مقایسه کن (' + x_list_holder.length + ') ');
+
+        })
+        $(document).on('click', '.compare-all-remove', function () {
+            x_list_holder = [];
+            $('.user-compare').empty();
+            $('#user-compare').slideUp();
+            $('.in-compare-item').prop('checked', false);
+            $('.product-items *').removeClass('in-compare');
+        })
+        function gocompare() {
+            document.location = '/shop/product/compare/' + x_list_holder;
+        }
+        $(window).scroll(function (event) {
+            var scroll = $(window).scrollTop();
+
+            if (scroll >= 300) {
+                $('.main-compare').addClass("compare-fix");
+            }
+            else {
+                $('.main-compare').removeClass("compare-fix");
+            }
+        });
+    </script>
+}

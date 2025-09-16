@@ -1,0 +1,31 @@
+﻿@model PagingList
+
+@{
+    ViewBag.Title = "Roles";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+<div class="row">
+    <div class="col-md-6">
+        <h3><i class="fa fa-book"></i>قیمت گذاری</h3>
+    </div>
+   
+</div>
+<section class="page-box" id="page-container">
+    <form>
+        <a onclick="updatePrice()">click</a>
+    </form>
+</section>
+
+@section scripts{
+    <script>
+        function updatePrice() {
+            $.ajax({
+                url: '/cpanel/setting/updateprice',
+                type: 'post',
+                success: function () {
+                    alert('افزایش قیمت انجام شد.')
+                }
+            })
+        }
+    </script>
+}

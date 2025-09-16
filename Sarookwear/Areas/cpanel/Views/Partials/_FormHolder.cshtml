@@ -1,0 +1,143 @@
+﻿@using P.Models
+@using Plugins.P.Utility
+@model ExplorerModel
+
+<input type="hidden" name="path" value="@ViewData["path"]" id="url" />
+<input type="hidden" name="delete_item" value="" id="delete-item" />
+<ul class="breadcrumb">
+    @foreach (var item in Model.Bredcrumbs)
+    {
+        <li><a href="javascript:;" data-url="@item.Url" class="directory">@item.Name</a></li>
+    }
+</ul>
+
+<ul class="main">
+
+    @foreach (Dir dir in Model.dirModelList)
+    {
+        <li>
+            <a href="javascript:;" data-url="@dir.Path" data-name="@dir.DirName" class="delete-category"><i class="fa fa-remove"></i></a>
+            <a href="javascript:;" data-url="@dir.Path/@dir.DirName" class="directory" title="@dir.DirName">
+                <figure>
+                    <img src="~/Areas/cpanel/Content/ext/Folder.png" alt="Folder Logo" align="top" />
+                    <figcaption class="caption">
+                        @dir.DirName
+                    </figcaption>
+                </figure>
+            </a>
+        </li>
+    }
+
+    @foreach (FileModel file in Model.fileModelList.OrderByDescending(c => c.FileAccessed))
+    {
+        var filetype = file.FileName.GetFileType(file.Path);
+        <li class="filemanager-file">
+            <div class="file-control-btn">
+                <a href="javascript:;" data-url="@file.CategoryPath" data-name="@file.FileName" class="delete-file"><i class="fa fa-remove"></i></a>
+                <span>@file.FileAccessed</span>
+                <a href="javascript:;" data-url="@file.CategoryPath/@file.FileName" data-name="@file.FileName" class="view"><i class="fa fa-eye"></i></a>
+
+            </div>
+            <a href="javascript:;" title="@file.FileName" class="filemanger-files" data-url="@file.CategoryPath/@file.FileName">
+                <figure>
+                    <img src="@filetype" alt="File Logo" align="top" />
+                    <figcaption class="mt-2">@file.FileName</figcaption>
+                </figure>
+            </a>
+
+        </li>
+    }
+</ul>
+<input type="file" name="name" value="" id="upload_file" style="display:none" multiple/>
+<div id="File" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <form action="/cpanel/FileManager/AddFile" method="post" id="addFileForm">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">فایل جدید</h4>
+                </div>
+                <div class="modal-body">
+                    <label>نام فایل: <input type="text" name="fileName" value="" class="form-control" required /></label>
+                    <input type="hidden" name="path" value="@ViewData["path"]" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">بستن</button>
+                    <a href="javascript:;" id="add-file" class="btn btn-primary">تایید</a>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+<div id="Directory" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <form action="/cpanel/FileManager/AddDirectory" method="post" id="addDirectoryForm">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">پوشه جدید</h4>
+                </div>
+                <div class="modal-body">
+                    <label>نام پوشه: <input type="text" name="directoryName" value="" class="form-control" required /></label>
+                    <input type="hidden" name="path" value="@ViewData["path"]" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">بستن</button>
+                    <a href="javascript:;" id="add-directory" class="btn btn-primary">تایید</a>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+<div id="Upload" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <form action="/cpanel/FileManager/Upload" method="post" id="UploadFileForm" enctype="multipart/form-data">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">آپلود فایل جدید</h4>
+                </div>
+                <div class="modal-body">
+                    <label>انتخاب فایل: <input type="file" id="form-file" name="files" value="" class="form-control" multiple /></label>
+                    <input type="hidden" name="path" id="form-path" value="@ViewData["path"]" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">بستن</button>
+                    <a href="javascript:;" id="upload-file" class="btn btn-primary">تایید</a>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+<div id="View" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <form action="/cpanel/FileManager/Update" method="post" id="addFileForm">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">New File</h4>
+                </div>
+                <div class="modal-body">
+                    <section class="view-file"></section>
+                    <input type="hidden" name="path" value="@ViewData["path"]" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">OK</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>

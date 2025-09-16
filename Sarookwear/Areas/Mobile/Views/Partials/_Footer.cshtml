@@ -1,0 +1,36 @@
+﻿<div class="container-fluid">
+    <div class="row" style="padding:5px">
+        <div class="col d-flex align-items-center">
+            <a href="/mobile" style="color:#383838"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12.204c0-2.289 0-3.433.52-4.381c.518-.949 1.467-1.537 3.364-2.715l2-1.241C9.889 2.622 10.892 2 12 2c1.108 0 2.11.622 4.116 1.867l2 1.241c1.897 1.178 2.846 1.766 3.365 2.715c.519.948.519 2.092.519 4.38v1.522c0 3.9 0 5.851-1.172 7.063C19.657 22 17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.212C2 19.576 2 17.626 2 13.725z" opacity="0.8" /><path stroke-linecap="round" d="M12 15v3" /></g></svg></a>
+        </div>
+
+        @if (UserIsConnected)
+        {
+            <div class="col d-flex align-items-center">
+                <a href="/mobile/account/user-info" class="text-danger">
+                    @Icons.SVGAccount()
+                </a>
+            </div>
+        }
+
+
+        <div class="col d-flex align-items-center">
+            <a style="margin-left:40px" onclick="showMenu()" class="showMenu">
+                <img src="~/Areas/Mobile/Content/img/cats-close.png" width="15" id="menu-icon" />
+            </a>
+        </div>
+        <div class="col d-flex align-items-center">
+            <a href="/mcart">
+                <img src="~/Areas/Mobile/Content/img/cart.png" width="15" />
+                <span class="cartNo per badge " id="cartNo" style="background-color:#FF9800;color:#000; width: 20px; height: 20px; border-radius: 50%; top: -17px; right: -10px; position: relative">@{Html.RenderAction("CartCount", "MCart");}</span>
+            </a>
+        </div>
+
+        <div class="col d-flex align-items-center justify-content-end">
+            <a href="/mobile">
+                <img src="~/Media/logo.png" width="50" />
+            </a>
+        </div>
+    </div>
+</div>
+

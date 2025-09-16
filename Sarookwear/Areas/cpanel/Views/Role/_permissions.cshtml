@@ -1,0 +1,32 @@
+﻿@model UserClaims
+@{
+    string permissionValue = "";
+}
+@foreach (var controller in Model.permissions)
+            {
+    <div class="col-md-3 permission-box ">
+        <h3 class="permission-title" style="        font-size: 15px;
+        font-weight: bold;
+        padding: 5px;
+        background-color: #767676;"><i class="fa fa-book"></i> @controller.Key</h3>
+        <ul class="user-permission">
+
+            @foreach (var actions in controller.Value)
+            {
+                permissionValue = controller.Key + "." + actions.Action;
+                <li>
+                    <i class="fa fa-caret-left"></i>
+
+                    @if (Model.UserClaim != null && Model.UserClaim.SingleOrDefault(c => c.ClaimType.Equals("Permission") && c.ClaimValue.Equals(permissionValue)) != null)
+                    {
+                        <input class="permission" type="checkbox" name="Permission" value="@permissionValue" checked /> @actions.Action <text><b class="p-view"> @actions.Type  </b></text>
+                    }
+                    else
+                    {
+                        <input class="permission" type="checkbox" name="Permission" value="@permissionValue" /> @actions.Action <text><b class="p-view"> @actions.Type  </b></text>
+                    }
+                </li>
+            }
+        </ul>
+    </div>
+}

@@ -1,0 +1,43 @@
+﻿@model PagingList
+
+    @*@if (Model.PagingItems.TotalItems > 0)
+    {*@
+        <form id="list-form">
+
+            <div>
+                @Html.Partial("_GridListTop", new ViewDataDictionary {
+           { "Filter", ViewData["FilterPartial"] },
+           { "FilterItems", ViewData["FilterItems"] }
+       })
+            </div>
+
+            <div class="List table-responsive">
+                @if (Model.PagingItems.TotalItems== 0)
+                {
+                    <h5 class="notfound bg-danger">اطلاعاتی در سیستم موجود نیست</h5>
+                }
+                else
+                {
+                    @Html.Partial(ViewData["Partial"].ToString(), ViewData["Model"], new ViewDataDictionary {
+                   { "Start",Model.PagingItems.Start },
+                   { "Status", ViewData["Status"] },
+                   { "TotalAmount",ViewData["TotalAmount"]},
+                   { "OrderDiscountAmount",ViewData["OrderDiscountAmount"]},
+                   { "showButtons",ViewData["showButtons"]}
+       })
+                }
+            </div>
+
+            <div class="text-center pages">
+                @Html.Partial("_Paging", Model.PagingItems)
+            </div>
+            <input type="hidden" name="Order" value="1" id="GridOrderValue" />
+            <input type="hidden" name="OrderCodition" value="@ViewData["OrderCodition"]" id="GridOrderCodition" />
+            <input type="hidden" name="orderColumn" value="Id" id="orderColumn" />
+
+        </form>
+    @*}
+    else
+    {
+        <h5 class="notfound">اطلاعاتی در سیستم موجود نیست</h5>
+    }*@

@@ -1,0 +1,44 @@
+﻿@model PagingList
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/cpanel/Views/Shared/_SinglePageLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3><i class="fal fa-book"></i> نظرات محصولات </h3>
+    </div>
+   
+</div>
+<section class="page-box" id="page-container">
+    @Html.Partial("_GridList", Model, new ViewDataDictionary {
+                { "Partial", "_List" },
+                { "Model", Model.Entity as IEnumerable<ProductComment> }})
+</section>
+
+@section scripts{
+    <script>
+        $(function () {
+            _gridListUrl = "ProductComment";
+        })
+        $(document).on('click', '#btnView', function () {
+            _gridListUrl = "ProductComment";
+            LoadList();
+
+        })
+        function savePaublish(a, b) {
+            var value = $(b).val();
+            setTimeout(function () {
+                $.ajax({
+                    url: '/cpanel/ProductComment/SavePaublish',
+                    type: 'post',
+                    data: { id: a, f: $(b).is(':checked') },
+                    success: function (r) {
+                        eval(r.Script);
+                    }
+                })
+            }, 1000)
+        }
+    </script>
+}

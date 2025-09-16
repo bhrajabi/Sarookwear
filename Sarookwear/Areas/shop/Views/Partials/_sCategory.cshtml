@@ -1,0 +1,51 @@
+﻿@model IEnumerable<tblProductCategory>
+@{
+    string row = "one";
+
+    string fade = "fadeInLeft";
+    string fadeText = "fadeInRight";
+
+    int index = 1;
+}
+@foreach (var item in Groups(ViewData["ParentID"].ToInt32()))
+{
+    var hasParent = item.Parent.Parent != null;
+    var className = hasParent ? "cat-icon" : "";
+
+    <ul class="smain-boxes @row">
+        <li class="smain-boxe-left sbtxt">
+            <h3 class=" sar @fadeText" sar-delay=".3s">@item.fname1</h3>
+            <div class="smain-boxe-left-sbtxt t-underln">
+                <span></span>
+            </div>
+        </li>
+        <li class="smain-boxe-center sbln">
+            <div class="sline"></div>
+            <div class="scircle" onclick="document.location='/shop/products/@item.aliasname'">
+                <span class="scircle-no">@index</span>
+
+                <span class="scircle-bg @className">
+                    @if (hasParent)
+                    {
+                        <i class="d-none" style="background-image:url('@item.Icon')"></i>
+                    }
+                </span>
+
+            </div>
+        </li>
+
+        <li class="smain-boxe-right sbimg">
+            <a href="/shop/products/@item.aliasname">
+                <img src="@item.pic" alt="@item.fname" class="w3-animate-zoom sar @fade" sar-delay=".3s" width="300" />
+            </a>
+        </li>
+
+    </ul>
+
+    row = row == "one" ? "tow" : "one";
+    fade = fade == "fadeInLeft" ? "fadeInRight" : "fadeInLeft";
+    fadeText = fadeText == "fadeInRight" ? "fadeInLeft" : "fadeInRight";
+    index++;
+
+}
+

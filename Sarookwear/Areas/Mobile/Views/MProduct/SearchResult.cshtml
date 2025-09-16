@@ -1,0 +1,11 @@
+﻿@model IEnumerable<tblProduct>
+
+@Components.CHeader("جستجو")
+
+<h6 class="my-3">جستجو برای : (@ViewBag.Text)</h6>
+
+@if (Model.Count() == 0)
+{
+    <h6 class="my-3 text-center">موردی یافت نشد</h6>
+}
+@Html.Partial("_MProducts", Model)
